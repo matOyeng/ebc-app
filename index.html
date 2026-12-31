@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -691,7 +690,7 @@
       color: #cbd5e1;
     }
 
-    /* Bottom Navigation - Responsive 5 items */
+    /* Bottom Navigation - Responsive 6 items */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -714,12 +713,12 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 700;
       padding: 6px 3px;
       border-radius: 10px;
       cursor: pointer;
-      min-width: 55px;
+      min-width: 50px;
       flex: 1;
       text-align: center;
     }
@@ -862,7 +861,7 @@
           <span class="badge badge-purple">Multi-Device Sync</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:12px;">
-          Back up your visited checklist days, packed gear, and custom notes to a Google Sheet so you can restore them on your iPhone offline-first on the trail!
+          Back up your visited checklist days, packed gear, custom notes, and pose ideas to a Google Sheet so you can restore them on your iPhone offline-first on the trail!
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
           <input type="text" id="gas-url-input" class="search-input" style="margin-bottom:0; flex:1; min-width:250px;" placeholder="Paste your published Google Apps Script Web App URL here..." />
@@ -1162,7 +1161,84 @@ function doGet(e) {
       </div>
     </section>
 
-    <!-- ==================== TAB 5: GEAR, PHARMACY & TOOLS ==================== -->
+    <!-- ==================== TAB 5: POSES & PHOTOGRAPHY ==================== -->
+    <section id="tab-poses" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📸 Saved TikTok Post & Pose Ideas</div>
+          <span class="badge badge-purple">Trail Media Kit</span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
+          Quick-access links to saved trending video cuts, angles, and pose setups directly along your trekking route:
+        </p>
+
+        <div class="grid-2">
+          <!-- Master Post Concept -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-purple" style="margin-bottom:6px;">Master Video Concept</span>
+              <a href="https://vt.tiktok.com/ZSsXhJHAv/" target="_blank" rel="noopener" class="btn btn-purple" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">🎬 Master EBC Post Idea</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Cinematic landscape panning / transition style. Best captured on your DJI Osmo Action around Namche Balcony or Kala Patthar.</p>
+          </div>
+
+          <!-- Pose Idea 1 -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-blue" style="margin-bottom:6px;">Pose Setup 1</span>
+              <a href="https://vt.tiktok.com/ZSsXhkCKa/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">🏔️ Landscape Mountain Portrait</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Dramatic wide-angle pose featuring you standing on a prominent boulder under Ama Dablam.</p>
+          </div>
+
+          <!-- Pose Idea 2 -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-blue" style="margin-bottom:6px;">Pose Setup 2</span>
+              <a href="https://vt.tiktok.com/ZSsXhYB59/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">🚶 Active Hiking Tracking Shot</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Natural, unposed walking shot looking slightly away from the camera, crossing a suspension bridge.</p>
+          </div>
+
+          <!-- Pose Idea 3 -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-blue" style="margin-bottom:6px;">Pose Setup 3</span>
+              <a href="https://vt.tiktok.com/ZSss4Syra/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">☕ Teahouse Window Cozy Cut</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Holding a steaming cup of ginger-lemon tea in front of a frost-rimmed dining room window in Lobuche/Gorakshep.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD CUSTOM POSE SECTION -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">➕ Add My Custom Pose / Video References</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="text" id="pose-title-input" class="search-input" style="margin-bottom:0; flex:1;" placeholder="Pose title (e.g. Flag Shot at EBC)..." />
+          <input type="text" id="pose-url-input" class="search-input" style="margin-bottom:0; flex:1.5;" placeholder="Paste TikTok / YouTube URL..." />
+          <button class="btn btn-primary" onclick="addCustomPose()">Save Pose</button>
+        </div>
+        <div id="custom-poses-list" class="grid-2"></div>
+      </div>
+
+      <!-- MUST-HAVE TRAIL SHOT CHECKLIST -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📸 Must-Have Trail Photography & Video List</div>
+          <span class="badge badge-green">Trek Achievements</span>
+        </div>
+        <div id="photo-spot-checklist"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: GEAR, PHARMACY & TOOLS ==================== -->
     <section id="tab-gear" class="tab-view">
       <div class="card">
         <div class="card-header">
@@ -1253,7 +1329,7 @@ function doGet(e) {
 
   </main>
 
-  <!-- BOTTOM NAVIGATION - Responsive 5 items -->
+  <!-- BOTTOM NAVIGATION - Responsive 6 items -->
   <nav class="bottom-nav no-print">
     <button class="nav-btn active" onclick="switchTab('trip', this)">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1270,6 +1346,10 @@ function doGet(e) {
     <button class="nav-btn" onclick="switchTab('budget', this)">
       <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
       <span>Budget</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('poses', this)">
+      <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Poses</span>
     </button>
     <button class="nav-btn" onclick="switchTab('gear', this)">
       <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -1302,6 +1382,15 @@ function doGet(e) {
       { id: "g9", title: "Robust Trekking Poles", sub: "Crucial on the steep, knee-jarring descent back down to Salleri." }
     ];
 
+    const photoSpotItems = [
+      { id: "ph1", title: "Hillary Suspension Bridge Crossing", sub: "Shoot a high-frame rate tracking video as you walk across the highest bridge." },
+      { id: "ph2", title: "Namche Bazaar Horseshoe View", sub: "Wide panorama from the high ridge viewpoint above the village." },
+      { id: "ph3", title: "Ama Dablam Sunrise Glow", sub: "Capture the golden first-light hitting Ama Dablam from Deboche or Tengboche." },
+      { id: "ph4", title: "Nangkartshang Peak Ridge Pose", sub: "Scenic landscape photo looking down on the Imja Valley basin." },
+      { id: "ph5", title: "EBC Iconic Painted Boulder", sub: "Unfurl your Malaysian flag next to the legendary base camp boulder!" },
+      { id: "ph6", title: "Kala Patthar Daylight Everest Panorama", sub: "Stunning, well-lit portrait of Mount Everest from 5,545m (07:30 AM)." }
+    ];
+
     // ==================== GLOBAL STATE VARIABLES ====================
     let currentDayIndex = 0;
     let currentDestFilter = "All";
@@ -1309,6 +1398,7 @@ function doGet(e) {
     let savedDests = JSON.parse(localStorage.getItem("ebc_saved_dests") || "[]");
     let checkedItems = JSON.parse(localStorage.getItem("ebc_checked_items") || "[]");
     let userNotes = JSON.parse(localStorage.getItem("ebc_notes") || '[{"id":1,"text":"Keep $50 USD crisp bill in wallet before leaving KLIA for KTM Visa on Arrival."},{"id":2,"text":"Ask Thamel money changer for NPR 10,000–15,000 in small NPR 100 and NPR 500 notes."}]');
+    let customPoses = JSON.parse(localStorage.getItem("ebc_custom_poses") || "[]");
 
     let masterMap = null;
     let dayMap = null;
@@ -1324,6 +1414,7 @@ function doGet(e) {
       localStorage.setItem("ebc_saved_dests", JSON.stringify(savedDests));
       localStorage.setItem("ebc_checked_items", JSON.stringify(checkedItems));
       localStorage.setItem("ebc_notes", JSON.stringify(userNotes));
+      localStorage.setItem("ebc_custom_poses", JSON.stringify(customPoses));
       updateProgressUI();
     }
 
@@ -1556,7 +1647,8 @@ function doGet(e) {
         visitedDays,
         savedDests,
         checkedItems,
-        userNotes
+        userNotes,
+        customPoses
       };
 
       fetch(url, {
@@ -1591,6 +1683,7 @@ function doGet(e) {
         savedDests = data.savedDests || [];
         checkedItems = data.checkedItems || [];
         userNotes = data.userNotes || [];
+        customPoses = data.customPoses || [];
 
         saveState();
         renderRouteStrip();
@@ -1598,11 +1691,58 @@ function doGet(e) {
         renderActiveDay();
         renderChecklists();
         renderNotes();
-        alert("Cloud Restore completed successfully! Checklists and Custom Notes are synchronized.");
+        renderCustomPoses();
+        alert("Cloud Restore completed successfully! Checklists, Custom Notes & Poses are synchronized.");
       })
       .catch(err => {
         alert("Restore error: Make sure you deployed the Google Script with 'Anyone' access and permitted CORS GET. Detailed error: " + err.message);
       });
+    }
+
+    // ==================== POSES & PHOTOGRAPHY ORGANIZER ====================
+    function renderCustomPoses() {
+      const grid = document.getElementById("custom-poses-list");
+      if (!customPoses.length) {
+        grid.innerHTML = `<p style="font-size:0.8rem; color:var(--slate); grid-column:span 2;">No custom pose links added yet. Add yours above!</p>`;
+        return;
+      }
+      grid.innerHTML = customPoses.map(p => `
+        <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <span class="badge badge-purple" style="margin-bottom:6px;">Custom Idea</span>
+            <div style="display:flex; gap:4px;">
+              <a href="${p.url}" target="_blank" rel="noopener" class="btn btn-purple" style="padding:4px 8px; font-size:0.7rem;">Link ↗</a>
+              <button class="btn btn-outline" style="padding:4px 8px; font-size:0.7rem;" onclick="deleteCustomPose(${p.id})">Delete</button>
+            </div>
+          </div>
+          <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">${p.title}</h4>
+          <p style="font-size:0.78rem; color:var(--slate); word-break:break-all;">URL: ${p.url}</p>
+        </div>
+      `).join("");
+    }
+
+    function addCustomPose() {
+      const titleInput = document.getElementById("pose-title-input");
+      const urlInput = document.getElementById("pose-url-input");
+      const title = titleInput.value.trim();
+      const url = urlInput.value.trim();
+
+      if (!title || !url) {
+        alert("Please provide both a descriptive title and a TikTok / YouTube link!");
+        return;
+      }
+
+      customPoses.unshift({ id: Date.now(), title, url });
+      titleInput.value = "";
+      urlInput.value = "";
+      saveState();
+      renderCustomPoses();
+    }
+
+    function deleteCustomPose(id) {
+      customPoses = customPoses.filter(p => p.id !== id);
+      saveState();
+      renderCustomPoses();
     }
 
     // ==================== CHECKLISTS RENDERING ====================
@@ -1632,6 +1772,7 @@ function doGet(e) {
 
       document.getElementById("pharmacy-checklist").innerHTML = renderList(pharmacyItems);
       document.getElementById("gear-checklist").innerHTML = renderList(gearItems);
+      document.getElementById("photo-spot-checklist").innerHTML = renderList(photoSpotItems);
     }
 
     // ==================== GENERAL TAB & CONVERSION ====================
@@ -1935,7 +2076,8 @@ function doGet(e) {
         visitedDays,
         savedDests,
         checkedItems,
-        userNotes
+        userNotes,
+        customPoses
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -2217,7 +2359,7 @@ function doGet(e) {
         ],
         waypoints: [
           { name: "Pangboche Village", lat: 27.8576, lng: 86.7891, note: "Stunning valley village under Mt. Ama Dablam." },
-          { name: "Somare Checkpoint", lat: 27.8763, lng: 86.8122, note: "Last warm lunch spot before Dingboche." },
+          { name: "Somare Checkpoint", lat: 27.8763, lng: 86.8122, note: "Last warm lunch stop before Dingboche." },
           { name: "Dingboche Village (4,410m)", lat: 27.8925, lng: 86.8314, note: "High alpine overnight. Surrounded by stone barley fields." }
         ]
       },
@@ -2316,7 +2458,7 @@ function doGet(e) {
           target: "4.5 liters. Crucial to flush lactic acid and stay warm."
         },
         sleep: {
-          lodge: "Standard high teahouse in Gorakshep (NPR 500 / RM 17). Eat where you sleep!",
+          lodge: "Standard high teahouse in Gorakshep (NPR 500 / RM 17). Prepare your dry stone for Subuh Tayamum.",
           cost: "NPR 500 (~RM 17)",
           facilities: "Very basic twin room, frozen common squat toilets, charging strictly in dining room (NPR 300/hour)."
         },
@@ -2690,18 +2832,19 @@ function doGet(e) {
       }
     ];
 
-    // ==================== ON LOAD INITIALIZATION ====================
+    // ==================== DOM INITIALIZATION ====================
     window.addEventListener("DOMContentLoaded", () => {
       initMaps();
       renderRouteStrip();
       renderDaySelector();
       renderActiveDay();
-      renderDestinations();
       renderChecklists();
       renderNotes();
+      renderCustomPoses();
+      renderDestinations();
       updateProgressUI();
+      convertCurrency("npr");
     });
   </script>
 </body>
 </html>
-```
