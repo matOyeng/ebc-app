@@ -1,3 +1,6 @@
+*Note: the links and images in this document may point to external sources. Please review them before opening.*
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -917,8 +920,8 @@ function doGet(e) {
           <div class="logistics-box">
             <h4 style="color:var(--blue);">💧 2. Free Water + Aquatabs vs. Boiled Water</h4>
             <ul class="logistics-list">
-              <li><strong>Days 2–6 & 10–12 (Below 4,000 m — FREE):</strong> Fill your 1L Nalgene & bottles for <strong>FREE</strong> at village community taps or teahouse barrels in Phakding, Namche, and Tengboche. Drop <strong>1 Aquatab per 1L</strong>, shake, wait 30 mins, and add 1 non-caffeinated electrolyte sachet.</li>
-              <li><strong>Days 7–9 (Above 4,400 m — BOILED):</strong> In Dingboche, Lobuche, and Gorakshep, outdoor pipes freeze solid. Buy <strong>Boiled Hot Water (NPR 200–400 / liter)</strong> at dinner and breakfast.</li>
+              <li><strong>Below 4,000 m — FREE:</strong> Fill your 1L Nalgene & bottles for <strong>FREE</strong> at village community taps or teahouse barrels in Phakding, Namche, and Tengboche. Drop <strong>1 Aquatab per 1L</strong>, shake, wait 30 mins, and add 1 non-caffeinated electrolyte sachet.</li>
+              <li><strong>Above 4,400 m — BOILED:</strong> In Dingboche, Lobuche, and Gorakshep, outdoor pipes freeze solid. Buy <strong>Boiled Hot Water (NPR 200–400 / liter)</strong> at dinner and breakfast.</li>
               <li><strong>Nalgene Bed-Warmer Trick:</strong> Fill your 1L wide-mouth Nalgene with boiling water at 8:00 PM, slip it into an insulated sleeve/sock, and hug it inside your sleeping bag all night—then drink it the next morning!</li>
             </ul>
           </div>
@@ -1064,20 +1067,20 @@ function doGet(e) {
                 <td>RM 84</td>
               </tr>
               <tr>
-                <td><strong>Day 12 Return 4WD Jeep</strong></td>
-                <td>Surke ➔ Salleri Return Bolero Jeep (26 May)</td>
+                <td><strong>Day 13 Return 4WD Jeep</strong></td>
+                <td>Surke ➔ Salleri Return Bolero Jeep (27 May)</td>
                 <td>NPR 2,500</td>
                 <td>RM 84</td>
               </tr>
               <tr>
-                <td><strong>Day 13 Return Highway Jeep</strong></td>
-                <td>Salleri ➔ Kathmandu Return Shared Jeep (27 May)</td>
+                <td><strong>Day 14 Return Highway Jeep</strong></td>
+                <td>Salleri ➔ Kathmandu Return Shared Jeep (28 May)</td>
                 <td>NPR 2,500</td>
                 <td>RM 84</td>
               </tr>
               <tr>
                 <td><strong>Day 15 Airport inDrive</strong></td>
-                <td>Kathmandu ➔ Tribhuvan Airport (KTM) (30 May)</td>
+                <td>Kathmandu ➔ Tribhuvan Airport (KTM) (29 May)</td>
                 <td>NPR 400</td>
                 <td>RM 13</td>
               </tr>
@@ -1095,7 +1098,7 @@ function doGet(e) {
               </tr>
               <tr>
                 <td><strong>Official EBC Certificate</strong></td>
-                <td>Completion Certificate at Namche Tourism Desk (Day 10)</td>
+                <td>Completion Certificate at Namche Tourism Desk (Day 12)</td>
                 <td>NPR 500</td>
                 <td>RM 18</td>
               </tr>
@@ -1107,7 +1110,7 @@ function doGet(e) {
               </tr>
               <tr>
                 <td><strong>City & Transit Lodging</strong></td>
-                <td>Night 1 Chabahil (NPR 500–700) + Nights 13–14 KTM (NPR 1,800)</td>
+                <td>Night 1 Chabahil (NPR 500–700) + Night 14 KTM (NPR 1,800)</td>
                 <td>NPR 2,500</td>
                 <td>RM 84</td>
               </tr>
@@ -1207,7 +1210,7 @@ function doGet(e) {
           <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
               <span class="badge badge-blue" style="margin-bottom:6px;">Pose Setup 3</span>
-              <a href="https://vt.tiktok.com/ZSsXhYB59/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+              <a href="https://vt.tiktok.com/ZSss4Syra/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
             </div>
             <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">☕ Teahouse Window Cozy Cut</h4>
             <p style="font-size:0.78rem; color:var(--slate);">Holding a steaming cup of ginger-lemon tea in front of a frost-rimmed dining room window in Lobuche/Gorakshep.</p>
@@ -1360,6 +1363,37 @@ function doGet(e) {
   <!-- Leaflet JS for Interactive Map -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
+    // ==================== CORE DATABASES ====================
+    const pharmacyItems = [
+      { id: "p1", title: "Acetazolamide (Diamox)", sub: "Prophylaxis: 125mg twice daily (half-tablet). Prevents acute mountain sickness (AMS)." },
+      { id: "p2", title: "WHO-Standard ORS (Jeevan Jal)", sub: "Do not use raw pink salt or caffeinated Extra Joss. Restores vital fluids safely." },
+      { id: "p3", title: "Aquatabs (Water Purifier)", sub: "1 tablet per 1L water. Wait 30 mins. Essential to bypass high bottled water costs." },
+      { id: "p4", title: "Ibuprofen / Paracetamol", sub: "Pain relief for muscle soreness, fatigue, and altitude headaches." },
+      { id: "p5", title: "Imodium (Loperamide)", sub: "Emergency stopping power for unexpected travelers' diarrhea." },
+      { id: "p6", title: "Decolgen / Cough Lozenges", sub: "Protects throat from cold, dry high-altitude air and 'Khumbu Cough'." }
+    ];
+
+    const gearItems = [
+      { id: "g1", title: "Layer 1: Thermal Base Set (Merino Wool)", sub: "Keep skin dry. Bring 1 set for trekking, 1 set strictly for warm sleeping." },
+      { id: "g2", title: "Layer 2: Mid-layer Polar Fleece", sub: "Insulating middle layer for cold mornings and chilly teahouses." },
+      { id: "g3", title: "Layer 3: Windproof Jacket / Outer Shell", sub: "Your shield against the high-altitude gusts above 3,500m." },
+      { id: "g4", title: "Layer 4: Rented 800-FP Down Jacket", sub: "Rent in Thamel (~NPR 120/day). Use RM50 Shopee puffer strictly below 3,000m." },
+      { id: "g5", title: "Trekking Pants (Quick-Dry)", sub: "Water-resistant, durable, and highly breathable. Bring 2 pairs." },
+      { id: "g6", title: "Worn-In Hiking Boots", sub: "Do not wear brand new boots. Ensure they are broken-in with good ankle support." },
+      { id: "g7", title: "Shopee Knitted Beanie", sub: "Warm acrylic beanie. Wear under windproof jacket hood at high altitude." },
+      { id: "g8", title: "Microfiber Buff / Neck Gaiter", sub: "Crucial to block trail dust, yak debris, and cold drafts. Bring 2." },
+      { id: "g9", title: "Robust Trekking Poles", sub: "Crucial on the steep, knee-jarring descent back down to Salleri." }
+    ];
+
+    const photoSpotItems = [
+      { id: "ph1", title: "Hillary Suspension Bridge Crossing", sub: "Shoot a high-frame rate tracking video as you walk across the highest bridge." },
+      { id: "ph2", title: "Namche Bazaar Horseshoe View", sub: "Wide panorama from the high ridge viewpoint above the village." },
+      { id: "ph3", title: "Ama Dablam Sunrise Glow", sub: "Capture the golden first-light hitting Ama Dablam from Deboche or Tengboche." },
+      { id: "ph4", title: "Nangkartshang Peak Ridge Pose", sub: "Scenic landscape photo looking down on the Imja Valley basin." },
+      { id: "ph5", title: "EBC Iconic Painted Boulder", sub: "Unfurl your Malaysian flag next to the legendary base camp boulder!" },
+      { id: "ph6", title: "Kala Patthar Daylight Everest Panorama", sub: "Stunning, well-lit portrait of Mount Everest from 5,545m (07:30 AM)." }
+    ];
+
     // ==================== GLOBAL STATE VARIABLES ====================
     let currentDayIndex = 0;
     let currentDestFilter = "All";
@@ -1432,13 +1466,13 @@ function doGet(e) {
         { name: "Day 3: Surke Trailhead (2,290m)", lat: 27.6744, lng: 86.7214, dayIdx: 2 },
         { name: "Day 3: Phakding (2,610m)", lat: 27.7403, lng: 86.7128, dayIdx: 2 },
         { name: "Day 4: Namche Bazaar (3,440m)", lat: 27.8069, lng: 86.7140, dayIdx: 3 },
-        { name: "Day 5: Tengboche / Deboche (3,820m)", lat: 27.8361, lng: 86.7639, dayIdx: 4 },
-        { name: "Day 6: Dingboche (4,410m)", lat: 27.8925, lng: 86.8314, dayIdx: 5 },
-        { name: "Day 7: Lobuche (4,910m)", lat: 27.9486, lng: 86.8103, dayIdx: 6 },
-        { name: "Day 8: Gorakshep (5,140m)", lat: 27.9806, lng: 86.8286, dayIdx: 7 },
-        { name: "Day 8: Everest Base Camp (5,364m)", lat: 28.0026, lng: 86.8528, dayIdx: 7 },
-        { name: "Day 9: Kala Patthar (5,545m)", lat: 27.9958, lng: 86.8284, dayIdx: 8 },
-        { name: "Day 9: Pheriche (4,240m)", lat: 27.8947, lng: 86.8197, dayIdx: 8 }
+        { name: "Day 6: Tengboche / Deboche (3,820m)", lat: 27.8361, lng: 86.7639, dayIdx: 5 },
+        { name: "Day 7: Dingboche (4,410m)", lat: 27.8925, lng: 86.8314, dayIdx: 6 },
+        { name: "Day 9: Lobuche (4,910m)", lat: 27.9486, lng: 86.8103, dayIdx: 8 },
+        { name: "Day 10: Gorakshep (5,140m)", lat: 27.9806, lng: 86.8286, dayIdx: 9 },
+        { name: "Day 10: Everest Base Camp (5,364m)", lat: 28.0026, lng: 86.8528, dayIdx: 9 },
+        { name: "Day 11: Kala Patthar (5,545m)", lat: 27.9958, lng: 86.8284, dayIdx: 10 },
+        { name: "Day 11: Pheriche (4,240m)", lat: 27.8947, lng: 86.8197, dayIdx: 10 }
       ];
 
       masterStops.forEach(s => {
@@ -1968,7 +2002,7 @@ function doGet(e) {
               </div>
               <div style="display:flex; gap:6px;">
                 <a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener" class="btn btn-blue no-print" style="padding:6px 10px;">🗺️ Map</a>
-                <button class="btn btn-outline no-print" style="padding:6px 10px;" onclick="toggleSaveDest('${d.id}')">
+                <button class="btn btn-outline" style="padding:6px 10px;" onclick="toggleSaveDest('${d.id}')">
                   ${isSaved ? '★ Saved' : '☆ Save'}
                 </button>
               </div>
@@ -2063,18 +2097,744 @@ function doGet(e) {
       window.print();
     }
 
-    // ==================== INITIALIZE APP ====================
-    window.addEventListener("DOMContentLoaded", () => {
-      updateProgressUI();
-      renderRouteStrip();
-      renderDaySelector();
-      renderActiveDay();
-      renderDestinations();
-      renderChecklists();
-      renderNotes();
-      renderCustomPoses();
-      initMaps();
-    });
+    // ==================== 15-DAY ITINERARY DATASET ====================
+    const itineraryDays = [
+      {
+        day: 1,
+        date: "15 May 2026 (Fri)",
+        statusBadge: "Kuala Lumpur ➔ Kathmandu",
+        title: "KLIA Departure ➔ Tribhuvan International Airport (KTM) ➔ Chabahil Chowk",
+        elevation: "1,400 m (KTM) • 1,400 m (Chabahil)",
+        distance: "0 km (Flight & Taxi)",
+        duration: "Transit",
+        prayer: "🕌 04:15 AM Subuh at KLIA / flight boarding gate. No frozen pipes. Perform normal ablution.",
+        clothing: "Comfortable flight clothes, light hoodie, sneakers.",
+        meals: {
+          breakfast: "Nasi Lemak / Coffee at KLIA Departure Lounge.",
+          lunch: "On-board Malindo Air/Nepal Airlines transit lunch.",
+          dinner: "Local veg thali or hot vegetable momos at Chabahil Chowk (NPR 350 / RM 12)."
+        },
+        water: {
+          source: "Mineral water purchased in Kathmandu or Chabahil. Safe tap water is unavailable in the city.",
+          target: "2.5 to 3 liters. Keep hydrated to flush out travel fatigue."
+        },
+        sleep: {
+          lodge: "Standard budget guest house near Chabahil Chowk (negotiate NPR 500-700 / RM 17-23).",
+          cost: "NPR 600 (~RM 20)",
+          facilities: "En-suite Western toilet, paid hot gas shower (NPR 200), free Wi-Fi, wall plug charging included."
+        },
+        proTips: "Ensure your physical $50 USD bill is crisp, has no tears, and is kept ready in your passport to buy your 30-Day Visa on Arrival in 2 minutes.",
+        stops: [
+          { time: "05:00 AM", title: "Arrive KLIA", desc: "Check-in luggage, clear immigration, and perform Subuh prayer." },
+          { time: "07:15 AM", title: "Board Flight", desc: "Fly towards Kathmandu, Nepal (approx. 4.5 hours flight time)." },
+          { time: "10:30 AM", title: "KTM Airport", desc: "Land at Tribhuvan International Airport (local Nepal time). Head to the Visa on Arrival queue." },
+          { time: "11:15 AM", title: "Immigration & Luggage", desc: "Pay $50 USD cash at the counter, get visa stamp, and collect bags." },
+          { time: "12:00 PM", title: "Taxi / inDrive to Chabahil", desc: "Book an inDrive ride to Chabahil Chowk (NPR 400). Check into your budget guesthouse." },
+          { time: "02:00 PM", title: "Jeep Booking & Cash Exchange", desc: "Go to Chabahil Counter, buy your Day 2 Sumo jeep ticket to Salleri (NPR 2,500). Exchange your $600 USD cash into Nepali Rupees at a local money changer." },
+          { time: "06:30 PM", title: "Dinner & Early Sleep", desc: "Eat a hearty dinner, pack your daypack, and sleep early for tomorrow's early morning jeep." }
+        ],
+        waypoints: [
+          { name: "Tribhuvan Airport (KTM)", lat: 27.6966, lng: 85.3591, note: "Arrival airport. Purchase your 30-day visa here." },
+          { name: "Chabahil Chowk Guesthouse", lat: 27.7172, lng: 85.3465, note: "Stay here to be near the morning jeep terminal." }
+        ]
+      },
+      {
+        day: 2,
+        date: "16 May 2026 (Sat)",
+        statusBadge: "Highway Jeep Transit",
+        title: "Chabahil Chowk ➔ Salleri (Shared Tata Sumo)",
+        elevation: "1,400 m to 2,190 m (Salleri)",
+        distance: "270 km (Mountain Roads)",
+        duration: "9 - 10 hours",
+        prayer: "🕌 04:00 AM - 04:30 AM Subuh in Chabahil room. Normal ablution. Board jeep at 04:45 AM.",
+        clothing: "Comfortable long sleeve shirt, trekking pants, sneakers.",
+        meals: {
+          breakfast: "Quick biscuits, bananas, and black tea at Chabahil roadside tea stalls before boarding.",
+          lunch: "Local Veg Dal Bhat at a highway riverside dhaba (NPR 400 / RM 13).",
+          dinner: "Warm noodle soup or Veg Dal Bhat at your Salleri teahouse (NPR 450 / RM 15)."
+        },
+        water: {
+          source: "Bottled mineral water purchased at highway stops. Avoid tap water along the highway.",
+          target: "2.5 liters. Don't overdrink right before bumpy roads to avoid emergency stops."
+        },
+        sleep: {
+          lodge: "Local budget lodge near Salleri Jeep Stand (NPR 500 / RM 17).",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Squat toilet, solar-heated hot shower (NPR 300), charging in dining room (NPR 100/hour)."
+        },
+        proTips: "Sit in the middle or front row of the Tata Sumo jeep. The back row experiences intense bouncing on dirt roads.",
+        stops: [
+          { time: "04:30 AM", title: "Checkout & Board Sumo", desc: "Walk to the Chabahil Sumo counter with your bags. Load luggage onto the roof rack." },
+          { time: "05:00 AM", title: "Jeep Departure", desc: "Sumo departs Kathmandu. Breathtaking views of the Sunkoshi River as you wind through hills." },
+          { time: "11:30 AM", title: "Lunch Stop", desc: "Riverside highway stop for delicious, hot Veg Dal Bhat. Fast service." },
+          { time: "03:30 PM", title: "Arrive Salleri", desc: "Jeep arrives at Salleri bazaar. Walk to your teahouse and check in." },
+          { time: "04:30 PM", title: "Book Bolero Jeep", desc: "Secure your shared seat on tomorrow morning's 4WD Bolero Jeep to Surke (NPR 2,500)." },
+          { time: "06:30 PM", title: "Dinner & Setup", desc: "Enjoy dinner, pre-order breakfast for 05:00 AM tomorrow, and pack for the trail." }
+        ],
+        waypoints: [
+          { name: "Chabahil Jeep Stand", lat: 27.7172, lng: 85.3465, note: "Sumo departure point at 05:00 AM sharp." },
+          { name: "Salleri Jeep Hub", lat: 27.5028, lng: 86.5861, note: "Arrival in Salleri. Change to 4WD Bolero for Surke route." }
+        ]
+      },
+      {
+        day: 3,
+        date: "17 May 2026 (Sun)",
+        statusBadge: "4WD Jeep + First Trek Day",
+        title: "Salleri ➔ Surke Trailhead (4WD Bolero Jeep) ➔ Trek to Phakding",
+        elevation: "2,190 m ➔ 2,290 m (Surke) ➔ 2,610 m (Phakding)",
+        distance: "65 km jeep + 9 km trek",
+        duration: "5 hours jeep + 3.5 hours trek",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Salleri room. Normal ablution. Board Bolero jeep at 05:15 AM.",
+        clothing: "Layer 1 (Merino Wool base) + Layer 3 Windbreaker shell + Hiking boots.",
+        meals: {
+          breakfast: "Oatmeal porridge, fried egg, and black tea in Salleri (05:00 AM).",
+          lunch: "Sherpa stew (Veg Syakpa) or garlic noodle soup in Surke (NPR 500 / RM 17).",
+          dinner: "Veg Dal Bhat at Phakding teahouse (NPR 600 / RM 20). Free refills!"
+        },
+        water: {
+          source: "Fill bottles from the community tap in Surke or Phakding for FREE. Use 1 Aquatab per 1L, wait 30 mins.",
+          target: "3.5 liters. Proactively hydrate as you begin active hiking."
+        },
+        sleep: {
+          lodge: "Standard teahouse in Phakding (NPR 500 / RM 17). Eat where you sleep!",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Twin sharing room, common squat toilet, gas shower (NPR 400), free Wi-Fi in dining room."
+        },
+        proTips: "This is Day 3. Take your first half-tablet (125mg) of Diamox with dinner tonight. It acts as proactive prophylaxis before ascending to Namche Bazaar (3,440m) tomorrow.",
+        stops: [
+          { time: "05:30 AM", title: "Board 4WD Bolero", desc: "Board the rugged Mahindra Bolero Jeep. Roads are unpaved, extremely bumpy, and narrow." },
+          { time: "11:00 AM", title: "Arrive Surke", desc: "Jeep journey ends in Surke village. Unload bags, have a warm lunch, and adjust trekking gear." },
+          { time: "12:00 PM", title: "Begin Trekking!", desc: "Walk past cascading streams, traditional stone houses, and beautiful pine forests." },
+          { time: "01:30 PM", title: "Pass Chheplung", desc: "Join the classical Lukla-EBC trekking trail. Notice the increased trail traffic and stunning Mani stones." },
+          { time: "03:30 PM", title: "Arrive Phakding", desc: "Reach Phakding. Check into your cozy teahouse. Take your Diamox (125mg) with dinner." }
+        ],
+        waypoints: [
+          { name: "Surke Trailhead", lat: 27.6744, lng: 86.7214, note: "End of road link. Put on boots, grab trekking poles." },
+          { name: "Phakding (2,610m)", lat: 27.7403, lng: 86.7128, note: "First trail overnight stay." }
+        ]
+      },
+      {
+        day: 4,
+        date: "18 May 2026 (Mon)",
+        statusBadge: "Steep Valley Hike",
+        title: "Phakding ➔ Monjo National Park Gate ➔ Namche Bazaar",
+        elevation: "2,610 m ➔ 2,835 m (Monjo) ➔ 3,440 m (Namche)",
+        distance: "11 km",
+        duration: "5.5 - 6.5 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Phakding. Normal ablution. Hit the trail at 07:00 AM.",
+        clothing: "Layer 1 base + breathable tee + Layer 3 windbreaker. Keep layers easy to zip open during steep ascents.",
+        meals: {
+          breakfast: "Tibetan bread with honey, omelette, milk tea (06:00 AM).",
+          lunch: "Veg Fried Rice or Macaroni with cheese in Jorsalle (NPR 700 / RM 23).",
+          dinner: "Warm Garlic Soup (helps with altitude) + Veg Dal Bhat at Namche (NPR 850 / RM 28)."
+        },
+        water: {
+          source: "Free community water tap at Monjo checkpoint. Drop 1 Aquatab per 1L bottle.",
+          target: "4 liters. Essential to drink heavily while climbing up Namche Hill."
+        },
+        sleep: {
+          lodge: "Budget teahouse in Namche Bazaar (NPR 500 / RM 17). Eat where you sleep!",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Attached toilet (common), hot gas shower (NPR 500), paid Wi-Fi (NPR 300), charging in room (NPR 200)."
+        },
+        proTips: "Take your second Diamox dose (125mg) at breakfast. The climb up Namche Hill is 600m of continuous, steep forest switchbacks. Walk slowly (Sherpa pace: 'Bistarai, bistarai').",
+        stops: [
+          { time: "07:00 AM", title: "Depart Phakding", desc: "Cross spectacular suspension bridges spanning the Dudh Koshi River." },
+          { time: "09:30 AM", title: "Monjo Permits Gate", desc: "Purchase Khumbu Pasang Lhamu Permit (NPR 3,000) and Sagarmatha National Park Permit (NPR 3,000) at Monjo checkpoints." },
+          { time: "11:00 AM", title: "Lunch in Jorsalle", desc: "Last lunch stop before the grueling climb. Fill up on carbs." },
+          { time: "12:30 PM", title: "Hillary Suspension Bridge", desc: "Cross the highest, most scenic bridge on the trail. Set up your DJI Action for a tracking video." },
+          { time: "01:00 PM", title: "Namche Hill Climb", desc: "Tackle the steep, dusty zig-zag trail. Take rest breaks every 15 minutes." },
+          { time: "03:30 PM", title: "Arrive Namche Bazaar", desc: "Reach the beautiful amphitheater of Namche. Check in, relax, and dry off." }
+        ],
+        waypoints: [
+          { name: "Monjo Permit Checkpoint", lat: 27.7781, lng: 86.7239, note: "Keep cash ready for permits (NPR 6,000 total)." },
+          { name: "Hillary Suspension Bridge", lat: 27.7963, lng: 86.7198, note: "Iconic high suspension bridge over Dudh Koshi." },
+          { name: "Namche Bazaar (3,440m)", lat: 27.8069, lng: 86.7140, note: "Overnight in the Sherpa Capital." }
+        ]
+      },
+      {
+        day: 5,
+        date: "19 May 2026 (Tue)",
+        statusBadge: "Acclimatization Day",
+        title: "Namche Bazaar: Hike to Everest View Hotel & Khumjung",
+        elevation: "3,440 m ➔ 3,880 m (Everest View Hotel) ➔ 3,440 m (Namche)",
+        distance: "5 km (Loop Hike)",
+        duration: "3 - 4 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Namche. Normal ablution. Walk starts at 07:30 AM.",
+        clothing: "Layer 1 base + Layer 2 fleece. Wind breaker in daypack. Beanie and sunglasses.",
+        meals: {
+          breakfast: "Pancake with banana, boiled eggs, and ginger lemon tea (06:30 AM).",
+          lunch: "Snacks at Everest View Hotel or momos in Khumjung (NPR 650 / RM 22).",
+          dinner: "Warm potato soup, Sherpa stew, and black tea at Namche (NPR 800 / RM 27)."
+        },
+        water: {
+          source: "Fill at teahouse or community tap. Add 1 Aquatab per 1L.",
+          target: "3.5 liters. Hydration is critical on rest/acclimatization days."
+        },
+        sleep: {
+          lodge: "Same teahouse in Namche Bazaar.",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Standard common facilities. Enjoy your second night in Namche."
+        },
+        proTips: "Golden Rule: 'Climb high, sleep low.' Hiking to 3,880m stimulates red blood cell production, making the rest of your high-altitude trek significantly safer. Take Diamox (125mg) twice daily.",
+        stops: [
+          { time: "07:30 AM", title: "Acclimatization Hike", desc: "Climb the steep ridge above Namche towards the Syangboche airstrip." },
+          { time: "09:30 AM", title: "Everest View Hotel", desc: "Arrive at the famous luxury hotel. Sit on the terrace for your first direct, panoramic view of Mt. Everest, Lhotse, and Ama Dablam." },
+          { time: "11:00 AM", title: "Visit Khumjung", desc: "Optionally walk down to Khumjung village to see the Hillary School and Khumjung monastery (home of the Yeti scalp)." },
+          { time: "01:30 PM", title: "Return to Namche", desc: "Descend back into Namche Bazaar. Spend the afternoon browsing shops, bakeries, or visiting the Sherpa Museum." },
+          { time: "06:30 PM", title: "Dinner & Pack", desc: "Enjoy dinner, pre-order breakfast, and pack. Tomorrow we head deeper into the valley." }
+        ],
+        waypoints: [
+          { name: "Syangboche Airstrip", lat: 27.8118, lng: 86.7115, note: "Unpaved airstrip with wide valley views." },
+          { name: "Everest View Hotel (3,880m)", lat: 27.8248, lng: 86.7188, note: "Stunning outdoor panoramic terrace. Great photography spot." }
+        ]
+      },
+      {
+        day: 6,
+        date: "20 May 2026 (Wed)",
+        statusBadge: "Ridge & Forest Hike",
+        title: "Namche Bazaar ➔ Tengboche Ridge ➔ Deboche Village",
+        elevation: "3,440 m ➔ 3,860 m (Tengboche) ➔ 3,820 m (Deboche)",
+        distance: "10 km",
+        duration: "5 - 6 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Namche. Normal ablution. Depart at 07:00 AM.",
+        clothing: "Layer 1 base + Layer 2 fleece + Layer 3 windproof shell. Gloves and beanie.",
+        meals: {
+          breakfast: "Hot porridge with apple, boiled eggs, and tea (06:00 AM).",
+          lunch: "Veg Dal Bhat at Phungi Thenga near the suspension bridge (NPR 750 / RM 25).",
+          dinner: "Warm potato rosti, veg garlic soup at Deboche teahouse (NPR 800 / RM 27)."
+        },
+        water: {
+          source: "Fill at Phungi Thenga lunch stop or Deboche teahouse tap. Treat with 1 Aquatab.",
+          target: "4 liters. Keep sipping constantly during the steep climb to Tengboche."
+        },
+        sleep: {
+          lodge: "Standard cozy lodge in Deboche (NPR 500 / RM 17). Deboche is slightly lower, warmer, and less windy than Tengboche.",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Twin room, common toilet. Solar hot shower (NPR 500), charging in dining room."
+        },
+        proTips: "Tengboche Monastery holds a public prayer session at 3:00 PM daily. It is deeply spiritual and calming. Take your Diamox doses (125mg x 2) on schedule.",
+        stops: [
+          { time: "07:00 AM", title: "Depart Namche", desc: "Walk along the breathtaking, flat cliffside trail looking down at Jorsalle." },
+          { time: "09:30 AM", title: "Descend to Phungi Thenga", desc: "Descent through rhododendron forests to the bridge checkpoint. Have an early lunch." },
+          { time: "11:00 AM", title: "Steep Tengboche Hill", desc: "Tackle the steep, dusty 2-hour forest switchback climb to the top of Tengboche ridge." },
+          { time: "01:30 PM", title: "Reach Tengboche Monastery", desc: "Explore the beautiful monastery. Take photos of Mt. Everest and Ama Dablam standing side-by-side." },
+          { time: "03:00 PM", title: "Monastery Ceremony", desc: "Sit quietly inside the prayer hall and witness the chanting monks." },
+          { time: "04:00 PM", title: "Walk down to Deboche", desc: "A gentle 15-minute downhill walk through beautiful birch forests to Deboche." }
+        ],
+        waypoints: [
+          { name: "Phungi Thenga Bridge", lat: 27.8284, lng: 86.7456, note: "River crossing and popular lunch stop." },
+          { name: "Tengboche Monastery (3,860m)", lat: 27.8361, lng: 86.7639, note: "Spiritual center. Unrivaled Ama Dablam vistas." },
+          { name: "Deboche Village (3,820m)", lat: 27.8428, lng: 86.7744, note: "Quieter, warmer alternative to Tengboche ridge." }
+        ]
+      },
+      {
+        day: 7,
+        date: "21 May 2026 (Thu)",
+        statusBadge: "Alpine Valley Trek",
+        title: "Deboche ➔ Pangboche (3,930 m) ➔ Dingboche",
+        elevation: "3,820 m ➔ 3,930 m (Pangboche) ➔ 4,410 m (Dingboche)",
+        distance: "11 km",
+        duration: "5 - 6 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Deboche. Normal ablution. Depart trail at 07:00 AM.",
+        clothing: "Layer 1 base + Layer 2 fleece + Layer 3 windproof jacket. Put on warmer gloves and thick thermal socks.",
+        meals: {
+          breakfast: "Scrambled eggs on toast, hash brown potato, tea (06:00 AM).",
+          lunch: "Sherpa stew or Veg macaroni in Somare (NPR 800 / RM 27).",
+          dinner: "Veg Dal Bhat or potato rissoles with garlic soup at Dingboche (NPR 950 / RM 32)."
+        },
+        water: {
+          source: "Fill from the tap in Somare. At Dingboche, water pipes start freezing. Ask for boiled water (NPR 250/L) or use Aquatabs.",
+          target: "4 liters. Essential to drink heavily as you cross the critical 4,000m threshold."
+        },
+        sleep: {
+          lodge: "Budget stone teahouse in Dingboche (NPR 500 / RM 17). Eat where you sleep!",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Twin room, common toilet. No hot showers above 4,000m to prevent cold/cough. Paid Wi-Fi cards (NPR 700)."
+        },
+        proTips: "We are now crossing 4,000m. This is where the landscape becomes dry, rocky, and alpine. Never take a hot shower above 4,000m! Keep your fingers and head covered to prevent wind chill.",
+        stops: [
+          { time: "07:00 AM", title: "Depart Deboche", desc: "Cross a steel bridge suspended over a roaring canyon. Hike past ancient stone Mani walls." },
+          { time: "09:00 AM", title: "Pangboche Village", desc: "Walk past the village under the massive face of Ama Dablam. Views are spectacular." },
+          { time: "11:00 AM", title: "Somare Lunch Stop", desc: "Warm up with garlic soup and noodles inside a cozy wood-paneled dining room." },
+          { time: "12:30 PM", title: "Trail Fork", desc: "Reach the trail split. The left goes to Pheriche; we take the right into Imja Valley towards Dingboche." },
+          { time: "03:00 PM", title: "Arrive Dingboche", desc: "Enter the stone-walled village of Dingboche. Check in, enjoy hot tea, and rest." }
+        ],
+        waypoints: [
+          { name: "Pangboche Village", lat: 27.8576, lng: 86.7891, note: "Stunning valley village under Mt. Ama Dablam." },
+          { name: "Somare Checkpoint", lat: 27.8763, lng: 86.8122, note: "Last warm lunch spot before Dingboche." },
+          { name: "Dingboche Village (4,410m)", lat: 27.8925, lng: 86.8314, note: "High alpine overnight. Surrounded by stone barley fields." }
+        ]
+      },
+      {
+        day: 8,
+        date: "22 May 2026 (Fri)",
+        statusBadge: "Acclimatization Day",
+        title: "Dingboche: Hike to Nangkartshang Peak Viewpoint",
+        elevation: "4,410 m ➔ 5,083 m (Nangkartshang) ➔ 4,410 m (Dingboche)",
+        distance: "4 km (Steep Loop)",
+        duration: "3 - 4 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Dingboche. *Note:* Pipes are likely frozen. Use a clean dry stone for *Tayamum* (dry ablution) inside your room.",
+        clothing: "Layer 1 base + Layer 2 fleece + Layer 3 windproof shell. Gloves, beanie, neck buff, and sunglasses.",
+        meals: {
+          breakfast: "Tibetan bread, fried egg, baked beans, milk tea (06:30 AM).",
+          lunch: "Vegetable soup or potato momos in Dingboche after descent (NPR 750 / RM 25).",
+          dinner: "Special Veg Dal Bhat and hot lemon ginger water in Dingboche (NPR 950 / RM 32)."
+        },
+        water: {
+          source: "Buy boiled hot water (NPR 300 / liter) at dinner and breakfast. Keeps you warm and hydrated.",
+          target: "4 liters. Keep sipping water constantly throughout the day."
+        },
+        sleep: {
+          lodge: "Same teahouse in Dingboche.",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Same common facilities. Keep your sleeping bag zipped up tight."
+        },
+        proTips: "Nangkartshang Peak climb is steep but offers some of the best views of Makalu, Island Peak, and the massive Imja Glacier. Climb slowly and do not push to the very top if feeling dizzy. Diamox (125mg x 2) is mandatory.",
+        stops: [
+          { time: "07:30 AM", title: "Begin Ridge Climb", desc: "Climb the steep, grassy and rocky ridge directly behind Dingboche." },
+          { time: "09:30 AM", title: "Nangkartshang Viewpoint", desc: "Reach the prayer-flag covered viewpoint (approx. 4,800m - 5,000m). Enjoy the outstanding, jaw-dropping panoramas." },
+          { time: "11:00 AM", title: "Descend to Dingboche", desc: "Trek back down the steep dirt path. Take care of your knees." },
+          { time: "12:30 PM", title: "Lunch & Relax", desc: "Have lunch, dry your wet hiking clothes under the dining room glass roof, and rest." },
+          { time: "03:00 PM", title: "Trekker Seminar", desc: "Rest your legs. Read your guide, organize camera gear, and play card games in the cozy heated dining room." }
+        ],
+        waypoints: [
+          { name: "Nangkartshang Peak Viewpoint", lat: 27.9024, lng: 86.8402, note: "Steep acclimatization ridge climb. Views of Makalu (8,481m)." }
+        ]
+      },
+      {
+        day: 9,
+        date: "23 May 2026 (Sat)",
+        statusBadge: "Moraine Hike",
+        title: "Dingboche ➔ Thukla Pass (4,830 m) ➔ Lobuche",
+        elevation: "4,410 m ➔ 4,620 m (Dughla) ➔ 4,830 m (Thukla Pass) ➔ 4,910 m (Lobuche)",
+        distance: "8 km",
+        duration: "4.5 - 5.5 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Dingboche. Perform dry *Tayamum* inside your room due to freezing water pipes.",
+        clothing: "Layer 1 base + Layer 2 fleece + Layer 3 wind shell. Wear your Shopee beanie and neck buff.",
+        meals: {
+          breakfast: "Hot oatmeal porridge, boiled egg, black tea (06:00 AM).",
+          lunch: "Garlic soup + Veg noodle stew at Dughla / Yak Hotel (NPR 850 / RM 28).",
+          dinner: "Warm potato soup, cheese rissoles, hot water at Lobuche (NPR 1,000 / RM 34)."
+        },
+        water: {
+          source: "Purchase boiled hot water from Lobuche teahouse (NPR 350 / liter). Thermos is highly recommended.",
+          target: "4 liters. Essential to combat extreme dry air (prevents Khumbu cough)."
+        },
+        sleep: {
+          lodge: "Standard teahouse in Lobuche (NPR 500 / RM 17). Eat where you sleep!",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Basic twin wooden room. Common drop/squat toilet (often frozen at night). Solar power charging in dining room (paid)."
+        },
+        proTips: "Thukla Pass has a solemn, heartbreaking memorial site with chortens dedicated to climbers who died on Mt. Everest. Take a moment of silence here. Keep taking Diamox (125mg x 2).",
+        stops: [
+          { time: "07:00 AM", title: "Depart Dingboche", desc: "Walk along a wide, barren valley trail under the colossal peaks of Cholatse and Tawache." },
+          { time: "09:30 AM", title: "Arrive Dughla (4,620m)", desc: "Stop at the foot of the massive Khumbu Glacier moraine for a warm tea break or early lunch." },
+          { time: "11:00 AM", title: "Climb Thukla Pass", desc: "Tackle the short but incredibly steep, loose-gravel climb up the glacier wall." },
+          { time: "12:00 PM", title: "Everest Memorial Site", desc: "Reach the top of Thukla Pass. Walk past the stone monuments of fallen mountaineers." },
+          { time: "12:30 PM", title: "Hike along Moraine", desc: "Trek along the lateral moraine of the Khumbu Glacier. The path is rocky but relatively flat." },
+          { time: "02:30 PM", title: "Arrive Lobuche", desc: "Check into your teahouse. Spend the afternoon in your warm sleeping bag." }
+        ],
+        waypoints: [
+          { name: "Dughla (Yak Hotel)", lat: 27.9158, lng: 86.8166, note: "Teahouses at the base of the Thukla Pass climb." },
+          { name: "Thukla Pass Memorials", lat: 27.9254, lng: 86.8142, note: "Climbers memorial park at 4,830m." },
+          { name: "Lobuche Settlement (4,910m)", lat: 27.9486, lng: 86.8103, note: "High altitude glacial moraine stop." }
+        ]
+      },
+      {
+        day: 10,
+        date: "24 May 2026 (Sun)",
+        statusBadge: "EBC SUMMIT PUSH!",
+        title: "Lobuche ➔ Gorakshep (5,140 m) ➔ EVEREST BASE CAMP (5,364 m) ➔ Gorakshep",
+        elevation: "4,910 m ➔ 5,140 m (Gorakshep) ➔ 5,364 m (EBC) ➔ 5,140 m (Gorakshep)",
+        distance: "12 km (Moraine Hike)",
+        duration: "7 - 8.5 hours (Long, Demanding Day)",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Lobuche. Perform dry *Tayamum* in your room. Depart trail at 06:00 AM sharp.",
+        clothing: "Full 4-Layer System: Layer 1 base + Layer 2 fleece + Layer 3 windproof + Layer 4 rented Down Jacket. Inner gloves + heavy outer mittens.",
+        meals: {
+          breakfast: "Hot oatmeal porridge, fried eggs, and milk tea in Lobuche (05:30 AM).",
+          lunch: "Snack bars, snickers, and hot thermos tea on the trail to EBC.",
+          dinner: "Warm Sherpa stew, garlic soup, and ginger tea in Gorakshep (NPR 1,100 / RM 37)."
+        },
+        water: {
+          source: "Purchase boiled hot water from Gorakshep teahouse (NPR 400 / liter). Keep it insulated.",
+          target: "4.5 liters. Crucial to flush lactic acid and stay warm."
+        },
+        sleep: {
+          lodge: "Standard high teahouse in Gorakshep (NPR 500 / RM 17). Prepare your dry stone for Subuh Tayamum.",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Very basic twin room, frozen common squat toilets, charging strictly in dining room (NPR 300/hour)."
+        },
+        proTips: "This is your primary goal! Walk at an incredibly slow, steady pace. Keep your chin and nose covered with your buff to filter dry, freezing glacial dust. Once at EBC, take your photos, celebrate, and start returning immediately. Avoid staying at EBC more than 30 minutes.",
+        stops: [
+          { time: "06:00 AM", title: "Depart Lobuche", desc: "Walk along the rough, boulder-strewn edge of the Khumbu Glacier. Keep an eye out for loose rock fall." },
+          { time: "09:00 AM", title: "Reach Gorakshep", desc: "Check into your teahouse, drop your heavy backpack, and grab your lightweight daypack (with water, windproof jacket, and camera)." },
+          { time: "10:00 AM", title: "Depart for EBC", desc: "Trek along the ridge above the Khumbu Glacier. The path is narrow and moves over rocky, uneven terrain." },
+          { time: "01:00 PM", title: "EVEREST BASE CAMP!", desc: "Step onto the glacier. You are at 5,364m! Take photos with the EBC boulder, hold your national flag, and listen to the cracking glacier ice." },
+          { time: "01:30 PM", title: "Return to Gorakshep", desc: "Begin the 3-hour walk back along the moraine trail. Watch your steps as fatigue sets in." },
+          { time: "04:30 PM", title: "Arrive Gorakshep", desc: "Collapse into your room. Drink a warm cup of garlic soup. Rest your aching legs." }
+        ],
+        waypoints: [
+          { name: "Gorakshep (5,140m)", lat: 27.9806, lng: 86.8286, note: "The highest base settlement on Earth." },
+          { name: "Everest Base Camp (5,364m)", lat: 28.0026, lng: 86.8528, note: "The ultimate goal! Marked by the painted boulder." }
+        ]
+      },
+      {
+        day: 11,
+        date: "25 May 2026 (Mon)",
+        statusBadge: "Kala Patthar Peak + Descent",
+        title: "Gorakshep ➔ Daylight Kala Patthar (5,545 m) ➔ Descend to Pheriche",
+        elevation: "5,140 m ➔ 5,545 m (Kala Patthar) ➔ 5,140 m (Gorakshep) ➔ 4,240 m (Pheriche)",
+        distance: "15 km (Steep Climb & Deep Descent)",
+        duration: "6.5 - 8 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Gorakshep room. Perform dry *Tayamum* (frozen pipes). Eat breakfast at 05:00 AM. Climb begins at 05:30 AM in natural daylight.",
+        clothing: "Full 4-Layer System: Merino thermals + fleece + windproof shell + rented heavy down jacket. Face mask, thick mittens, and sunglasses are vital.",
+        meals: {
+          breakfast: "Warm porridge, scrambled eggs, and hot tea in Gorakshep (05:00 AM).",
+          lunch: "Snack bar on Kala Patthar descent. Veg fried noodles in Gorakshep before leaving (NPR 850 / RM 28).",
+          dinner: "Veg Dal Bhat at Pheriche teahouse (NPR 900 / RM 30)."
+        },
+        water: {
+          source: "Purchase boiled hot water at Gorakshep. At Pheriche (below 4,300m), water tap is free. Use 1 Aquatab.",
+          target: "4 liters. Flush out lactic acid as you descend nearly 1,300 meters today."
+        },
+        sleep: {
+          lodge: "Comfortable teahouse in Pheriche (NPR 500 / RM 17). Rooms are much warmer here!",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Twin room, common toilet. Solar hot showers are available again!"
+        },
+        proTips: "No 04:00 AM night climb! Starting in bright, natural daylight at 05:30 AM is significantly safer, warmer, and prevents slipping on icy rocks. The views of Mount Everest under the clear morning sun from Kala Patthar are unmatched.",
+        stops: [
+          { time: "05:30 AM", title: "Begin Kala Patthar Push", desc: "Start the slow, steep zig-zag climb up the sandy, rocky hill. The air is extremely thin." },
+          { time: "07:30 AM", title: "Kala Patthar Summit", desc: "Reach the rocky summit at 5,545m. Stand face-to-face with Mt. Everest, Nuptse, and Lhotse in bright, clear morning light." },
+          { time: "08:15 AM", title: "Descend to Gorakshep", desc: "Carefully jog/slide down the sandy scree slopes back to Gorakshep." },
+          { time: "09:30 AM", title: "Brunch & Pack Bags", desc: "Eat a quick, hot brunch, pack your heavy gear, and check out." },
+          { time: "10:30 AM", title: "Descend to Pheriche", desc: "Trek back down past Lobuche, cross the Thukla stream, and enter the wide, windy valley floor of Pheriche." },
+          { time: "02:30 PM", title: "Arrive Pheriche", desc: "Reach the comfortable valley of Pheriche. Sleep with ease as oxygen levels are much higher here." }
+        ],
+        waypoints: [
+          { name: "Kala Patthar Summit (5,545m)", lat: 27.9958, lng: 86.8284, note: "Highest viewpoint of Everest." },
+          { name: "Pheriche Village (4,240m)", lat: 27.8947, lng: 86.8197, note: "Cozy valley settlement with HRA clinic." }
+        ]
+      },
+      {
+        day: 12,
+        date: "26 May 2026 (Tue)",
+        statusBadge: "Deep Descent Hike",
+        title: "Pheriche ➔ Pangboche ➔ Tengboche ➔ Namche Bazaar",
+        elevation: "4,240 m ➔ 3,440 m (Namche)",
+        distance: "15 km (Downhill with some short climbs)",
+        duration: "6 - 7 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Pheriche. Normal water tap is running. Perform normal ablution. Depart trail at 07:00 AM.",
+        clothing: "Layer 1 base + Layer 2 fleece. Store your rented down jacket away. Keep windbreaker handy.",
+        meals: {
+          breakfast: "Pancakes, fried eggs, and milk tea (06:00 AM).",
+          lunch: "Veg Dal Bhat in Phungi Thenga (NPR 800 / RM 27).",
+          dinner: "Treat yourself to a burger or hot pizza in Namche (NPR 950 / RM 32)."
+        },
+        water: {
+          source: "Fill bottles from local village taps. Treat with 1 Aquatab.",
+          target: "3.5 liters. Continue hydrating to aid recovery."
+        },
+        sleep: {
+          lodge: "Standard budget teahouse in Namche Bazaar.",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Standard common facilities. Enjoy the relative luxury of Namche again!"
+        },
+        proTips: "You are descending into thick, oxygen-rich air. Your body will feel incredibly strong. Watch your knees on the steep descent from Tengboche down to the river bridge.",
+        stops: [
+          { time: "07:00 AM", title: "Depart Pheriche", desc: "Walk past the flat yak pastures, cross the river, and climb slightly towards Somare." },
+          { time: "09:00 AM", title: "Pass Pangboche", desc: "Continue descending through beautiful juniper forests to Deboche." },
+          { time: "11:00 AM", title: "Pass Tengboche", desc: "Arrive at the monastery. Walk down the steep, dusty forest zig-zags to Phungi Thenga for lunch." },
+          { time: "12:30 PM", title: "Climb Sanasa Ridge", desc: "Tackle the short, steep climb up to the main cliffside trail." },
+          { time: "02:30 PM", title: "Arrive Namche Bazaar", desc: "Arrive in Namche. Spend your evening in a cozy cafe, charge your phones, and relax." }
+        ],
+        waypoints: [
+          { name: "Namche Bazaar Guesthouse", lat: 27.8069, lng: 86.7140, note: "Return to the comforts of Namche." }
+        ]
+      },
+      {
+        day: 13,
+        date: "27 May 2026 (Wed)",
+        statusBadge: "Final Trek Day",
+        title: "Namche Bazaar ➔ Monjo ➔ Phakding ➔ Surke",
+        elevation: "3,440 m ➔ 2,290 m (Surke)",
+        distance: "20 km (Long, continuous downhill)",
+        duration: "7 - 8 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Namche. Normal ablution. Depart trail at 06:30 AM sharp.",
+        clothing: "Layer 1 base + light windbreaker. Shorts or lightweight trekking pants.",
+        meals: {
+          breakfast: "Hot porridge, toast with butter, milk tea (05:45 AM).",
+          lunch: "Veg Fried Rice or momos in Phakding (NPR 600 / RM 20).",
+          dinner: "Simple home-cooked Veg Dal Bhat in Surke (NPR 550 / RM 18)."
+        },
+        water: {
+          source: "Free community taps along the path. Treat with 1 Aquatab.",
+          target: "3.5 liters. Hydrate during this long physical descent."
+        },
+        sleep: {
+          lodge: "Simple teahouse in Surke near the Jeep Stand (NPR 500 / RM 17).",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Basic twin room, squat toilet. solar shower (free or NPR 200)."
+        },
+        proTips: "This is your final hiking day! Be careful on the steep, dusty descent down Namche Hill. Your joints will feel the impact. Ensure you coordinate with your Surke lodge owner to book tomorrow's 4WD Bolero Jeep back to Salleri.",
+        stops: [
+          { time: "06:30 AM", title: "Depart Namche", desc: "Tackle the steep, dusty Namche Hill downhill switchbacks. Use trekking poles!" },
+          { time: "09:00 AM", title: "Exit Permit Gate", desc: "Check out of the Sagarmatha National Park boundary at Monjo." },
+          { time: "11:30 AM", title: "Lunch in Phakding", desc: "Have a warm, relaxing lunch at your Day 3 teahouse." },
+          { time: "12:30 PM", title: "Trek past Chheplung", desc: "Turn off the main Lukla trail and head downhill on the quieter path to Surke." },
+          { time: "03:30 PM", title: "Arrive Surke Village", desc: "Finish your trek! Check into your lodge, confirm tomorrow's 4WD Jeep ticket, and celebrate." }
+        ],
+        waypoints: [
+          { name: "Surke Village Lodge", lat: 27.6744, lng: 86.7214, note: "Overnight near the jeep stand." }
+        ]
+      },
+      {
+        day: 14,
+        date: "28 May 2026 (Thu)",
+        statusBadge: "4WD Jeep Transit",
+        title: "Surke ➔ Salleri (4WD Bolero Jeep)",
+        elevation: "2,290 m ➔ 2,190 m (Salleri)",
+        distance: "65 km (Mountain Dirt Roads)",
+        duration: "5.5 - 6.5 hours",
+        prayer: "🕌 04:15 AM - 04:45 AM Subuh in Surke. Normal ablution. Board Bolero jeep at 05:30 AM.",
+        clothing: "Comfortable travel wear, sneakers.",
+        meals: {
+          breakfast: "Hot black tea, boiled eggs, and toast in Surke (05:00 AM).",
+          lunch: "Local Veg thali at a highway stop (NPR 400 / RM 13).",
+          dinner: "Veg Dal Bhat or noodles at your Salleri teahouse (NPR 500 / RM 17)."
+        },
+        water: {
+          source: "Purchase bottled mineral water at highway stops.",
+          target: "2.5 liters. Avoid overdrinking due to long, bumpy roads."
+        },
+        sleep: {
+          lodge: "Budget lodge near Salleri Jeep Stand (NPR 500 / RM 17).",
+          cost: "NPR 500 (~RM 17)",
+          facilities: "Standard squat toilet, solar hot shower, charging available."
+        },
+        proTips: "Once you arrive in Salleri, go straight to the Tata Sumo counter and buy your Day 15 ticket back to Kathmandu (NPR 2,500). Again, request a front/middle row seat.",
+        stops: [
+          { time: "05:30 AM", title: "Board Bolero Jeep", desc: "Board the morning 4WD Bolero. The jeep travels along winding, unpaved canyon roads." },
+          { time: "12:00 PM", title: "Arrive Salleri", desc: "Reach Salleri town. Check into your guesthouse." },
+          { time: "01:00 PM", title: "Sumo Ticket Booking", desc: "Purchase your Sumo ticket back to Kathmandu for tomorrow morning (05:00 AM departure)." },
+          { time: "02:00 PM", title: "Explore Salleri", desc: "Walk around the quiet mountain town, buy snacks, and pack your bags." },
+          { time: "06:30 PM", title: "Dinner & Early Sleep", desc: "Eat a hearty dinner, pre-order 04:15 AM early breakfast, and sleep early." }
+        ],
+        waypoints: [
+          { name: "Salleri Jeep Hub", lat: 27.5028, lng: 86.5861, note: "Overnight in Salleri." }
+        ]
+      },
+      {
+        day: 15,
+        date: "29 May 2026 (Fri)",
+        statusBadge: "Highway Jeep Transit",
+        title: "Salleri ➔ Kathmandu (Shared Tata Sumo)",
+        elevation: "2,190 m ➔ 1,400 m (Kathmandu)",
+        distance: "270 km",
+        duration: "9 - 10 hours",
+        prayer: "🕌 04:00 AM - 04:30 AM Subuh in Salleri room. Normal ablution. Board Sumo jeep at 04:45 AM.",
+        clothing: "Comfortable travel wear, light hoodie, sneakers.",
+        meals: {
+          breakfast: "Quick tea and toast at Salleri stand before departure.",
+          lunch: "Veg Dal Bhat at a highway riverside dhaba (NPR 400 / RM 13).",
+          dinner: "Treat yourself to a fantastic celebratory dinner in Thamel (NPR 1,200 / RM 40)."
+        },
+        water: {
+          source: "Bottled mineral water purchased at highway stops.",
+          target: "2.5 liters."
+        },
+        sleep: {
+          lodge: "Standard budget hotel in Thamel, Kathmandu (negotiate NPR 1,800-2,200 / RM 60-74).",
+          cost: "NPR 1,800 (~RM 60)",
+          facilities: "En-suite Western toilet, hot shower, high-speed Wi-Fi, wall charging."
+        },
+        proTips: "Return your rented sleeping bag and down jacket to your Thamel rental shop tonight. Collect your rental deposit cash!",
+        stops: [
+          { time: "05:00 AM", title: "Sumo Departure", desc: "Begin the 9-hour mountain highway drive back to Kathmandu." },
+          { time: "11:30 AM", title: "Highway Lunch", desc: "Stop for a quick, filling Veg Dal Bhat." },
+          { time: "03:30 PM", title: "Arrive Kathmandu", desc: "Jeep arrives at Chabahil Chowk. Take an inDrive taxi (NPR 250) to your hotel in Thamel." },
+          { time: "05:00 PM", title: "Gear Return", desc: "Return your rented sleeping bag & down jacket to the rental shop. Get your deposit back." },
+          { time: "07:00 PM", title: "Celebration Dinner!", desc: "Celebrate your successful EBC expedition in Thamel. Sleep in a comfortable bed." }
+        ],
+        waypoints: [
+          { name: "Thamel District", lat: 27.7150, lng: 85.3115, note: "Stay here for your final night. Excellent restaurants and souvenir shops." }
+        ]
+      }
+    ];
+
+    // ==================== EXPLORE DESTINATIONS DATASET ====================
+    const destinationsData = [
+      {
+        id: "chabahil",
+        name: "Chabahil Chowk",
+        category: "Transit",
+        days: "Days 1 & 15",
+        elevation: "1,400 m",
+        lat: 27.7172,
+        lng: 85.3465,
+        area: "Kathmandu Valley",
+        overview: "A bustling junction in Kathmandu, serving as the main terminal point for shared Tata Sumo jeeps heading to Salleri.",
+        history: "Home to the ancient Charumati Stupa, built by Ashoka's daughter Charumati in the 3rd century BC.",
+        mustSee: "Charumati Stupa, local street tea stalls.",
+        tips: "Book your Tata Sumo seat the day before at Chabahil Chowk to guarantee a front-row seat (less bumpy)."
+      },
+      {
+        id: "salleri",
+        name: "Salleri / Phaplu",
+        category: "Transit",
+        days: "Days 2 & 14",
+        elevation: "2,190 m",
+        lat: 27.5028,
+        lng: 86.5861,
+        area: "Solukhumbu District",
+        overview: "The administrative headquarters of Solukhumbu district, and the final stop for Sumo jeeps before shifting to 4WD Bolero jeeps.",
+        history: "Historically a quiet Sherpa trading hub, it expanded rapidly with the construction of the road link from Kathmandu.",
+        mustSee: "Salleri local market, Phaplu airstrip nearby.",
+        tips: "Stay in a budget teahouse near the jeep stand for easy 5:00 AM departures."
+      },
+      {
+        id: "surke",
+        name: "Surke Village",
+        category: "Transit",
+        days: "Days 3 & 13",
+        elevation: "2,290 m",
+        lat: 27.6744,
+        lng: 86.7214,
+        area: "Lower Khumbu",
+        overview: "The gateway village where the 4WD jeep road ends and the classical walking trail to Everest Base Camp begins.",
+        history: "Located just below Lukla, Surke is a traditional agricultural village that bypasses the expensive Lukla flight.",
+        mustSee: "The roaring Dudh Koshi river tributaries, terraced farms.",
+        tips: "Eat a quick lunch here before starting the walk to Phakding."
+      },
+      {
+        id: "phakding",
+        name: "Phakding Village",
+        category: "Village",
+        days: "Day 3",
+        elevation: "2,610 m",
+        lat: 27.7403,
+        lng: 86.7128,
+        area: "Dudh Koshi Valley",
+        overview: "A beautiful riverside settlement where most trekkers spend their first night on the trail.",
+        history: "Built along the ancient trade route between Tibet and Nepal, it features several monasteries and carved Mani stones.",
+        mustSee: "Rimishung Monastery, Dudh Koshi river suspension bridges.",
+        tips: "Take your first half-tablet (125mg) of Diamox with dinner here to prepare for tomorrow's steep climb."
+      },
+      {
+        id: "namche",
+        name: "Namche Bazaar",
+        category: "Village",
+        days: "Days 4, 5, 12",
+        elevation: "3,440 m",
+        lat: 27.8069,
+        lng: 86.7140,
+        area: "Sagarmatha National Park",
+        overview: "The vibrant Sherpa capital, built inside a natural horseshoe-shaped amphitheater with shops, cafes, and stunning mountain views.",
+        history: "The historic trading post where Tibetan salt, wool, and yak butter were exchanged for Nepalese grains and paper.",
+        mustSee: "Sagarmatha National Park Museum, Sherpa Culture Museum, local bakeries.",
+        tips: "Take an acclimatization walk to the Everest View Hotel (3,880m). Buy souvenirs on your way down, not up!"
+      },
+      {
+        id: "tengboche",
+        name: "Tengboche / Deboche",
+        category: "Village",
+        days: "Day 6",
+        elevation: "3,860 m",
+        lat: 27.8361,
+        lng: 86.7639,
+        area: "Tengboche Ridge",
+        overview: "Famous for its legendary monastery, Tengboche sits on a high ridge offering unmatched 360-degree views of Ama Dablam and Everest.",
+        history: "The Tengboche Monastery, built in 1916 by Lama Gulu, is the spiritual heart of the Sherpa community.",
+        mustSee: "Tengboche Monastery (attend afternoon prayers), the legendary German Bakery.",
+        tips: "Watch the sunset hit Ama Dablam from the monastery courtyard."
+      },
+      {
+        id: "dingboche",
+        name: "Dingboche Village",
+        category: "Village",
+        days: "Days 7 & 8",
+        elevation: "4,410 m",
+        lat: 27.8925,
+        lng: 86.8314,
+        area: "Imja Valley",
+        overview: "A stone-walled Sherpa village surrounded by towering peaks. This is the final major village before reaching the high glaciers.",
+        history: "Historically a summer grazing pasture for Sherpa yaks, now a major base for acclimatization.",
+        mustSee: "Nangkartshang Peak hike, stone barley walls.",
+        tips: "Do not take hot showers here. Use wet wipes instead to avoid catching a cold."
+      },
+      {
+        id: "lobuche",
+        name: "Lobuche Settlement",
+        category: "Village",
+        days: "Day 9",
+        elevation: "4,910 m",
+        lat: 27.9486,
+        lng: 86.8103,
+        area: "Khumbu Glacier",
+        overview: "A high-altitude cluster of teahouses situated on the lateral moraine of the massive Khumbu Glacier.",
+        history: "Named after the nearby Lobuche Peak, it was historically used as a high summer pasture.",
+        mustSee: "The Khumbu Glacier edge, Italian Pyramid Research Center nearby.",
+        tips: "Pipes will freeze at night here. Prepare your clean dry stone for Tayamum prayer before sleeping."
+      },
+      {
+        id: "gorakshep",
+        name: "Gorakshep",
+        category: "Village",
+        days: "Day 10",
+        elevation: "5,140 m",
+        lat: 27.9806,
+        lng: 86.8286,
+        area: "Khumbu Glacier",
+        overview: "The highest permanent settlement on the EBC route, sitting next to a frozen, silt-covered lakebed.",
+        history: "The original base camp for the 1953 Swiss and British Everest expeditions before they moved further up the glacier.",
+        mustSee: "The frozen lakebed, breathtaking views of Nuptse and Pumori.",
+        tips: "Drink garlic soup at dinner to help with breathing and blood oxygen levels at 5,140m."
+      },
+      {
+        id: "ebc",
+        name: "Everest Base Camp",
+        category: "Summit",
+        days: "Day 10",
+        elevation: "5,364 m",
+        lat: 28.0026,
+        lng: 86.8528,
+        area: "Khumbu Icefall",
+        overview: "The iconic, prayer-flag-strewn base camp where international expeditions prepare to summit Mount Everest.",
+        history: "Established as the permanent base camp in 1953, it shifts slightly every year due to the movement of the Khumbu Glacier.",
+        mustSee: "The legendary EBC Spray-painted Boulder, active expedition yellow tents (in spring), the majestic Khumbu Icefall.",
+        tips: "Do not sit down or rest too long here. Take your photos, celebrate, and start heading back to Gorakshep immediately."
+      },
+      {
+        id: "kalapatthar",
+        name: "Kala Patthar",
+        category: "Summit",
+        days: "Day 11",
+        elevation: "5,545 m",
+        lat: 27.9958,
+        lng: 86.8284,
+        area: "Pumori Ridge",
+        overview: "The ultimate viewpoint on the trek, providing the most iconic close-up view of Mount Everest's black summit and Lhotse.",
+        history: "Translated as 'Black Rock' in Nepali, it is a landmark ridge on the south face of Mount Pumori.",
+        mustSee: "Unobstructed views of Mount Everest, Lhotse, Nuptse, and the entire Khumbu Glacier basin.",
+        tips: "Our daylight climb starts at 5:30 AM after Subuh. This is much safer than climbing in freezing 4:00 AM darkness!"
+      },
+      {
+        id: "pheriche",
+        name: "Pheriche Village",
+        category: "Village",
+        days: "Day 11",
+        elevation: "4,240 m",
+        lat: 27.8947,
+        lng: 86.8197,
+        area: "Tsola River Valley",
+        overview: "A windy, beautiful valley village containing a specialized high-altitude hospital operated by the Himalayan Rescue Association (HRA).",
+        history: "A traditional farming settlement where barley and potatoes are grown. It hosts altitude doctors during trekking season.",
+        mustSee: "The HRA Hospital (attend the 3:00 PM daily altitude talk), the memorial park.",
+        tips: "Sleeping here is much easier than Gorakshep because the altitude drops by nearly 1,000m."
+      }
+    ];
   </script>
 </body>
 </html>
+```
