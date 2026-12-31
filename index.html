@@ -438,7 +438,7 @@
       border-color: var(--emerald);
     }
 
-    /* Practical Daily Logistics Grid (Eat, Water, Sleep, Tips) */
+    /* Practical Daily Logistics Grid */
     .logistics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -654,6 +654,7 @@
     .btn-primary { background: var(--torii); color: #fff; }
     .btn-success { background: var(--emerald); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--navy); }
 
     /* Visual Budget Pipeline */
@@ -689,7 +690,7 @@
       color: #cbd5e1;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation - Responsive 6 items */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -700,7 +701,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
     }
 
@@ -712,17 +713,19 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 3px;
       border-radius: 10px;
       cursor: pointer;
-      min-width: 60px;
+      min-width: 50px;
+      flex: 1;
+      text-align: center;
     }
 
     .nav-btn svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -811,8 +814,8 @@
             <span class="val">RM 2,900 – 2,950</span>
           </div>
           <div class="stat-pill">
-            <span class="label">Trail Diet & Water</span>
-            <span class="val">100% Veg + Aquatabs</span>
+            <span class="label">Daily Subuh Protocol</span>
+            <span class="val">04:15 AM (Tayamum >4.5k)</span>
           </div>
         </div>
 
@@ -851,7 +854,51 @@
         <div class="route-scroll" id="route-map-strip"></div>
       </div>
 
-      <!-- MASTER TRAIL LOGISTICS SUMMARY (FOOD, WATER, SLEEP) -->
+      <!-- CLOUD BACKUP & RESTORE HUD (GOOGLE APPS SCRIPT) -->
+      <div class="card" style="border-left: 5px solid var(--purple);">
+        <div class="card-header">
+          <div class="card-title">☁️ Google Apps Script Cloud Sync (Save & Restore)</div>
+          <span class="badge badge-purple">Multi-Device Sync</span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--slate); margin-bottom:12px;">
+          Back up your visited checklist days, packed gear, custom notes, and pose ideas to a Google Sheet so you can restore them on your iPhone offline-first on the trail!
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="text" id="gas-url-input" class="search-input" style="margin-bottom:0; flex:1; min-width:250px;" placeholder="Paste your published Google Apps Script Web App URL here..." />
+          <button class="btn btn-purple" onclick="cloudSave()">⬆ Backup (Save)</button>
+          <button class="btn btn-success" onclick="cloudRestore()">⬇ Restore (Load)</button>
+        </div>
+        <div style="background:var(--cream); padding:12px; border-radius:10px; font-size:0.78rem; border:1px solid var(--border);">
+          <details>
+            <summary style="font-weight:700; cursor:pointer; color:var(--purple);">🛠️ Click here for 2-Minute Google Apps Script Setup Guide</summary>
+            <ol style="margin:8px 0 0 16px; line-height:1.5; color:var(--slate);">
+              <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700;">script.google.com</a> and click <strong>New Project</strong>.</li>
+              <li>Paste the following code block, replacing everything in the script editor:
+                <pre style="background:var(--navy); color:#fff; padding:8px; border-radius:6px; font-size:0.72rem; margin:6px 0; overflow-x:auto;">
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  sheet.clear();
+  sheet.appendRow(["EBC_Backup_Payload", e.postData.contents, new Date()]);
+  return ContentService.createTextOutput(JSON.stringify({status:"success"})).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  if (rows.length > 0) {
+    return ContentService.createTextOutput(rows[0][1]).setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput(JSON.stringify({status:"empty"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+              </li>
+              <li>Click the <strong>Deploy</strong> button (top right) ➔ <strong>New Deployment</strong>.</li>
+              <li>Select <strong>Web App</strong>. Set "Execute as" to <strong>Me</strong> and "Who has access" to <strong>Anyone</strong>. Click Deploy.</li>
+              <li>Copy the generated <strong>Web App URL</strong> and paste it into the input box above. Done!</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+
+      <!-- MASTER TRAIL LOGISTICS SUMMARY -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🍲 Master Trail Food, Water & Teahouse Survival System</div>
@@ -861,17 +908,17 @@
           <div class="logistics-box">
             <h4 style="color:var(--torii);">🍽️ 1. The "Dal Bhat Power 24-Hour" Rule</h4>
             <ul class="logistics-list">
-              <li><strong>Free Unlimited Refills:</strong> Ordering <em>Veg Dal Bhat</em> (steamed rice, lentil soup, vegetable curry, spinach, papadum, achar) gives you <strong>unlimited free refills</strong> of rice, dal, and curry. Eat Dal Bhat for lunch (11:30 AM) and dinner (6:30 PM).</li>
-              <li><strong>100% Vegetarian = 100% Safe & Halal:</strong> Animal slaughter is strictly forbidden inside Sagarmatha National Park. Meat is carried unrefrigerated in baskets for days from below Lukla. Stick to Veg Dal Bhat, Garlic Soup, Sherpa Stew (Veg Thenthuk), Potato Rosti, Veg Momos, and Tsampa/Oat Porridge.</li>
-              <li><strong>Pre-Order Breakfast at Dinner:</strong> Always write down your next morning's breakfast order and wake-up time at 7:00 PM so your food & thermos water are ready at 6:00 AM sharp.</li>
+              <li><strong>Free Unlimited Refills:</strong> Ordering <em>Veg Dal Bhat</em> gives you <strong>unlimited free refills</strong> of steamed rice, lentil dal, and vegetable curry. Eat Dal Bhat for lunch (11:30 AM) and dinner (6:30 PM).</li>
+              <li><strong>100% Vegetarian = 100% Safe & Halal:</strong> Animal slaughter is strictly forbidden inside Sagarmatha National Park. Meat is carried unrefrigerated in baskets for days from lower valleys. Stick to Veg Dal Bhat, Garlic Soup, Sherpa Stew, Potato Rosti, and Oatmeal Porridge.</li>
+              <li><strong>Pre-Order Breakfast at Dinner:</strong> Always write down your next morning's breakfast order and wake-up time at 7:00 PM so your food & thermos water are ready at 6:00 AM sharp after Subuh.</li>
             </ul>
           </div>
 
           <div class="logistics-box">
             <h4 style="color:var(--blue);">💧 2. Free Water + Aquatabs vs. Boiled Water</h4>
             <ul class="logistics-list">
-              <li><strong>Days 2–6 & 10–12 (Below 4,000 m — FREE):</strong> Fill your 1L Nalgene & bottles for <strong>FREE</strong> at village community taps, teahouse dining room barrels, or running taps in Phakding, Namche, and Tengboche. Drop <strong>1 Aquatab per 1L</strong>, shake, wait 30 mins, and add 1 electrolyte sachet.</li>
-              <li><strong>Days 7–9 (Above 4,400 m — BOILED):</strong> In Dingboche, Lobuche, and Gorakshep, outdoor pipes freeze solid and cold tap water slows chlorine tablet reaction. Buy <strong>Boiled Hot Water (NPR 200–400 / liter)</strong> at dinner and breakfast.</li>
+              <li><strong>Days 2–6 & 10–12 (Below 4,000 m — FREE):</strong> Fill your 1L Nalgene & bottles for <strong>FREE</strong> at village community taps or teahouse barrels in Phakding, Namche, and Tengboche. Drop <strong>1 Aquatab per 1L</strong>, shake, wait 30 mins, and add 1 non-caffeinated electrolyte sachet.</li>
+              <li><strong>Days 7–9 (Above 4,400 m — BOILED):</strong> In Dingboche, Lobuche, and Gorakshep, outdoor pipes freeze solid. Buy <strong>Boiled Hot Water (NPR 200–400 / liter)</strong> at dinner and breakfast.</li>
               <li><strong>Nalgene Bed-Warmer Trick:</strong> Fill your 1L wide-mouth Nalgene with boiling water at 8:00 PM, slip it into an insulated sleeve/sock, and hug it inside your sleeping bag all night—then drink it the next morning!</li>
             </ul>
           </div>
@@ -879,56 +926,16 @@
           <div class="logistics-box">
             <h4 style="color:var(--emerald);">🛏️ 3. The "Eat Where You Sleep" Lodge Rule</h4>
             <ul class="logistics-list">
-              <li><strong>Why Rooms Cost NPR 500 (RM 17):</strong> Teahouses charge a token NPR 500 for twin rooms on the condition that you eat <strong>both Dinner and Breakfast</strong> in their dining room. Never eat at an outside café at night, or the lodge will charge a NPR 1,500–2,000 room penalty.</li>
-              <li><strong>Shower Cutoff at Namche/Deboche:</strong> Take your last hot gas shower in Namche (Day 4) or Deboche (Day 5) for NPR 500–600. <strong>Do NOT shower above 4,000 m</strong> (Dingboche to Gorakshep)—wet hair and cold drafts trigger hypothermia and the dreaded Khumbu cough. Use wet wipes instead.</li>
-              <li><strong>Warm Dining Stove:</strong> Teahouse bedrooms are unheated. Stay by the central yak-dung stove in the dining hall until 8:00 PM, then go straight into your sub-zero sleeping bag.</li>
+              <li><strong>Why Rooms Cost NPR 500 (RM 17):</strong> Teahouses charge a token NPR 500 for twin rooms on the condition that you eat <strong>both Dinner and Breakfast</strong> in their dining room. Never eat outside at night to avoid a NPR 1,500–2,000 room penalty.</li>
+              <li><strong>Shower Cutoff at Namche/Deboche:</strong> Take your last hot gas shower in Namche (Day 4) or Deboche (Day 5) for NPR 500–600. <strong>Do NOT shower above 4,000 m</strong> (Dingboche to Gorakshep)—wet hair triggers hypothermia and Khumbu cough. Use wet wipes instead.</li>
+              <li><strong>Subuh & Tayamum Setup:</strong> Prepare your clean dry stone inside your room the night before for Tayamum when pipes freeze in Lobuche and Gorakshep.</li>
             </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6 Critical Operational Rules -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🛡️ 6 Critical Operational & Medical Safety Rules</div>
-          <span class="badge badge-red">Mandatory Protocol</span>
-        </div>
-        <div class="grid-2">
-          <div class="timeline-item">
-            <div class="timeline-time">1. Helicopter Insurance (Up to 6,000 m)</div>
-            <div class="timeline-title">Standard Malaysian Policies Are Void Above 3,000 m</div>
-            <p class="timeline-desc">Standard Etiqa, AIA, or Tune Protect policies exclude trekking above 3,000 m. Buy a specialized policy covering up to <strong>6,000 m with emergency helicopter rescue</strong> (e.g., World Nomads Explorer Plan or Global Rescue). Print 2 physical paper copies for your waterproof pouch.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-time">2. Small Cash Denominations (NPR 100 & 500)</div>
-            <div class="timeline-title">Ask for Small Notes at Thamel Money Changers</div>
-            <p class="timeline-desc">Teahouses above Namche rarely have change for crisp NPR 1,000 notes when buying black tea (NPR 150) or boiled water (NPR 250). Request at least <strong>NPR 10,000 – 15,000 in smaller NPR 100 & 500 bills</strong>.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-time">3. Evening Arrival Visa Strategy (15 May)</div>
-            <div class="timeline-title">Why the 30-Day Visa ($50 USD) Beats Waiting Till Midnight</div>
-            <p class="timeline-desc">15 May to 30 May is 16 calendar days. Waiting airside until 12:01 AM on 16 May for a 15-day visa ($30 USD) saves $20 (~RM 90) but leaves zero buffer if your 30 May flight or Salleri jeep is delayed, and risks sacrificing sleep before your 4:30 AM jeep. Pay $50 USD upon landing on 15 May and sleep early in Chabahil.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-time">4. High-Altitude UV & Lip Protection</div>
-            <div class="timeline-title">SPF 30/50 Lip Balm Only (No Plain Vaseline in Sun)</div>
-            <p class="timeline-desc">At 5,000 m, UV radiation increases by over 50%. Do NOT use plain Vaseline on lips in daytime sunlight (it magnifies UV and causes blisters). Use Vaseline inside nostrils before bed to prevent dry freezing nosebleeds.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-time">5. Diamox + Electrolyte Synergy</div>
-            <div class="timeline-title">125 mg Diamox Twice Daily + 3.5–4L Water</div>
-            <p class="timeline-desc">Skipping Namche/Dingboche rest days requires strict <strong>Diamox (125 mg / half tablet twice daily)</strong> starting Day 3 evening in Phakding through Day 9. Dissolve 1 isotonic electrolyte sachet daily into 1L of water to prevent calf cramps.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-time">6. Tayamum (Dry Ablution) Above 4,500 m</div>
-            <div class="timeline-title">Avoid Frostbite at Subuh in Lobuche & Gorakshep</div>
-            <p class="timeline-desc">In Lobuche and Gorakshep, water freezes solid overnight. Washing with sub-zero water at 4:30 AM risks frostbite. Perform <strong>Tayamum</strong> using clean, dry mountain stone when water is frozen or hazardous.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: DAILY ITINERARY (EXPANDED) ==================== -->
+    <!-- ==================== TAB 2: DAILY ITINERARY ==================== -->
     <section id="tab-itinerary" class="tab-view">
       <div class="card no-print" style="padding: 12px 16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
@@ -1111,22 +1118,22 @@
                 <td>RM 1,270–1,340</td>
               </tr>
               <tr>
-                <td><strong>Sleeping Bag Rental</strong></td>
-                <td>Sub-zero (-15°C to -20°C) rental in Thamel (12 days @ NPR 120)</td>
-                <td>NPR 1,500</td>
-                <td>RM 50</td>
+                <td><strong>Sleeping Bag & Down Jacket Rental</strong></td>
+                <td>Sub-zero (-15°C/-20°C) sleeping bag + 800-FP down jacket in Thamel (~NPR 120–150/day each)</td>
+                <td>NPR 2,500</td>
+                <td>RM 84</td>
               </tr>
               <tr>
                 <td><strong>Kathmandu OTC Pharmacy Kit</strong></td>
-                <td>Diamox, Ibuprofen, Paracetamol, Imodium, ORS, Aquatabs</td>
+                <td>Diamox, Ibuprofen, Paracetamol, Imodium, WHO-ORS, Aquatabs</td>
                 <td>NPR 1,800</td>
                 <td>RM 60</td>
               </tr>
               <tr>
                 <td><strong>Souvenirs & Safety Buffer</strong></td>
                 <td>Yak wool shawl, EBC hoodie, singing bowl, hot showers/charging</td>
-                <td>NPR 11,000–12,000</td>
-                <td>RM 370–400</td>
+                <td>NPR 10,000–11,000</td>
+                <td>RM 335–370</td>
               </tr>
             </tbody>
           </table>
@@ -1154,7 +1161,84 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: GEAR, PHARMACY & TOOLS ==================== -->
+    <!-- ==================== TAB 5: POSES & PHOTOGRAPHY ==================== -->
+    <section id="tab-poses" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📸 Saved TikTok Post & Pose Ideas</div>
+          <span class="badge badge-purple">Trail Media Kit</span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
+          Quick-access links to saved trending video cuts, angles, and pose setups directly along your trekking route:
+        </p>
+
+        <div class="grid-2">
+          <!-- Master Post Concept -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-purple" style="margin-bottom:6px;">Master Video Concept</span>
+              <a href="https://vt.tiktok.com/ZSsXhJHAv/" target="_blank" rel="noopener" class="btn btn-purple" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">🎬 Master EBC Post Idea</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Cinematic landscape panning / transition style. Best captured on your DJI Osmo Action around Namche Balcony or Kala Patthar.</p>
+          </div>
+
+          <!-- Pose Idea 1 -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-blue" style="margin-bottom:6px;">Pose Setup 1</span>
+              <a href="https://vt.tiktok.com/ZSsXhkCKa/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">🏔️ Landscape Mountain Portrait</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Dramatic wide-angle pose featuring you standing on a prominent boulder under Ama Dablam.</p>
+          </div>
+
+          <!-- Pose Idea 2 -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-blue" style="margin-bottom:6px;">Pose Setup 2</span>
+              <a href="https://vt.tiktok.com/ZSsXhYB59/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">🚶 Active Hiking Tracking Shot</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Natural, unposed walking shot looking slightly away from the camera, crossing a suspension bridge.</p>
+          </div>
+
+          <!-- Pose Idea 3 -->
+          <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge badge-blue" style="margin-bottom:6px;">Pose Setup 3</span>
+              <a href="https://vt.tiktok.com/ZSsXhYB59/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:4px 8px; font-size:0.7rem;">Open Link ↗</a>
+            </div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">☕ Teahouse Window Cozy Cut</h4>
+            <p style="font-size:0.78rem; color:var(--slate);">Holding a steaming cup of ginger-lemon tea in front of a frost-rimmed dining room window in Lobuche/Gorakshep.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD CUSTOM POSE SECTION -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">➕ Add My Custom Pose / Video References</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="text" id="pose-title-input" class="search-input" style="margin-bottom:0; flex:1;" placeholder="Pose title (e.g. Flag Shot at EBC)..." />
+          <input type="text" id="pose-url-input" class="search-input" style="margin-bottom:0; flex:1.5;" placeholder="Paste TikTok / YouTube URL..." />
+          <button class="btn btn-primary" onclick="addCustomPose()">Save Pose</button>
+        </div>
+        <div id="custom-poses-list" class="grid-2"></div>
+      </div>
+
+      <!-- MUST-HAVE TRAIL SHOT CHECKLIST -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📸 Must-Have Trail Photography & Video List</div>
+          <span class="badge badge-green">Trek Achievements</span>
+        </div>
+        <div id="photo-spot-checklist"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: GEAR, PHARMACY & TOOLS ==================== -->
     <section id="tab-gear" class="tab-view">
       <div class="card">
         <div class="card-header">
@@ -1245,7 +1329,7 @@
 
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- BOTTOM NAVIGATION - Responsive 6 items -->
   <nav class="bottom-nav no-print">
     <button class="nav-btn active" onclick="switchTab('trip', this)">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1263,16 +1347,20 @@
       <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
       <span>Budget</span>
     </button>
+    <button class="nav-btn" onclick="switchTab('poses', this)">
+      <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Poses</span>
+    </button>
     <button class="nav-btn" onclick="switchTab('gear', this)">
       <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Gear & Meds</span>
+      <span>Gear/Meds</span>
     </button>
   </nav>
 
   <!-- Leaflet JS for Interactive Map -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // ==================== COMPLETE 15-DAY EXPANDED ITINERARY (WITH MEALS, WATER, SLEEP & TIPS) ====================
+    // ==================== COMPLETE 15-DAY EXPANDED ITINERARY ====================
     const itineraryDays = [
       {
         day: 1,
@@ -1287,26 +1375,27 @@
           { name: "Tribhuvan Airport (KTM)", lat: 27.6966, lng: 85.3591, note: "Visa on Arrival ($50 USD) & exit gate" },
           { name: "Chabahil Chowk Jeep Counter", lat: 27.7172, lng: 85.3465, note: "Solukhumbu Sumo Sewa & Transit Lodge" }
         ],
+        prayer: "Perform Maghrib & Isyak (Jamak/Qasar) upon arrival in Kathmandu or at Chabahil Transit Lodge.",
         meals: {
-          breakfast: "Eat at KLIA before boarding or in-flight meal on your direct flight to Kathmandu.",
+          breakfast: "Eat at KLIA before boarding or in-flight meal on direct flight to Kathmandu.",
           lunch: "In-flight meal or light snack during transit.",
-          dinner: "<strong>7:30 PM – 9:00 PM at Chabahil Chowk:</strong> Eat a hot plate of <em>Veg Dal Bhat</em> (NPR 250–350) or <em>Veg Chowmein / Veg Momos</em> (NPR 180–250) at a local eatery right next to Gopi Krishna Hall / Chabahil Ring Road. Also buy 2–3 energy bars or biscuits for tomorrow's 4:30 AM jeep departure."
+          dinner: "<strong>7:30 PM – 9:00 PM at Chabahil Chowk:</strong> Hot plate of <em>Veg Dal Bhat</em> (NPR 250–350) or <em>Veg Chowmein / Veg Momos</em> (NPR 180–250) near Gopi Krishna Hall. Buy 2–3 energy bars/biscuits for tomorrow's 4:30 AM departure."
         },
         water: {
           source: "<strong>Buy Sealed Bottled Water (NPR 30–50 per 1L bottle):</strong> Do NOT drink Kathmandu tap water even with Aquatabs due to heavy urban sediment.",
-          target: "Buy two 1-liter sealed Kinley/Aqua bottles at a Chabahil corner shop—one for tonight, one for tomorrow's jeep ride."
+          target: "Buy two 1-liter sealed Kinley/Aqua bottles at Chabahil—one for tonight, one for tomorrow's jeep ride."
         },
         sleep: {
-          lodge: "<strong>Chabahil Transit Lodge / Bhatti Guesthouse</strong> (directly behind the Solukhumbu Sumo Sewa counters near Gopi Krishna Cinema Hall).",
-          cost: "NPR 500 – 700 (RM 17 – RM 23) for a basic single/twin room.",
-          facilities: "En-suite or shared squat/Western toilet, running tap water, free AC wall sockets (charge your phone & 20,000mAh power bank to 100% tonight!)."
+          lodge: "<strong>Chabahil Transit Lodge / Bhatti Guesthouse</strong> (directly behind Solukhumbu Sumo Sewa counters near Gopi Krishna Cinema Hall).",
+          cost: "NPR 500 – 700 (RM 17 – RM 23) for basic room.",
+          facilities: "Running tap water, free wall sockets (charge phone & 20,000mAh power bank to 100% tonight!)."
         },
-        proTips: "Why buy the 30-Day Visa ($50 USD) tonight instead of waiting at the airport until 12:01 AM for the 15-Day Visa ($30 USD)? 15 May to 30 May is 16 calendar days, and waiting past midnight risks closed jeep counters and losing sleep before a brutal 11-hour mountain drive. Clear immigration immediately, book your front/middle jeep seat, and get 6+ hours of sleep.",
+        proTips: "Buying the 30-Day Visa ($50 USD) tonight lets you clear immigration immediately, lock in your front/middle jeep seat, and sleep early in Chabahil.",
         stops: [
-          { time: "Evening Landing", title: "Arrive Kathmandu Tribhuvan Airport (KTM) & Visa on Arrival", desc: "Pay $50 USD (RM 225) for the 30-Day Visa using your Wise card or crisp $50 USD bill backup to bypass POS lag." },
-          { time: "Post-Customs", title: "Buy Local Ncell / Namaste (Nepal Telecom) SIM Card", desc: "Pick up a tourist SIM at the airport arrival hall (~NPR 500–800 with data) — Namaste (NTC) has better signal in Solukhumbu/Khumbu." },
-          { time: "Evening", title: "inDrive Ride to Chabahil Chowk (RM 10–15 / NPR 300–450)", desc: "Walk 100m outside the airport gate to avoid taxi touts. Book inDrive to Chabahil Chowk (चाबहिल चोक)." },
-          { time: "Night", title: "Confirm 5:00 AM Salleri Jeep Seat & Check-In Lodge", desc: "Visit 'Solukhumbu Sumo Sewa' or 'Khumbu Yatayat' counter (NPR 2,000–2,500). Request front passenger or middle row seat. Sleep early!" }
+          { time: "Evening Landing", title: "Arrive Kathmandu Tribhuvan Airport (KTM) & Visa on Arrival", desc: "Pay $50 USD (RM 225) for 30-Day Visa using Wise card or crisp $50 USD bill backup." },
+          { time: "Post-Customs", title: "Buy Local Namaste (Nepal Telecom) SIM Card", desc: "Pick up a tourist SIM at arrival hall (~NPR 500–800) — Namaste (NTC) has the best signal in Solukhumbu/Khumbu." },
+          { time: "Evening", title: "inDrive Ride to Chabahil Chowk (RM 10–15 / NPR 300–450)", desc: "Walk 100m outside airport gate to book inDrive to Chabahil Chowk (चाबहिल चोक)." },
+          { time: "Night", title: "Confirm 5:00 AM Salleri Jeep Seat, Dinner & Sleep", desc: "Visit 'Solukhumbu Sumo Sewa' counter (NPR 2,000–2,500). Request front or middle row seat. Set alarm for 04:00 AM Subuh." }
         ]
       },
       {
@@ -1325,26 +1414,27 @@
           { name: "Okhaldhunga Bazar", lat: 27.3167, lng: 86.5000, note: "Afternoon Mountain Ridge Climb" },
           { name: "Salleri / Phaplu Bus Park", lat: 27.5028, lng: 86.5861, note: "04:00 PM Arrival & Night Stop (2,190m)" }
         ],
+        prayer: "04:00 AM – 04:30 AM: Perform Subuh prayer in your Chabahil lodge room before checking out and walking to the jeep counter.",
         meals: {
-          breakfast: "<strong>08:00 AM – 08:30 AM at Nepalthok / Mulkot (along Sunkoshi River):</strong> The jeep driver stops for 25 minutes. Order <em>Chana Tarkari</em> (spiced chickpeas), boiled eggs, <em>Sel Roti</em> (sweet rice ring bread), and hot masala milk tea (NPR 150–250).",
-          lunch: "<strong>12:30 PM – 01:15 PM at Ghurmi or Harkapur River Junction:</strong> Classic highway <em>Veg Dal Bhat</em> buffet stop (NPR 300–400) with fresh river breeze and unlimited rice/lentil refills.",
-          dinner: "<strong>06:30 PM at your Salleri Lodge:</strong> Order hot <em>Veg Dal Bhat</em> or <em>Veg Thukpa</em> (noodle soup) + ginger lemon tea (NPR 500–650). Pre-order tomorrow's 5:30 AM breakfast (pancake/porridge + black tea)."
+          breakfast: "<strong>08:00 AM – 08:30 AM at Nepalthok / Mulkot:</strong> Driver stops for 25 mins. Order <em>Chana Tarkari</em> (chickpeas), boiled eggs, <em>Sel Roti</em>, and masala milk tea (NPR 150–250).",
+          lunch: "<strong>12:30 PM – 01:15 PM at Ghurmi / Harkapur:</strong> Classic highway <em>Veg Dal Bhat</em> buffet stop (NPR 300–400) with unlimited refills.",
+          dinner: "<strong>06:30 PM at Salleri Lodge:</strong> Hot <em>Veg Dal Bhat</em> or <em>Veg Thukpa</em> + ginger lemon tea (NPR 500–650). Pre-order tomorrow's 05:15 AM breakfast."
         },
         water: {
-          source: "<strong>Free Refill + Aquatabs at Salleri Lodge (or NPR 50 Sealed Bottle):</strong> During the jeep ride, drink your bottled water from Kathmandu. Once in Salleri (2,190 m), ask the lodge kitchen to fill your 1L Nalgene from their filtered/tap barrel and drop <strong>1 Aquatab</strong> (30 mins wait).",
-          target: "Drink 2–2.5 liters today (don't overdrink during the bumpy jeep ride as toilet stops are every 2.5–3 hours)."
+          source: "<strong>Free Refill + Aquatabs at Salleri Lodge:</strong> Drink bottled water during the drive. In Salleri (2,190 m), refill from the lodge tap with <strong>1 Aquatab (30 mins)</strong>.",
+          target: "Drink 2–2.5 liters today (moderate drinking during bumpy drive)."
         },
         sleep: {
-          lodge: "<strong>Everest View Guesthouse / Valley View Lodge</strong> right at Salleri Naya Bazar / Jeep Stand.",
-          cost: "NPR 500 (RM 17) per night (eat dinner & breakfast at the lodge).",
-          facilities: "Clean twin beds, attached or hallway Western toilet, <strong>FREE wall plug charging</strong> in room/dining hall, and free Wi-Fi."
+          lodge: "<strong>Everest View Guesthouse / Valley View Lodge</strong> at Salleri Naya Bazar / Jeep Stand.",
+          cost: "NPR 500 (RM 17) per night (eat dinner & breakfast at lodge).",
+          facilities: "Clean twin beds, attached/hallway Western toilet, free wall socket charging, free Wi-Fi."
         },
-        proTips: "Keep a small daypack on your lap inside the jeep containing your passport, permit cash, fleece jacket, motion-sickness pill (if prone to winding mountain roads), and dust buff. Your big backpack goes on the roof rack wrapped under the driver's waterproof tarpaulin.",
+        proTips: "Keep your daypack on your lap inside the jeep containing your passport, permit cash, fleece jacket, and motion-sickness pill. The main pack goes on the roof rack under the driver's waterproof tarp.",
         stops: [
-          { time: "04:30 AM", title: "Report to Chabahil Jeep Counter", desc: "Ensure your main pack is wrapped in a rain cover before the driver ties it under the roof tarp." },
+          { time: "04:00 AM – 04:30 AM", title: "Subuh Prayer in Chabahil Lodge & Checkout", desc: "Perform Subuh prayer and report to Chabahil jeep counter by 04:30 AM." },
           { time: "05:00 AM – 12:30 PM", title: "Drive BP Highway along Sunkoshi River to Ghurmi", desc: "Pass Bhaktapur, Dhulikhel, Nepalthok (breakfast stop), and Khurkot along the winding Japanese-built highway." },
-          { time: "01:00 PM – 04:00 PM", title: "Climb Okhaldhunga & Pattale Ridge (2,800 m) into Salleri", desc: "On clear afternoons, Pattale offers your very first distant glimpse of Mount Everest before dropping to Salleri (2,190 m)." },
-          { time: "04:30 PM", title: "Check-in Salleri Lodge & Book Tomorrow's 6:00 AM Surke 4WD", desc: "Ask your lodge owner to call the local Mahindra Bolero counter and lock in your morning seat to Surke (NPR 2,000–2,500)." }
+          { time: "01:00 PM – 04:00 PM", title: "Climb Okhaldhunga & Pattale Ridge (2,800 m) into Salleri", desc: "First distant glimpse of Mount Everest on clear afternoons before dropping to Salleri (2,190 m)." },
+          { time: "04:30 PM", title: "Check-in Salleri Lodge & Book Tomorrow's 6:00 AM Surke 4WD", desc: "Ask your lodge owner to call the local Mahindra Bolero counter to reserve your seat (NPR 2,000–2,500)." }
         ]
       },
       {
@@ -1363,26 +1453,28 @@
           { name: "Surke Trailhead (2,290 m)", lat: 27.6744, lng: 86.7214, note: "12:00 PM Jeep Terminus & Lunch Stop" },
           { name: "Phakding Village (2,610 m)", lat: 27.7403, lng: 86.7128, note: "04:45 PM Teahouse Night Stop" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in your Salleri lodge room, followed by 05:15 AM breakfast before boarding the 06:00 AM Bolero jeep.",
         meals: {
-          breakfast: "<strong>05:30 AM at Salleri Lodge:</strong> Tibetan fried bread or oatmeal porridge with honey + hot black tea (NPR 350–450).",
-          lunch: "<strong>12:00 PM – 12:45 PM at Surke Jeep Terminus (2,290 m):</strong> Eat a hearty plate of <em>Veg Dal Bhat</em> or <em>Veg Fried Rice</em> (NPR 550–650) at a Surke riverside teahouse right where the 4WD jeep drops you off. This fuels your afternoon hike.",
-          dinner: "<strong>06:30 PM at Phakding Teahouse:</strong> Order <em>Veg Dal Bhat</em> (NPR 700–800) + a bowl of <em>Garlic Soup</em> (NPR 300) to jumpstart high-altitude blood circulation. Take your <strong>first 125mg Diamox dose</strong> right after dinner!"
+          breakfast: "<strong>05:15 AM at Salleri Lodge:</strong> Tibetan bread or oatmeal porridge with honey + hot black tea (NPR 350–450).",
+          lunch: "<strong>12:00 PM – 12:45 PM at Surke Jeep Terminus (2,290 m):</strong> Hearty plate of <em>Veg Dal Bhat</em> or <em>Veg Fried Rice</em> (NPR 550–650) right where the 4WD drops you off.",
+          dinner: "<strong>06:30 PM at Phakding Teahouse:</strong> <em>Veg Dal Bhat</em> (NPR 700–800) + bowl of <em>Garlic Soup</em> (NPR 300). Take your <strong>first 125mg Diamox dose</strong> right after dinner!"
         },
         water: {
-          source: "<strong>100% FREE Tap Refill + Aquatabs:</strong> Refill your 1L Nalgene and second bottle at the Surke lunch teahouse tap, at the public water spout in Chaurikharka/Chiplung, and at your Phakding lodge tap. Treat every liter with <strong>1 Aquatab (30 mins)</strong> + 1 isotonic electrolyte sachet.",
-          target: "Drink 3.0 – 3.5 liters today (especially in the evening after taking Diamox)."
+          source: "<strong>100% FREE Tap Refill + Aquatabs:</strong> Refill at Surke lunch tap, public spout in Chiplung, and Phakding lodge tap. Treat with <strong>1 Aquatab (30 mins)</strong> + 1 non-caffeinated electrolyte sachet.",
+          target: "Drink 3.0 – 3.5 liters today (especially after starting Diamox)."
         },
         sleep: {
-          lodge: "<strong>Khumbu Travellers Guesthouse / Sherpa Guide Lodge / Star Lion Lodge</strong> in Phakding (by the Dudh Koshi river).",
+          lodge: "<strong>Khumbu Travellers Guesthouse / Star Lion Lodge</strong> in Phakding (by Dudh Koshi river).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "Western flush toilet (shared or attached), free or NPR 200 phone charging in dining room, hot shower available (NPR 400–500) if you want a rinse after the dusty jeep ride."
+          facilities: "Western flush toilet, charging in dining room, hot shower available (NPR 400–500)."
         },
-        proTips: "The 4WD Bolero drive from Salleri to Surke crosses rugged dirt switchbacks over Taksindu Pass, saving you 2.5 days of mud/mule-trail hiking. Once you step off the jeep in Surke at noon, adjust your trekking poles and enjoy a gentle 4-hour walk along the Dudh Koshi valley to Phakding.",
+        proTips: "Taking your first 125mg Diamox at dinner in Phakding (2,610 m) provides proactive blood concentration before climbing Namche Hill tomorrow, avoiding daytime diuretic bathroom stops during the bumpy jeep ride.",
         stops: [
-          { time: "06:00 AM – 12:00 PM", title: "4WD Mahindra Bolero Ride: Salleri ➔ Taksindu ➔ Kharikhola ➔ Surke", desc: "Hold tight as the 4WD climbs over Taksindu Pass (3,071 m) and winds past Bupsa and Paiya down into Surke (2,290 m)." },
-          { time: "12:00 PM – 12:45 PM", title: "Lunch & Water Refill in Surke (2,290 m)", desc: "Eat Veg Dal Bhat, refill bottles with Aquatabs, and lace up your Salomon XT-6 shoes." },
-          { time: "12:45 PM – 04:45 PM", title: "Trek Surke ➔ Chaurikharka ➔ Chiplung ➔ Phakding (2,610 m)", desc: "Hike past prayer wheels and Mani stones, merging onto the main Lukla–Everest trail at Chiplung." },
-          { time: "07:00 PM", title: "Medical Protocol: Take First Dose of Diamox (125 mg)", desc: "Swallow half a 250mg Diamox tablet after dinner to begin proactive acclimatization before tomorrow's climb to 3,440 m." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Salleri Lodge & Early Breakfast", desc: "Pray Subuh, eat warm porridge, and report to the 4WD jeep stand by 05:45 AM." },
+          { time: "06:00 AM – 12:00 PM", title: "4WD Mahindra Bolero Ride: Salleri ➔ Taksindu ➔ Kharikhola ➔ Surke", desc: "Cross Taksindu Pass (3,071 m) and wind down through Paiya into Surke (2,290 m)." },
+          { time: "12:00 PM – 12:45 PM", title: "Lunch & Water Refill in Surke (2,290 m)", desc: "Eat Veg Dal Bhat, refill bottles with Aquatabs, and lace up Salomon XT-6 shoes." },
+          { time: "12:45 PM – 04:45 PM", title: "Trek Surke ➔ Chaurikharka ➔ Chiplung ➔ Phakding (2,610 m)", desc: "Hike past Mani stones and prayer wheels, joining the classic Lukla trail at Chiplung." },
+          { time: "07:00 PM", title: "Medical Protocol: Take First Dose of Diamox (125 mg)", desc: "Take half a 250mg Diamox tablet with dinner tonight to prepare for tomorrow's 830m climb." }
         ]
       },
       {
@@ -1393,34 +1485,36 @@
         distance: "11 km",
         duration: "5.5–6.5 hours",
         statusBadge: "Buy Permits at Monjo",
-        clothing: "Strip down to ELGINI quick-dry shirt for the steep, sweaty 2.5-hour Namche Hill climb. Put on Uniqlo Windproof Blouson immediately upon reaching windy Namche.",
+        clothing: "Strip down to ELGINI quick-dry shirt for steep 2.5-hour climb. Put on Uniqlo Windproof Blouson immediately upon reaching windy Namche.",
         waypoints: [
           { name: "Phakding (2,610 m)", lat: 27.7403, lng: 86.7128, note: "07:00 AM Start along Dudh Koshi" },
           { name: "Monjo Permit Gates (2,835 m)", lat: 27.7781, lng: 86.7239, note: "Buy Municipality & Park Permits (NPR 6,000)" },
-          { name: "Jorsalle River Village", lat: 27.7865, lng: 86.7231, note: "10:30 AM Early Lunch & Last Tap Refill Before Climb" },
+          { name: "Jorsalle River Village", lat: 27.7865, lng: 86.7231, note: "10:30 AM Early Lunch & Last Tap Refill" },
           { name: "Hillary Suspension Bridge", lat: 27.7958, lng: 86.7192, note: "High Double Suspension Bridge" },
           { name: "Namche Bazaar (3,440 m)", lat: 27.8069, lng: 86.7140, note: "Sherpa Capital Night Stop" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in your Phakding lodge room, followed by 06:15 AM breakfast before setting off at 07:00 AM.",
         meals: {
-          breakfast: "<strong>06:15 AM at Phakding Lodge:</strong> Porridge with cinnamon/apple or Tibetan bread with peanut butter/omelette + ginger tea (NPR 550–650). Take morning <strong>125 mg Diamox</strong>.",
-          lunch: "<strong>10:30 AM – 11:15 AM at Jorsalle (2,740 m — Crucial Timing!):</strong> Eat an early <em>Veg Dal Bhat</em> or <em>Veg Sherpa Stew</em> (NPR 750–850) in Jorsalle right after clearing the Monjo/Jorsalle checkposts. <strong>There are NO teahouses or restaurants for the next 2.5–3 hours</strong> up the steep Namche Hill!",
-          dinner: "<strong>06:30 PM at Namche Bazaar Teahouse:</strong> Order <em>Veg Dal Bhat</em> (NPR 850–950) + <em>Garlic Soup</em> (NPR 350). Pre-order breakfast for 6:00 AM."
+          breakfast: "<strong>06:15 AM at Phakding Lodge:</strong> Porridge with cinnamon/apple or Tibetan bread with omelette + ginger tea (NPR 550–650). Take morning <strong>125 mg Diamox</strong>.",
+          lunch: "<strong>10:30 AM – 11:15 AM at Jorsalle (2,740 m — Crucial Timing!):</strong> Eat an early <em>Veg Dal Bhat</em> in Jorsalle right after the Monjo checkposts. <strong>There are NO teahouses for the next 2.5–3 hours</strong> up steep Namche Hill!",
+          dinner: "<strong>06:30 PM at Namche Bazaar Teahouse:</strong> <em>Veg Dal Bhat</em> (NPR 850–950) + <em>Garlic Soup</em> (NPR 350). Take evening 125mg Diamox."
         },
         water: {
-          source: "<strong>100% FREE Refill + Aquatabs at Jorsalle & Namche:</strong> Top up two full liters at your Jorsalle lunch teahouse tap (add 1 Aquatab + 1 electrolyte sachet) before crossing the Hillary Bridge. In Namche Bazaar, refill for free from the lodge dining tap or the central <em>Namche Water Spring</em> spout.",
-          target: "3.5 – 4.0 liters total today (you will sweat heavily on the 830m climb)."
+          source: "<strong>100% FREE Refill + Aquatabs at Jorsalle & Namche:</strong> Top up 2 full liters at Jorsalle (add 1 Aquatab + 1 electrolyte sachet) before crossing Hillary Bridge. In Namche, refill from dining tap or central spring spout.",
+          target: "3.5 – 4.0 liters total today (heavy sweating on 830m climb)."
         },
         sleep: {
-          lodge: "<strong>Trekkers Inn / Khumbu Lodge / Hotel Namche / Hill Ten Lodge</strong> (aim for mid-to-upper Namche so you have a shorter climb out tomorrow morning).",
+          lodge: "<strong>Trekkers Inn / Khumbu Lodge / Hill Ten Lodge</strong> in mid-to-upper Namche Bazaar (3,440 m).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "Western toilets, free Wi-Fi in dining halls at many Namche lodges, device charging (free or NPR 200–300). <strong>Take a hot gas shower here this afternoon (NPR 500)</strong> while the sun is still out!"
+          facilities: "Western toilets, free Wi-Fi in dining halls, charging (NPR 200–300). <strong>Take a hot gas shower here this afternoon (NPR 500)</strong> while the sun is out!"
         },
-        proTips: "Have your passport and NPR 6,000 cash ready in your front pouch at Monjo: Counter 1 is the Khumbu Pasang Lhamu Rural Municipality Permit (NPR 3,000, issues digital card/receipt) and Counter 2 (100m ahead) is the Sagarmatha National Park Entry Permit (NPR 3,000). Keep both receipts safe—you need them to claim your EBC Certificate on Day 10!",
+        proTips: "Have your passport and NPR 6,000 cash ready at Monjo: Counter 1 = Municipality Permit (NPR 3,000), Counter 2 = Sagarmatha National Park Permit (NPR 3,000). Keep both receipts safe to claim your EBC Certificate on Day 10!",
         stops: [
-          { time: "07:00 AM – 09:30 AM", title: "Trek Phakding ➔ Toktok ➔ Benkar ➔ Monjo (2,835 m)", desc: "Walk through pine forests, crossing suspension bridges past cascading waterfalls." },
-          { time: "09:30 AM – 10:15 AM", title: "Purchase Official Permits at Monjo Gate (NPR 6,000 / RM 200)", desc: "Pay NPR 3,000 at Municipality Counter + NPR 3,000 at Sagarmatha National Park Counter." },
-          { time: "10:30 AM – 11:15 AM", title: "Early Fuel Lunch & Water Refill in Jorsalle", desc: "Eat Dal Bhat and fill 2L of Aquatab water before entering the uninhabited river gorge." },
-          { time: "11:30 AM – 02:30 PM", title: "Cross Hillary Suspension Bridge & Climb Namche Hill (3,440 m)", desc: "Cross the iconic high double bridge wrapped in prayer flags, then hike slowly ('Bistari, Bistari') up the 600m zigzag trail to Namche Bazaar." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Phakding Teahouse & Breakfast", desc: "Pray Subuh, pack your daypack, eat breakfast, take morning 125mg Diamox, and depart at 07:00 AM." },
+          { time: "07:00 AM – 09:30 AM", title: "Trek Phakding ➔ Toktok ➔ Benkar ➔ Monjo (2,835 m)", desc: "Cross suspension bridges over the turquoise Dudh Koshi river through pine woods." },
+          { time: "09:30 AM – 10:15 AM", title: "Purchase Official Permits at Monjo Gate (NPR 6,000 / RM 200)", desc: "Pay NPR 3,000 at Municipality Counter + NPR 3,000 at National Park Counter." },
+          { time: "10:30 AM – 11:15 AM", title: "Early Fuel Lunch & Water Refill in Jorsalle", desc: "Eat Dal Bhat and fill 2L of Aquatab water before entering the river gorge." },
+          { time: "11:30 AM – 02:30 PM", title: "Cross Hillary Suspension Bridge & Climb Namche Hill (3,440 m)", desc: "Hike slowly ('Bistari, Bistari') up the 600m zigzag trail into Namche Bazaar." }
         ]
       },
       {
@@ -1431,7 +1525,7 @@
         distance: "10.5 km (+420 m net gain)",
         duration: "5.5–6.5 hours",
         statusBadge: "Everest Panorama Trail",
-        clothing: "ELGINI shirt + Uniqlo Blouson on the high balcony trail. Strip to base shirt for the steep forested climb from Phunki Tenga; put on Down Puffer Jacket immediately at cold Tengboche ridge.",
+        clothing: "ELGINI shirt + Uniqlo Blouson on balcony trail. Strip to base shirt for steep Phunki Tenga climb; put on Down Puffer Jacket at Tengboche ridge.",
         waypoints: [
           { name: "Namche Bazaar (3,440 m)", lat: 27.8069, lng: 86.7140, note: "06:30 AM Start along High Balcony Trail" },
           { name: "Kyangjuma / Sanasa (3,550 m)", lat: 27.8242, lng: 86.7303, note: "Morning Tea & Ama Dablam Viewpoint" },
@@ -1439,26 +1533,28 @@
           { name: "Tengboche Monastery (3,860 m)", lat: 27.8361, lng: 86.7639, note: "Famous Buddhist Gompa & Everest View" },
           { name: "Deboche Forest (3,820 m)", lat: 27.8428, lng: 86.7744, note: "Sheltered Night Stop (Warmer than Ridge)" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in your Namche room, followed by 05:45 AM breakfast before departing at 06:30 AM.",
         meals: {
-          breakfast: "<strong>06:00 AM at Namche Teahouse:</strong> Oat porridge with honey/raisins or pancake + boiled eggs + ginger lemon tea (NPR 650–800). Take morning <strong>125 mg Diamox</strong>.",
-          lunch: "<strong>10:45 AM – 11:45 AM at Phunki Tenga (3,250 m — River Bridge):</strong> Stop at the riverside teahouses right before the suspension bridge. Order <em>Veg Dal Bhat</em> or <em>Veg Fried Noodles / Potato Soup</em> (NPR 800–900). Do not skip lunch—the climb right after the bridge gains 600 meters in 2 hours!",
-          dinner: "<strong>06:30 PM at Deboche / Tengboche Teahouse:</strong> Order <em>Veg Dal Bhat</em> (NPR 900–1,000) or <em>Sherpa Veg Stew</em> + hot garlic soup (NPR 400). Optional afternoon treat: fresh cinnamon roll or apple pie at <em>Tengboche Bakery</em> (NPR 450)."
+          breakfast: "<strong>05:45 AM at Namche Teahouse:</strong> Oat porridge with honey/raisins or pancake + ginger lemon tea (NPR 650–800). Take morning <strong>125 mg Diamox</strong>.",
+          lunch: "<strong>10:45 AM – 11:45 AM at Phunki Tenga (3,250 m):</strong> Riverside teahouses before the bridge. Order <em>Veg Dal Bhat</em> or <em>Veg Fried Noodles</em> (NPR 800–900). Do not skip lunch—the climb after the bridge gains 600m in 2 hours!",
+          dinner: "<strong>06:30 PM at Deboche Teahouse:</strong> <em>Veg Dal Bhat</em> (NPR 900–1,000) or <em>Sherpa Veg Stew</em> + hot garlic soup (NPR 400). Optional apple pie at <em>Tengboche Bakery</em> (NPR 450)."
         },
         water: {
-          source: "<strong>FREE Tap Refill + Aquatabs at Phunki Tenga & Deboche:</strong> Refill your bottles at the Phunki Tenga water-wheel tap (drop 1 Aquatab + electrolyte sachet) before starting the Tengboche climb. In Deboche, refill from the lodge kitchen tap with Aquatabs (or buy 1L boiled water at night for NPR 200 to use as a Nalgene bed-warmer).",
+          source: "<strong>FREE Tap Refill + Aquatabs at Phunki Tenga & Deboche:</strong> Refill at Phunki Tenga water-wheel tap with 1 Aquatab + electrolyte sachet. In Deboche, refill from tap (or buy 1L boiled water at night for NPR 200 for Nalgene bed-warmer).",
           target: "3.5 – 4.0 liters today."
         },
         sleep: {
-          lodge: "<strong>Rivendell Lodge / Paradise Lodge / Ama Dablam Garden Lodge</strong> in <strong>Deboche (3,820 m)</strong> — located 20 minutes downhill past Tengboche Monastery inside a quiet, wind-sheltered rhododendron forest.",
+          lodge: "<strong>Rivendell Lodge / Paradise Lodge</strong> in <strong>Deboche (3,820 m)</strong> (20 mins downhill past Tengboche Monastery inside sheltered forest).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "Much warmer and less windy than sleeping on the exposed Tengboche ridge! Western toilet, charging (NPR 300/device), Everest Link Wi-Fi card. <strong>Last safe place on the upward trek for a hot shower (NPR 600)</strong>—above here, skip showers until your return!"
+          facilities: "Warmer than windy Tengboche ridge! Western toilet, charging (NPR 300), Everest Link. <strong>Last safe place for a hot shower (NPR 600)</strong>—skip showers above here!"
         },
-        proTips: "Why sleep in Deboche (3,820 m) instead of Tengboche (3,860 m)? Tengboche sits on an exposed wind-tunnel saddle with limited lodges that fill up fast. Walking just 15–20 minutes further down into the trees of Deboche gives you calmer air, warmer sleep, and a head start for Day 6.",
+        proTips: "Sleeping in Deboche (3,820 m) instead of Tengboche (3,860 m) gives you calmer air, warmer sleep, and a head start for Day 6.",
         stops: [
-          { time: "06:30 AM – 09:00 AM", title: "Hike the High Balcony Trail: Namche ➔ Kyangjuma ➔ Sanasa", desc: "Effortless contour trail high above the Dudh Koshi with jaw-dropping views of Everest, Lhotse, and Ama Dablam." },
-          { time: "09:00 AM – 10:45 AM", title: "Descend to Phunki Tenga (3,250 m) for Early Lunch", desc: "Drop 300m down stone steps to the river valley, spin the water-driven prayer wheels, and eat Dal Bhat." },
-          { time: "11:45 AM – 02:15 PM", title: "The 600m Climb to Tengboche Monastery (3,860 m)", desc: "Cross the suspension bridge and climb steadily through pine and rhododendron woods to Tengboche Monastery gate." },
-          { time: "02:45 PM – 03:15 PM", title: "Explore Tengboche & Descend 20 Mins to Deboche (3,820 m)", desc: "Take photos of Ama Dablam behind the monastery, then walk down into sheltered Deboche for the night. Take evening 125mg Diamox." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Namche Teahouse & Breakfast", desc: "Pray Subuh, pack your gear, eat warm breakfast, take 125mg Diamox, and start hiking at 06:30 AM." },
+          { time: "06:30 AM – 09:00 AM", title: "High Balcony Trail: Namche ➔ Kyangjuma ➔ Sanasa", desc: "Scenic trail overlooking Dudh Koshi with vistas of Everest, Lhotse, and Ama Dablam." },
+          { time: "09:00 AM – 10:45 AM", title: "Descend to Phunki Tenga (3,250 m) for Early Lunch", desc: "Drop 300m down stone steps, spin water prayer wheels, and eat Dal Bhat." },
+          { time: "11:45 AM – 02:15 PM", title: "Climb to Tengboche Monastery (3,860 m)", desc: "Ascend through pine and rhododendron woods to the monastery courtyard." },
+          { time: "02:45 PM – 03:15 PM", title: "Explore Tengboche & Descend 20 Mins to Deboche (3,820 m)", desc: "Take photos of Ama Dablam, walk down into sheltered Deboche, and take evening 125mg Diamox." }
         ]
       },
       {
@@ -1472,31 +1568,33 @@
         clothing: "Put on Uniqlo HeatTech leggings under trekking pants this morning. Wear Under Armour ColdGear base + fleece + Uniqlo windproof jacket.",
         waypoints: [
           { name: "Deboche (3,820 m)", lat: 27.8428, lng: 86.7744, note: "07:00 AM Forest Departure" },
-          { name: "Pangboche Village (3,930 m)", lat: 27.8572, lng: 86.7931, note: "Oldest Khumbu Village Below Ama Dablam" },
+          { name: "Pangboche Village (3,930 m)", lat: 27.8572, lng: 86.7931, note: "Re-enter Tree Line & Pine Forests" },
           { name: "Somare (4,010 m)", lat: 27.8689, lng: 86.8058, note: "11:00 AM Traditional Lunch Stop (4,010m)" },
           { name: "Orsho & Imja Bridge", lat: 27.8783, lng: 86.8169, note: "Take Right Fork Toward Dingboche" },
           { name: "Dingboche (4,410 m)", lat: 27.8925, lng: 86.8314, note: "Alpine Stone-Walled Valley Night Stop" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in your Deboche room, followed by 06:15 AM breakfast before setting off at 07:00 AM.",
         meals: {
           breakfast: "<strong>06:15 AM at Deboche Lodge:</strong> Tsampa/oat porridge + 2 boiled eggs + ginger tea (NPR 700–850). Take morning <strong>125 mg Diamox</strong>.",
-          lunch: "<strong>11:00 AM – 12:00 PM at Somare (4,010 m):</strong> Somare is the classic lunch stop right as you cross the 4,000m tree line. Order <em>Veg Dal Bhat</em> (NPR 950–1,050) or <em>Sherpa Potato Stew with Veg</em> + hot lemon tea.",
-          dinner: "<strong>06:30 PM at Dingboche Lodge:</strong> Order <em>Veg Dal Bhat</em> (NPR 1,000–1,100) + mandatory <em>Garlic Soup</em> (NPR 400–450). High-carbohydrate meals increase blood oxygen saturation at 4,410 m!"
+          lunch: "<strong>11:00 AM – 12:00 PM at Somare (4,010 m):</strong> Stop as you cross the tree line. Order <em>Veg Dal Bhat</em> (NPR 950–1,050) or <em>Sherpa Potato Stew with Veg</em> + hot lemon tea.",
+          dinner: "<strong>06:30 PM at Dingboche Lodge:</strong> <em>Veg Dal Bhat</em> (NPR 1,000–1,100) + mandatory <em>Garlic Soup</em> (NPR 400–450) to boost blood oxygen saturation!"
         },
         water: {
-          source: "<strong>Transition Zone (Last Day of Daytime Aquatabs + Night Boiled Water):</strong> In Somare (lunch), you can still fill tap water and treat with <strong>1 Aquatab (wait 45 mins in cold water)</strong>. Once in Dingboche (4,410 m), switch to buying <strong>Boiled Water (NPR 250–300 / liter)</strong> at night to fill your Nalgene bed-warmer and thermos.",
-          target: "4.0 liters total today (air becomes bone-dry above the tree line)."
+          source: "<strong>Transition Zone (Last Day of Daytime Aquatabs + Night Boiled Water):</strong> In Somare, fill tap water and treat with <strong>1 Aquatab (45 mins in cold water)</strong>. In Dingboche (4,410 m), buy <strong>Boiled Water (NPR 250–300 / liter)</strong> at night for Nalgene bed-warmer.",
+          target: "4.0 liters total today (bone-dry air above tree line)."
         },
         sleep: {
-          lodge: "<strong>Good Luck Hotel & Lodge / Peaceful Lodge / Bright Star Lodge</strong> in Dingboche (4,410 m).",
+          lodge: "<strong>Good Luck Hotel & Lodge / Peaceful Lodge</strong> in Dingboche (4,410 m).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "Unheated rooms, Western or squat toilet (bucket flush starts if pipes freeze at night), solar/battery charging (NPR 300–500). <strong>NO MORE SHOWERS from today until Day 10!</strong> Use baby wipes and change into dry merino socks + Kain Pelikat in the warm dining room."
+          facilities: "Unheated rooms, Western or bucket-flush toilet. <strong>NO MORE SHOWERS from today until Day 10!</strong> Use baby wipes and wear warm dry merino socks."
         },
-        proTips: "After Somare and Orsho, the trail splits into two forks: the left upper fork goes to Pheriche, while the right fork crosses the Imja Khola bridge into Dingboche. Take the right fork to Dingboche—it gets 2 extra hours of warm morning and afternoon sunshine!",
+        proTips: "At Orsho, the trail splits: take the right fork across the Imja Khola bridge into Dingboche—it gets 2 extra hours of warm sunshine!",
         stops: [
-          { time: "07:00 AM – 09:00 AM", title: "Cross Imja Khola Suspension Bridge to Pangboche (3,930 m)", desc: "Walk through mossy rhododendrons, cross the roaring river gorge, and climb gently past Mani walls beneath Ama Dablam." },
-          { time: "09:00 AM – 11:00 AM", title: "Leave the Tree Line Behind & Arrive Somare (4,010 m)", desc: "Trees disappear into scrub juniper and alpine tundra. Stop in Somare for a hot Dal Bhat lunch." },
-          { time: "12:00 PM – 02:00 PM", title: "Trek Orsho ➔ Imja Valley ➔ Dingboche (4,410 m)", desc: "Cross the wooden bridge and enter Dingboche, famous for miles of stone walls protecting barley and potato fields from icy winds." },
-          { time: "03:30 PM", title: "Short 150m Acclimatization Stroll Up Nangkartshang Spur", desc: "Walk 20 minutes up the ridge behind Dingboche for views of Makalu (8,485 m), then descend to sleep low ('Climb High, Sleep Low'). Take evening 125mg Diamox." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Deboche Teahouse & Breakfast", desc: "Pray Subuh, put on HeatTech base layers, eat breakfast, take 125mg Diamox, and leave at 07:00 AM." },
+          { time: "07:00 AM – 09:00 AM", title: "Cross Imja Khola Bridge to Pangboche (3,930 m)", desc: "Hike past Mani walls beneath Ama Dablam's soaring western face." },
+          { time: "09:00 AM – 11:00 AM", title: "Leave Tree Line Behind & Arrive Somare (4,010 m)", desc: "Enter alpine tundra and stop in Somare for Dal Bhat lunch." },
+          { time: "12:00 PM – 02:00 PM", title: "Trek Orsho ➔ Imja Valley ➔ Dingboche (4,410 m)", desc: "Cross wooden bridge into Dingboche, surrounded by stone-walled fields." },
+          { time: "03:30 PM", title: "Acclimatization Stroll Up Nangkartshang Spur & Dinner", desc: "Walk 20 mins up the ridge for views of Makalu (8,485 m), return to rest, and take evening Diamox." }
         ]
       },
       {
@@ -1514,26 +1612,28 @@
           { name: "Thukla Pass Memorials (4,830 m)", lat: 27.9408, lng: 86.8086, note: "Everest Climbers Memorial Chortens" },
           { name: "Lobuche Outpost (4,910 m)", lat: 27.9486, lng: 86.8103, note: "High Glacial Moraine Night Stop" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in Dingboche (perform Tayamum if outdoor pipes are frozen), followed by 06:15 AM breakfast before setting off at 07:00 AM.",
         meals: {
-          breakfast: "<strong>06:15 AM at Dingboche Lodge:</strong> Hot oatmeal porridge with honey + chapati/toast with eggs + ginger tea (NPR 800–950). Take morning <strong>125 mg Diamox</strong>.",
-          lunch: "<strong>Two-Stage Strategy (Dughla + Lobuche):</strong> At <strong>09:30 AM in Dughla (4,620 m)</strong>—consisting of just 2 lodges at the foot of the glacier stream—stop for 30 minutes to drink <em>Garlic Soup or Sherpa Noodle Soup + Hot Lemon Tea</em> (NPR 550–700) before tackling the brutal 1-hour Thukla Pass climb. Then eat your main <em>Veg Dal Bhat</em> lunch at <strong>12:45 PM upon arriving in Lobuche</strong> (NPR 1,050–1,200).",
-          dinner: "<strong>06:00 PM at Lobuche Lodge:</strong> Order <em>Veg Fried Rice / Veg Pasta / Potato Momos</em> or <em>Dal Bhat</em> + hot ginger tea (NPR 1,050–1,200). Pre-order tomorrow's 5:15 AM breakfast and boiled water refill!"
+          breakfast: "<strong>06:15 AM at Dingboche Lodge:</strong> Hot oatmeal porridge with honey + toast with eggs + ginger tea (NPR 800–950). Take morning <strong>125 mg Diamox</strong>.",
+          lunch: "<strong>Two-Stage Strategy (Dughla + Lobuche):</strong> At <strong>09:30 AM in Dughla (4,620 m)</strong>, drink <em>Garlic Soup or Noodle Soup + Hot Tea</em> (NPR 550–700) before tackling Thukla Pass. Eat main <em>Veg Dal Bhat</em> lunch at <strong>12:45 PM in Lobuche</strong> (NPR 1,050–1,200).",
+          dinner: "<strong>06:00 PM at Lobuche Lodge:</strong> <em>Veg Fried Rice / Veg Pasta / Potato Momos</em> or <em>Dal Bhat</em> + hot ginger tea (NPR 1,050–1,200). Pre-order tomorrow's 5:15 AM breakfast!"
         },
         water: {
-          source: "<strong>100% Boiled Water Only (NPR 300–350 / liter):</strong> All outdoor water pipes in Dughla and Lobuche are frozen or glacial silt-heavy. Buy 1L boiled water at breakfast, 1L in Dughla, and 2L at dinner in Lobuche (1L in your Nalgene bed-warmer + 1L in your insulated flask for tomorrow morning).",
+          source: "<strong>100% Boiled Water Only (NPR 300–350 / liter):</strong> Pipes in Dughla and Lobuche are frozen or silt-heavy. Buy boiled water at breakfast, in Dughla, and 2L at dinner in Lobuche (1L for Nalgene bed-warmer + 1L in thermos).",
           target: "4.0 liters total today."
         },
         sleep: {
-          lodge: "<strong>Mother Earth Lodge / Oxygen Altitude Home / National Park Lodge</strong> in Lobuche (4,910 m).",
+          lodge: "<strong>Mother Earth Lodge / Oxygen Altitude Home</strong> in Lobuche (4,910 m).",
           cost: "NPR 500 – 700 (RM 17 – RM 23) twin room.",
-          facilities: "Freezing bedrooms (-5°C to -10°C indoors at night), frozen pipes (bucket-flush toilets), solar charging in dining room (NPR 500–700 — use your own 20,000mAh power bank instead and keep it inside your sleeping bag!). Prepare a clean dry stone for <strong>Tayamum</strong> at Subuh tomorrow."
+          facilities: "Freezing bedrooms (-5°C to -10°C indoors), bucket-flush toilets. Keep electronics inside sleeping bag tonight. Prepare clean dry stone for <strong>Tayamum</strong> at Subuh tomorrow."
         },
-        proTips: "Coat the inside of your nostrils with a dab of plain Vaseline before sleeping tonight—the freezing, zero-humidity air at 4,910 m frequently causes dry nosebleeds and the hacking 'Khumbu cough'. Sleep with your neck buff loosely over your mouth to warm inhaled air.",
+        proTips: "Coat nostrils with plain Vaseline before sleeping to prevent dry nosebleeds. Sleep with your neck buff loosely over your mouth to warm inhaled freezing air.",
         stops: [
-          { time: "07:00 AM – 09:30 AM", title: "High Plateau Walk: Dingboche ➔ Dughla (4,620 m)", desc: "Climb gently onto the grassy ridge high above Pheriche with views of Taboche and Cholatse, descending slightly to cross the glacial bridge at Dughla." },
-          { time: "09:30 AM – 10:00 AM", title: "Rest & Hot Soup at Dughla Teahouse", desc: "Drink hot garlic soup or lemon ginger tea before starting the steepest 210m headwall of the trek." },
-          { time: "10:00 AM – 11:15 AM", title: "Climb Thukla Pass & Everest Memorial Chortens (4,830 m)", desc: "Slow, rhythmic switchbacks up the terminal moraine to the solemn stone memorials honoring Scott Fischer, Babu Chiri Sherpa, and fallen mountaineers." },
-          { time: "11:15 AM – 12:30 PM", title: "Follow Khumbu Glacier Stream into Lobuche (4,910 m)", desc: "Level out along the rocky moraine shelf into Lobuche. Rest all afternoon, hydrate, and take evening 125mg Diamox." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Dingboche & Breakfast", desc: "Pray Subuh (perform Tayamum if water is freezing), pack gear, eat porridge, take Diamox, and leave at 07:00 AM." },
+          { time: "07:00 AM – 09:30 AM", title: "High Plateau Walk: Dingboche ➔ Dughla (4,620 m)", desc: "Steady walk across high valley floor overlooking Pheriche, crossing glacial stream at Dughla." },
+          { time: "09:30 AM – 10:00 AM", title: "Rest & Hot Soup at Dughla Teahouse", desc: "Drink hot garlic soup before ascending the steep 210m headwall." },
+          { time: "10:00 AM – 11:15 AM", title: "Climb Thukla Pass & Everest Memorial Chortens (4,830 m)", desc: "Slow switchbacks to stone memorials honoring fallen Everest mountaineers." },
+          { time: "11:15 AM – 12:30 PM", title: "Follow Khumbu Glacier Moraine to Lobuche (4,910 m)", desc: "Check in at Lobuche, hydrate with 4L warm water, rest, and take evening 125mg Diamox." }
         ]
       },
       {
@@ -1544,71 +1644,75 @@
         distance: "12 km total (+454 m net gain)",
         duration: "7–8 hours total",
         statusBadge: "EVEREST BASE CAMP DAY",
-        clothing: "Full Alpine Setup: Under Armour ColdGear top + fleece + Uniqlo Blouson + Down Puffer in daypack. HeatTech leggings + trekking pants. Neck buff over mouth against glacial dust, UV400 Cat 3/4 sunglasses, SPF 50 lip balm.",
+        clothing: "Full Alpine Setup: Under Armour ColdGear top + fleece + Uniqlo Blouson + Rented 800-FP Down Puffer in daypack. HeatTech leggings + trekking pants. Neck buff over mouth, UV400 Cat 3/4 sunglasses, SPF 50 lip balm.",
         waypoints: [
           { name: "Lobuche (4,910 m)", lat: 27.9486, lng: 86.8103, note: "06:00 AM Early Moraine Start" },
           { name: "Lobuche Pass / Pyramid", lat: 27.9625, lng: 86.8158, note: "Rocky Glacial Scree Climb" },
           { name: "Gorakshep Outpost (5,140 m)", lat: 27.9806, lng: 86.8286, note: "09:15 AM Check-In, Drop Heavy Pack & Early Lunch" },
           { name: "Everest Base Camp (5,364 m)", lat: 28.0026, lng: 86.8528, note: "12:30 PM Official EBC Boulder & Khumbu Icefall!" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer via Tayamum (using clean dry stone) in your Lobuche room, followed by 05:15 AM breakfast before departing at 06:00 AM.",
         meals: {
-          breakfast: "<strong>05:15 AM at Lobuche Lodge:</strong> Quick high-energy breakfast of Tsampa/oat porridge with honey + toast + hot tea (NPR 850–1,000). Take morning <strong>125 mg Diamox</strong>.",
-          lunch: "<strong>09:30 AM – 10:15 AM Early Lunch at Gorakshep (5,140 m — Mandatory Before EBC Push!):</strong> As soon as you check into your Gorakshep lodge and drop your heavy backpack, eat a hot bowl of <em>Sherpa Veg Noodle Soup (Thukpa)</em>, <em>Garlic Soup with Fried Rice</em>, or <em>Dal Bhat</em> (NPR 1,000–1,300). Put 2 chocolate/energy bars in your inner jacket pocket so they don't freeze solid on the glacier!",
-          dinner: "<strong>06:00 PM at Gorakshep Lodge:</strong> Celebrate reaching EBC with hot <em>Veg Dal Bhat</em> or <em>Macaroni/Potato Cheese</em> + a small pot of hot ginger lemon honey tea (NPR 1,150–1,400). Pre-order tomorrow's 7:30 AM post-Kala Patthar breakfast!"
+          breakfast: "<strong>05:15 AM at Lobuche Lodge:</strong> High-energy breakfast of Tsampa/oat porridge with honey + toast + hot tea (NPR 850–1,000). Take morning <strong>125 mg Diamox</strong>.",
+          lunch: "<strong>09:30 AM – 10:15 AM Early Lunch at Gorakshep (5,140 m — Mandatory!):</strong> After dropping your heavy pack, eat hot <em>Sherpa Veg Noodle Soup (Thukpa)</em> or <em>Garlic Soup with Fried Rice</em> (NPR 1,000–1,300). Keep chocolate/energy bars in your inner pocket!",
+          dinner: "<strong>06:00 PM at Gorakshep Lodge:</strong> Celebrate reaching EBC with hot <em>Veg Dal Bhat</em> or <em>Macaroni Cheese</em> + hot ginger lemon honey tea (NPR 1,150–1,400). Pre-order tomorrow's 05:00 AM breakfast!"
         },
         water: {
-          source: "<strong>100% Boiled Water Only (NPR 350–400 / liter):</strong> There are ZERO shops or water taps between Gorakshep and Everest Base Camp. Before leaving Gorakshep at 10:30 AM for EBC, ensure your 1L Nalgene (inside its insulated sleeve!) is filled with warm boiled water + 1 electrolyte sachet. At 7:30 PM tonight, buy 2 liters of boiling water: 1L for your Nalgene sleeping-bag warmer and 1L in a thermos for your 3:30 AM Kala Patthar wake-up.",
+          source: "<strong>100% Boiled Water Only (NPR 350–400 / liter):</strong> ZERO shops between Gorakshep and EBC. Carry 1L Nalgene in insulated sleeve with warm boiled water + electrolyte sachet. Buy 2L boiled water tonight (1L bed-warmer + 1L thermos for tomorrow).",
           target: "4.0 liters total today."
         },
         sleep: {
-          lodge: "<strong>Himalayan Lodge / Everest Inn / Snowland Highest Inn / Buddha Lodge</strong> in Gorakshep (5,140 m — highest permanent settlement on the trail).",
-          cost: "NPR 500 – 700 (RM 17 – RM 23) twin room (secure your room at 9:15 AM before hiking to EBC!).",
-          facilities: "Sub-zero bedrooms (-10°C at night), barrel/bucket-flush toilets, dining stove lit from 4:30 PM. Keep your phone, Osmo 360 batteries, and 20,000mAh power bank inside your sleeping bag tonight. Perform <strong>Tayamum</strong> for Subuh."
+          lodge: "<strong>Himalayan Lodge / Snowland Highest Inn</strong> in Gorakshep (5,140 m).",
+          cost: "NPR 500 – 700 (RM 17 – RM 23) twin room.",
+          facilities: "Sub-zero rooms (-10°C at night), bucket-flush toilets. Keep electronics inside sleeping bag. Prepare dry stone for <strong>Tayamum</strong> at Subuh tomorrow."
         },
-        proTips: "Why leave Lobuche at 6:00 AM? Arriving in Gorakshep by 9:15 AM guarantees you get one of the best rooms before tour groups arrive, gives you time to digest a hot lunch, and puts you at Everest Base Camp (5,364 m) under clear midday skies before afternoon snow flurries roll in.",
+        proTips: "Leaving Lobuche at 6:00 AM gets you into Gorakshep by 9:15 AM to secure your room, eat hot soup, and reach EBC (5,364 m) under clear midday skies before afternoon wind flurries roll in.",
         stops: [
-          { time: "06:00 AM – 09:15 AM", title: "Trek Lobuche ➔ Lobuche Pass ➔ Gorakshep (5,140 m)", desc: "Navigate undulating rocky lateral moraine and glacial boulders overlooking the massive Khumbu Glacier." },
-          { time: "09:15 AM – 10:15 AM", title: "Check-In Gorakshep Lodge, Drop Heavy Bag & Eat Early Lunch", desc: "Lock in your NPR 500 room, leave your main pack on your bed, and eat hot soup/rice." },
-          { time: "10:15 AM – 01:15 PM", title: "The Push to Everest Base Camp (5,364 m)", desc: "Carry only your light daypack (down jacket, warm water, camera, snacks). Follow the shifting moraine ridge down onto the Khumbu Glacier ice and ice pinnacles to the prayer-flag-draped Everest Base Camp Boulder (5,364 m)! In mid-May, expedition tents are pitched right here!" },
-          { time: "01:45 PM – 04:00 PM", title: "Return Hike to Gorakshep & Early Sleep", desc: "Retrace your steps to Gorakshep (5,140 m), drink hot garlic soup by the yak-dung stove, take evening 125mg Diamox, and sleep by 7:30 PM." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer via Tayamum in Lobuche & Breakfast", desc: "Perform Tayamum with clean stone, pray Subuh, eat warm porridge, take Diamox, and leave at 06:00 AM." },
+          { time: "06:00 AM – 09:15 AM", title: "Trek Lobuche ➔ Lobuche Pass ➔ Gorakshep (5,140 m)", desc: "Navigate lateral moraine and glacial scree overlooking the massive Khumbu Glacier." },
+          { time: "09:15 AM – 10:15 AM", title: "Check-In Gorakshep Lodge, Drop Heavy Bag & Eat Lunch", desc: "Lock in your room, leave main backpack on bed, eat hot soup/rice, and take daypack." },
+          { time: "10:15 AM – 01:15 PM", title: "The Push to Everest Base Camp (5,364 m)", desc: "Hike along the Khumbu Glacier to the iconic prayer-flag-draped EBC Boulder (5,364 m) with views of the Khumbu Icefall!" },
+          { time: "01:45 PM – 04:00 PM", title: "Return Hike to Gorakshep & Early Sleep", desc: "Retrace steps to Gorakshep (5,140 m), drink hot garlic soup, take evening Diamox, and sleep by 7:30 PM." }
         ]
       },
       {
         day: 9,
         date: "23 May 2026 (Sat)",
-        title: "Gorakshep ➔ Kala Patthar Sunrise (5,545 m) ➔ Descend to Pheriche",
+        title: "Gorakshep ➔ Kala Patthar Daylight Climb (5,545 m) ➔ Descend to Pheriche",
         elevation: "5,545 m (Max Summit) ➔ 4,240 m (Pheriche Sleep)",
         distance: "14 km (+405 m climb / -1,305 m descent)",
         duration: "6.5–7.5 hours",
         statusBadge: "HIGHEST POINT (5,545m)",
-        clothing: "04:00 AM Maximum Layer Stack: Under Armour ColdGear + Decathlon Fleece + Uniqlo Blouson + Down Puffer Jacket. HeatTech leggings + trekking pants + Rain-Cut windproof overtrousers. Heavy ski gloves over liner gloves, warm beanie, neck gaiter, 300lm headlamp. Strip layers at 9:00 AM as you descend.",
+        clothing: "Subuh & Daylight Summit Setup: Under Armour ColdGear + Decathlon Fleece + Uniqlo Blouson + Rented Down Puffer. HeatTech leggings + trekking pants + Rain-Cut overtrousers. Heavy ski gloves over liner gloves, warm beanie, neck gaiter, UV400 sunglasses. Strip outer layers as you descend past Lobuche.",
         waypoints: [
-          { name: "Gorakshep (5,140 m)", lat: 27.9806, lng: 86.8286, note: "04:00 AM Headlamp Summit Start" },
-          { name: "Kala Patthar Summit (5,545 m)", lat: 27.9958, lng: 86.8284, note: "06:00 AM Sunrise Over Mount Everest (8,848m)!" },
-          { name: "Lobuche (4,910 m)", lat: 27.9486, lng: 86.8103, note: "10:30 AM Mid-Morning Tea Break" },
-          { name: "Dughla (4,620 m)", lat: 27.9333, lng: 86.8094, note: "12:15 PM Lunch Stop Below Thukla Pass" },
-          { name: "Pheriche Valley (4,240 m)", lat: 27.8947, lng: 86.8197, note: "02:30 PM Thick-Air Night Stop" }
+          { name: "Gorakshep (5,140 m)", lat: 27.9806, lng: 86.8286, note: "04:15 AM Subuh Prayer & 05:30 AM Daylight Start" },
+          { name: "Kala Patthar Summit (5,545 m)", lat: 27.9958, lng: 86.8284, note: "07:30 AM Clear Morning View of Mount Everest (8,848m)!" },
+          { name: "Lobuche (4,910 m)", lat: 27.9486, lng: 86.8103, note: "11:00 AM Mid-Morning Tea Break" },
+          { name: "Dughla (4,620 m)", lat: 27.9333, lng: 86.8094, note: "12:30 PM Lunch Stop Below Thukla Pass" },
+          { name: "Pheriche Valley (4,240 m)", lat: 27.8947, lng: 86.8197, note: "03:00 PM Thick-Air Night Stop" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer via Tayamum (using clean dry stone) in your Gorakshep teahouse room. NO dangerous 04:00 AM night climbing—start your ascent safely in daylight at 05:30 AM after breakfast!",
         meals: {
-          breakfast: "<strong>Two-Stage Breakfast:</strong> At <strong>03:40 AM in your room</strong>, drink warm water from your thermos and eat 1–2 energy bars/biscuits before starting the freezing climb. At <strong>07:30 AM back in Gorakshep</strong>, sit down for a full hot breakfast of <em>Porridge, Eggs, Tibetan Bread, and Coffee/Tea</em> (NPR 900–1,100). Take your <strong>final morning 125 mg Diamox</strong>.",
-          lunch: "<strong>12:15 PM – 01:00 PM at Dughla (4,620 m):</strong> Once you descend safely off Thukla Pass, enjoy a celebratory <em>Veg Dal Bhat</em> or <em>Cheese/Tomato Spaghetti</em> (NPR 950–1,100) at Dughla.",
-          dinner: "<strong>06:30 PM at Pheriche Teahouse (4,240 m):</strong> With 1,300 meters less altitude, your appetite returns! Order a massive <em>Veg Dal Bhat</em> with extra curry refills or <em>Fried Potatoes (Rosti) with Egg & Veg</em> (NPR 950–1,050)."
+          breakfast: "<strong>05:00 AM at Gorakshep Lodge:</strong> Hot porridge, eggs, and black tea (NPR 900–1,100). Take your <strong>final morning 125 mg Diamox</strong>.",
+          lunch: "<strong>12:30 PM – 01:15 PM at Dughla (4,620 m):</strong> Celebratory <em>Veg Dal Bhat</em> or <em>Cheese/Tomato Spaghetti</em> (NPR 950–1,100) after descending Thukla Pass.",
+          dinner: "<strong>06:30 PM at Pheriche Teahouse (4,240 m):</strong> Massive <em>Veg Dal Bhat</em> with extra curry refills or <em>Fried Potatoes (Rosti) with Egg & Veg</em> (NPR 950–1,050)."
         },
         water: {
-          source: "<strong>Morning Boiled Water ➔ Afternoon Aquatabs:</strong> Carry your 1L insulated Nalgene of warm boiled water inside your daypack (kept close to your back so the nozzle doesn't freeze) for the Kala Patthar climb. Once you descend to Pheriche (4,240 m), you can resume refilling from the lodge tap with <strong>Aquatabs (wait 40 mins)</strong> or buy 1L boiled water (NPR 250).",
+          source: "<strong>Morning Boiled Water ➔ Afternoon Aquatabs:</strong> Carry warm boiled water in your daypack for the Kala Patthar climb. In Pheriche (4,240 m), resume refilling from tap with <strong>Aquatabs (wait 40 mins)</strong>.",
           target: "3.5 – 4.0 liters today."
         },
         sleep: {
-          lodge: "<strong>Edelweiss Lodge / Himalayan Hotel / Pumori Guest House</strong> in Pheriche (4,240 m).",
+          lodge: "<strong>Edelweiss Lodge / Himalayan Hotel</strong> in Pheriche (4,240 m).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "Home to the famous HRA (Himalayan Rescue Association) Aid Post. Much warmer rooms, thicker oxygen-rich air, Western toilets, and cheaper charging (NPR 300). <strong>You can stop taking Diamox after today!</strong>"
+          facilities: "Home to the HRA Aid Post. Warmer rooms, oxygen-rich air, Western toilets, cheaper charging (NPR 300). <strong>Stop Diamox after today!</strong>"
         },
-        proTips: "During the 4:00 AM climb up Kala Patthar (-12°C to -15°C windchill), keep your phone and Osmo 360 inside your inner chest pocket against your body heat, and take them out only for 2 minutes at a time to shoot the golden sunrise hitting Everest's summit pyramid.",
+        proTips: "Climbing Kala Patthar at 05:30 AM in natural daylight is vastly safer for DIY trekkers than fumbling with a headlamp on steep frozen scree at 04:00 AM. You still reach the 5,545 m summit by 07:30 AM under crystal-clear morning skies.",
         stops: [
-          { time: "04:00 AM – 06:00 AM", title: "Summit Push: Kala Patthar Sunrise (5,545 m)", desc: "Switch on your headlamp and climb slowly up the sandy bed and steep rocky switchbacks to the prayer flags atop Kala Patthar (5,545 m) as first light turns Mount Everest, Nuptse, and Changtse pure gold." },
-          { time: "06:30 AM – 07:30 AM", title: "Descend to Gorakshep (5,140 m) for Hot Breakfast", desc: "Drop 400m in 45 minutes back to your lodge, eat a full hot breakfast, and pack your main backpack." },
-          { time: "08:30 AM – 12:15 PM", title: "Trek Gorakshep ➔ Lobuche ➔ Thukla Pass ➔ Dughla (4,620 m)", desc: "Strip off your puffer and fleece layers as you descend past the Thukla memorials to Dughla for lunch." },
-          { time: "01:00 PM – 02:30 PM", title: "Descend the Valley Floor into Pheriche (4,240 m)", desc: "Take the lower right trail from Dughla down along the river into Pheriche for the deepest, most restorative sleep of your trek." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer via Tayamum in Gorakshep Room", desc: "Perform Tayamum with clean mountain stone and pray Subuh in your room." },
+          { time: "05:00 AM – 05:30 AM", title: "Hot Breakfast & Hydration", desc: "Eat porridge, drink hot tea, and take your final morning 125mg Diamox." },
+          { time: "05:30 AM – 07:30 AM", title: "Daylight Summit Climb: Kala Patthar (5,545 m)", desc: "Climb in full daylight with complete visibility up rocky switchbacks to the summit prayer flags (5,545 m) for an unobstructed view of Everest, Lhotse, and Nuptse!" },
+          { time: "08:00 AM – 09:00 AM", title: "Descend to Gorakshep (5,140 m) & Pack Backpack", desc: "Descend safely back to lodge, pack main pack, and begin the long walk down valley." },
+          { time: "09:30 AM – 03:00 PM", title: "Trek Gorakshep ➔ Lobuche ➔ Thukla ➔ Pheriche (4,240 m)", desc: "Drop 1,300 meters into thick air at Pheriche for your best sleep of the expedition." }
         ]
       },
       {
@@ -1619,7 +1723,7 @@
         distance: "15 km",
         duration: "6–7 hours",
         statusBadge: "Claim Official EBC Certificate",
-        clothing: "Trekking pants (no HeatTech leggings needed below 3,800 m), ELGINI quick-dry shirt, light fleece or Uniqlo Blouson for morning chill.",
+        clothing: "Trekking pants (no HeatTech needed below 3,800 m), ELGINI quick-dry shirt, light fleece for morning chill.",
         waypoints: [
           { name: "Pheriche (4,240 m)", lat: 27.8947, lng: 86.8197, note: "07:30 AM Departure Down Valley" },
           { name: "Pangboche (3,930 m)", lat: 27.8572, lng: 86.7931, note: "Re-enter Tree Line & Pine Forests" },
@@ -1627,26 +1731,28 @@
           { name: "Phunki Tenga (3,250 m)", lat: 27.8322, lng: 86.7486, note: "11:45 AM Riverside Lunch Stop" },
           { name: "Namche Bazaar (3,440 m)", lat: 27.8069, lng: 86.7140, note: "03:00 PM Claim EBC Certificate (NPR 500)" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in Pheriche room, followed by 06:45 AM breakfast before setting off at 07:30 AM.",
         meals: {
           breakfast: "<strong>06:45 AM at Pheriche Lodge:</strong> Cinnamon pancake or egg omelette with Tibetan bread + black tea (NPR 700–850).",
-          lunch: "<strong>11:45 AM – 12:30 PM at Phunki Tenga (3,250 m) or Kyangjuma:</strong> Stop at Phunki Tenga riverside before the climb up to Sanasa/Namche. Order <em>Veg Dal Bhat</em> or <em>Veg Fried Momos</em> (NPR 800–900).",
-          dinner: "<strong>06:30 PM at Namche Bazaar Lodge:</strong> Order <em>Veg Dal Bhat</em>, <em>Veg Pizza</em>, or <em>Sizzling Veg Steak with Mashed Potatoes</em> (NPR 850–1,000). Optional celebration pastry at <em>Namche Bakery</em> or <em>ermann Helmers Bakery</em> (NPR 450)."
+          lunch: "<strong>11:45 AM – 12:30 PM at Phunki Tenga (3,250 m):</strong> Riverside stop before climbing to Sanasa/Namche. Order <em>Veg Dal Bhat</em> or <em>Veg Fried Momos</em> (NPR 800–900).",
+          dinner: "<strong>06:30 PM at Namche Bazaar Lodge:</strong> <em>Veg Dal Bhat</em>, <em>Veg Pizza</em>, or <em>Sizzling Veg Steak</em> (NPR 850–1,000). Celebration pastry at <em>Namche Bakery</em> (NPR 450)."
         },
         water: {
-          source: "<strong>100% FREE Tap Refill + Aquatabs:</strong> Back below 4,000 meters! Fill your bottles for free at Pangboche, Phunki Tenga, and Namche Bazaar taps, treating each liter with <strong>1 Aquatab (30 mins)</strong>.",
+          source: "<strong>100% FREE Tap Refill + Aquatabs:</strong> Fill bottles for free at Pangboche, Phunki Tenga, and Namche taps, treating with <strong>1 Aquatab (30 mins)</strong>.",
           target: "3.0 – 3.5 liters today."
         },
         sleep: {
-          lodge: "<strong>Trekkers Inn / Khumbu Lodge / Hotel Namche</strong> in Namche Bazaar (3,440 m).",
+          lodge: "<strong>Trekkers Inn / Khumbu Lodge</strong> in Namche Bazaar (3,440 m).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "<strong>HOT SHOWER DAY!</strong> After 5 days in the high alpine zone, treat yourself to a steaming hot gas shower in Namche (NPR 500 / RM 17), free Wi-Fi, and full device charging."
+          facilities: "<strong>HOT SHOWER DAY!</strong> Steaming hot gas shower (NPR 500 / RM 17), free Wi-Fi, and full device charging."
         },
-        proTips: "Remember that descending from Pheriche to Namche still includes two uphill climbs: a 20-minute climb from Deboche up to Tengboche Monastery, and a 1-hour climb from Phunki Tenga bridge up to Kyangjuma. Save energy at lunch!",
+        proTips: "Remember that descending to Namche still includes two uphill climbs: 20 mins up to Tengboche, and 1 hour up from Phunki Tenga to Kyangjuma.",
         stops: [
-          { time: "07:30 AM – 10:30 AM", title: "Trek Pheriche ➔ Somare ➔ Pangboche ➔ Deboche ➔ Tengboche", desc: "Breathe deeply as you re-enter fragrant juniper and rhododendron forests, climbing briefly to Tengboche ridge." },
-          { time: "10:30 AM – 12:30 PM", title: "Descend to Phunki Tenga (3,250 m) for Lunch", desc: "Use trekking poles to protect your knees down the steep forested switchbacks to the Phunki Tenga river bridge." },
-          { time: "12:30 PM – 03:00 PM", title: "Climb to Kyangjuma & Contour Along Balcony Trail to Namche", desc: "Ascend to Sanasa and cruise the scenic cliffside trail back into Namche Bazaar (3,440 m)." },
-          { time: "03:15 PM", title: "Collect Official EBC Completion Certificate (RM 18 / NPR 500)", desc: "Visit the Khumbu Pasang Lhamu Tourism Desk at the entrance of Namche, show your EBC boulder photo & permits, and collect your stamped certificate!" }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Pheriche & Breakfast", desc: "Pray Subuh, eat warm breakfast, pack gear, and begin descent at 07:30 AM." },
+          { time: "07:30 AM – 10:30 AM", title: "Trek Pheriche ➔ Somare ➔ Pangboche ➔ Tengboche", desc: "Re-enter fragrant pine forests and climb briefly to Tengboche ridge." },
+          { time: "10:30 AM – 12:30 PM", title: "Descend to Phunki Tenga (3,250 m) for Lunch", desc: "Use trekking poles to protect your knees down steep forested switchbacks to the river." },
+          { time: "12:30 PM – 03:00 PM", title: "Trek Kyangjuma ➔ Contour into Namche Bazaar", desc: "Cruise the scenic cliffside balcony trail back into Namche (3,440 m)." },
+          { time: "03:15 PM", title: "Collect Official EBC Completion Certificate (RM 18 / NPR 500)", desc: "Show your EBC boulder photo & Monjo permits at Namche Tourism Desk to collect your certificate!" }
         ]
       },
       {
@@ -1665,26 +1771,28 @@
           { name: "Chiplung Junction", lat: 27.7025, lng: 86.7230, note: "Take Left Fork Down to Surke (Skip Lukla Climb)" },
           { name: "Surke Jeep Stand (2,290 m)", lat: 27.6744, lng: 86.7214, note: "03:00 PM Night Stop & Jeep Booking" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in Namche room, followed by 06:15 AM breakfast before setting off at 07:00 AM.",
         meals: {
           breakfast: "<strong>06:15 AM at Namche Lodge:</strong> Tibetan bread or porridge + eggs + milk tea (NPR 650–750).",
-          lunch: "<strong>11:30 AM – 12:30 PM at Phakding (2,610 m):</strong> Stop at a riverside garden teahouse in Phakding for a relaxing <em>Veg Dal Bhat</em> or <em>Veg Fried Noodles</em> (NPR 700–800).",
-          dinner: "<strong>06:30 PM at Surke Teahouse (2,290 m):</strong> Enjoy cheaper lower-valley menu prices! Order fresh farm-grown <em>Veg Dal Bhat</em> with sautéed local greens (Saag) and potatoes (NPR 550–650)."
+          lunch: "<strong>11:30 AM – 12:30 PM at Phakding (2,610 m):</strong> Relaxing <em>Veg Dal Bhat</em> or <em>Veg Fried Noodles</em> (NPR 700–800).",
+          dinner: "<strong>06:30 PM at Surke Teahouse (2,290 m):</strong> Fresh farm-grown <em>Veg Dal Bhat</em> with sautéed greens (Saag) and potatoes (NPR 550–650)."
         },
         water: {
-          source: "<strong>100% FREE Tap Refill + Aquatabs:</strong> Refill at Monjo, Phakding, and Surke village taps using <strong>1 Aquatab per liter (30 mins)</strong>.",
+          source: "<strong>100% FREE Tap Refill + Aquatabs:</strong> Refill at Monjo, Phakding, and Surke taps using <strong>1 Aquatab per liter (30 mins)</strong>.",
           target: "3.0 – 3.5 liters today."
         },
         sleep: {
-          lodge: "<strong>Surke View Lodge / Himalayan Sherpa Lodge</strong> right beside the Surke 4WD Jeep Stand (2,290 m).",
+          lodge: "<strong>Surke View Lodge / Himalayan Sherpa Lodge</strong> beside Surke 4WD Jeep Stand (2,290 m).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "Warm sub-tropical valley night (no heavy sleeping bag needed—just a light liner/blanket), Western/squat toilet, free charging, hot water shower available."
+          facilities: "Warm sub-tropical valley night, Western/squat toilet, free charging, hot shower available."
         },
-        proTips: "At Chiplung (1.5 hours after Phakding), DO NOT follow the main crowd turning left uphill toward Lukla Airport! Take the right/downhill fork signed for Surke / Paiya / Kharikhola. Arriving in Surke by 3:00 PM lets your lodge owner immediately book your seat on tomorrow's 6:00 AM Bolero jeep.",
+        proTips: "At Chiplung, do NOT follow crowds uphill to Lukla! Take the downhill fork signed for Surke / Paiya to arrive in Surke by 3:00 PM and book tomorrow's Bolero jeep.",
         stops: [
-          { time: "07:00 AM – 09:00 AM", title: "Descend Namche Hill & Cross Hillary Bridge to Jorsalle", desc: "Lengthen your trekking poles by 5–10 cm to absorb knee impact down the 600m zigzag steps." },
-          { time: "09:30 AM", title: "Check Out of Sagarmatha National Park Gate at Monjo", desc: "Show your permit at the Monjo gate to log your safe exit from the national park." },
-          { time: "11:30 AM – 12:30 PM", title: "Lunch Stop in Phakding (2,610 m)", desc: "Refuel with Dal Bhat and refill your water bottles." },
-          { time: "12:30 PM – 03:00 PM", title: "Trek Phakding ➔ Chiplung ➔ Surke (2,290 m) & Reserve Jeep", desc: "Drop down into the Surke valley, check into a lodge at the jeep stand, and lock in your seat on tomorrow's 6:00 AM–7:00 AM 4WD Mahindra Bolero to Salleri (NPR 2,000–2,500)." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Namche & Breakfast", desc: "Pray Subuh, pack bags, eat breakfast, and depart down Namche Hill at 07:00 AM." },
+          { time: "07:00 AM – 09:00 AM", title: "Descend Namche Hill & Cross Hillary Bridge", desc: "Hike down the 600m steps using trekking poles." },
+          { time: "09:30 AM", title: "Check Out of Sagarmatha National Park Gate at Monjo", desc: "Show permit at Monjo gate to log your safe exit." },
+          { time: "11:30 AM – 12:30 PM", title: "Lunch Stop in Phakding (2,610 m)", desc: "Refuel with Dal Bhat and refill water bottles." },
+          { time: "12:30 PM – 03:00 PM", title: "Trek Chiplung ➔ Surke (2,290 m) & Reserve Jeep", desc: "Check into Surke lodge and lock in tomorrow's 06:00 AM 4WD Bolero seat to Salleri." }
         ]
       },
       {
@@ -1702,25 +1810,26 @@
           { name: "Taksindu Pass (3,071 m)", lat: 27.5811, lng: 86.6433, note: "Mountain Pass Crossing" },
           { name: "Salleri Bus Park (2,190 m)", lat: 27.5028, lng: 86.5861, note: "12:30 PM Arrival, Lunch & Book KTM Jeep" }
         ],
+        prayer: "04:15 AM – 04:45 AM: Perform Subuh prayer in your Surke room, followed by 05:30 AM breakfast before boarding the 06:30 AM Bolero jeep.",
         meals: {
-          breakfast: "<strong>05:45 AM at Surke Lodge:</strong> Boiled eggs, chapati/Tibetan bread, and hot milk tea (NPR 350–450).",
-          lunch: "<strong>12:30 PM – 01:30 PM at Salleri (2,190 m):</strong> You arrive in Salleri around midday! Celebrate finishing the dirt track with a fresh <em>Veg Dal Bhat</em> or <em>Veg Momos + Chowmein</em> at your Salleri lodge (NPR 350–450).",
-          dinner: "<strong>06:30 PM at Salleri Lodge:</strong> Order <em>Veg Dal Bhat</em> or <em>Veg Thukpa</em> (NPR 450–550) and get an early night before tomorrow's 4:30 AM highway departure."
+          breakfast: "<strong>05:30 AM at Surke Lodge:</strong> Boiled eggs, chapati/Tibetan bread, and hot milk tea (NPR 350–450).",
+          lunch: "<strong>12:30 PM – 01:30 PM at Salleri (2,190 m):</strong> Arrive around midday! Fresh <em>Veg Dal Bhat</em> or <em>Veg Momos + Chowmein</em> in Salleri (NPR 350–450).",
+          dinner: "<strong>06:30 PM at Salleri Lodge:</strong> <em>Veg Dal Bhat</em> or <em>Veg Thukpa</em> (NPR 450–550) and sleep early for tomorrow's 4:30 AM departure."
         },
         water: {
-          source: "<strong>Free Refill + Aquatabs in Surke & Salleri (or NPR 40 Sealed Bottle in Salleri):</strong> Fill 1.5L with Aquatabs before leaving Surke.",
+          source: "<strong>Free Refill + Aquatabs in Surke & Salleri:</strong> Fill 1.5L with Aquatabs before leaving Surke.",
           target: "2.5 liters today."
         },
         sleep: {
           lodge: "<strong>Everest View Guesthouse / Valley View Lodge</strong> at Salleri Jeep Stand (2,190 m).",
           cost: "NPR 500 (RM 17) twin room.",
-          facilities: "Hot shower, Western toilet, free wall sockets to charge all electronics, free Wi-Fi."
+          facilities: "Hot shower, Western toilet, free wall sockets, free Wi-Fi."
         },
-        proTips: "Why did we sleep in Surke last night instead of hiking from Namche on the same morning? Because the very last shared 4WD jeep leaves Surke between 11:30 AM and 12:00 PM noon! Sleeping in Surke guarantees you a relaxed 6:30 AM departure and puts you in Salleri by noon to book the best front/middle seat to Kathmandu.",
+        proTips: "The last shared 4WD leaves Surke by noon. Sleeping in Surke guarantees a smooth 6:30 AM departure and puts you in Salleri by noon to book the best front/middle seat to Kathmandu.",
         stops: [
-          { time: "06:00 AM – 07:00 AM", title: "Board Morning 4WD Mahindra Bolero in Surke (NPR 2,000–2,500)", desc: "Load your pack under the roof tarp and climb out of the Dudh Koshi valley past Paiya and Bupsa." },
-          { time: "09:00 AM", title: "Tea Stop in Kharikhola & Climb Over Taksindu Pass (3,071 m)", desc: "Enjoy a 15-minute chai break before crossing the high forested ridge of Taksindu and Ringmo." },
-          { time: "12:30 PM", title: "Arrive Salleri & Buy Tomorrow's 5:00 AM Kathmandu Jeep Ticket", desc: "Walk right over to the Salleri Tata Sumo counter and purchase your front/middle row ticket to Kathmandu (NPR 2,000–2,500 / RM 67–84)." }
+          { time: "04:15 AM – 04:45 AM", title: "Subuh Prayer in Surke Lodge & Early Breakfast", desc: "Pray Subuh, eat breakfast, and board Bolero jeep by 06:15 AM." },
+          { time: "06:30 AM – 12:30 PM", title: "Board Morning 4WD Mahindra Bolero to Salleri", desc: "Climb out of Surke past Kharikhola and over Taksindu Pass (3,071 m) into Salleri." },
+          { time: "12:30 PM", title: "Arrive Salleri & Buy Tomorrow's 5:00 AM Kathmandu Jeep Ticket", desc: "Walk to Tata Sumo counter and buy front/middle row ticket to Kathmandu (NPR 2,000–2,500)." }
         ]
       },
       {
@@ -1739,31 +1848,32 @@
           { name: "Chabahil Chowk (KTM)", lat: 27.7172, lng: 85.3465, note: "04:00 PM Jeep Drop-Off" },
           { name: "Thamel Tourist Hub", lat: 27.7154, lng: 85.3123, note: "Check-in Budget Guesthouse & Halal Dinner" }
         ],
+        prayer: "04:00 AM – 04:30 AM: Perform Subuh prayer in Salleri lodge before checking out and walking to the 05:00 AM Tata Sumo counter.",
         meals: {
-          breakfast: "<strong>08:30 AM – 09:00 AM Highway Stop (Harkapur / Ghurmi):</strong> Spiced chickpeas (Chana), puri/roti, boiled eggs, and masala tea (NPR 200–250).",
-          lunch: "<strong>01:00 PM – 01:45 PM along Sunkoshi River (Khurkot / Mulkot):</strong> Highway <em>Veg Dal Bhat</em> buffet (NPR 300–400).",
-          dinner: "<strong>07:00 PM Certified Halal Meat Feast in Thamel / Kashmiri Takiya!</strong> After 12 days of pure vegetarian trail food, reward yourself in Kathmandu at <strong>Al-Madina Halal Restaurant</strong>, <strong>Anatolia Halal Turkish & Indian (Thamel)</strong>, or the Halal stalls opposite <strong>Kashmiri Masjid (Jame Masjid)</strong> near Ratna Park with Chicken/Mutton Biryani, Seekh Kebabs, and Butter Naan (NPR 700–1,200)!"
+          breakfast: "<strong>08:30 AM – 09:00 AM Highway Stop:</strong> Spiced chickpeas (Chana), puri/roti, boiled eggs, and tea (NPR 200–250).",
+          lunch: "<strong>01:00 PM – 01:45 PM along Sunkoshi River (Mulkot):</strong> Highway <em>Veg Dal Bhat</em> buffet (NPR 300–400).",
+          dinner: "<strong>07:00 PM Certified Halal Meat Feast in Thamel / Kashmiri Takiya!</strong> Celebrate in Kathmandu at <strong>Al-Madina Halal Restaurant</strong>, <strong>Anatolia Halal Turkish</strong>, or opposite <strong>Kashmiri Masjid</strong> with Chicken/Mutton Biryani, Seekh Kebabs, and Naan (NPR 700–1,200)!"
         },
         water: {
-          source: "<strong>Sealed Bottled Water Only in Kathmandu (NPR 30–40 per 1L):</strong> Switch back to sealed mineral water bottles in the city.",
+          source: "<strong>Sealed Bottled Water Only in Kathmandu (NPR 30–40 per 1L):</strong> Drink sealed bottled water.",
           target: "2.5 liters today."
         },
         sleep: {
-          lodge: "<strong>Thamel Budget Guesthouse / Hostel</strong> (e.g., <em>Hotel Kathmandu Garden Home, Pahan Chhen, or Zostel/Fireflies Private Room</em>).",
+          lodge: "<strong>Thamel Budget Guesthouse / Hostel</strong> (e.g., <em>Hotel Kathmandu Garden Home or Zostel</em>).",
           cost: "NPR 800 – 1,000 (RM 27 – RM 34) per night.",
-          facilities: "Hot 24/7 private shower, fast Wi-Fi, clean sheets, and laundry service (NPR 150–200/kg to wash all your trekking clothes!)."
+          facilities: "Hot 24/7 private shower, fast Wi-Fi, laundry service (NPR 150–200/kg)."
         },
-        proTips: "When the jeep drops you at Chabahil Chowk at 4:00 PM, open the inDrive app and book a ride straight into Thamel (NPR 250–350 / RM 10) so you are right next to the gear rental return shop, Halal restaurants, and souvenir streets.",
+        proTips: "At Chabahil Chowk at 4:00 PM, book an inDrive ride straight to Thamel (NPR 250–350 / RM 10) to be near Halal food, gear returns, and souvenir shops.",
         stops: [
-          { time: "04:30 AM – 05:00 AM", title: "Board Kathmandu-Bound Tata Sumo in Salleri", desc: "Depart Salleri at dawn, climbing over Pattale before descending to the Sunkoshi river highway." },
-          { time: "04:00 PM", title: "Arrive Chabahil Chowk & Take inDrive to Thamel", desc: "Transfer from Chabahil into Thamel, check into your budget guesthouse, and drop off your trekking laundry." },
-          { time: "06:00 PM", title: "Return Rented Sub-Zero Sleeping Bag in Thamel", desc: "Return your rented sleeping bag (12 days @ NPR 120/day = NPR 1,440–1,500 / RM 50) to the gear shop in Thamel." }
+          { time: "04:00 AM – 04:30 AM", title: "Subuh Prayer in Salleri Lodge & Boarding", desc: "Pray Subuh, check out, and board Kathmandu-bound Tata Sumo at 04:45 AM." },
+          { time: "05:00 AM – 04:00 PM", title: "Drive BP Highway back to Kathmandu", desc: "Travel along Sunkoshi river highway, arriving at Chabahil Chowk by 04:00 PM." },
+          { time: "04:30 PM – 06:00 PM", title: "Transfer to Thamel & Return Rented Gear", desc: "Check into guesthouse and return rented sleeping bag & down jacket to the Thamel rental shop." }
         ]
       },
       {
         day: 14,
         date: "28 May 2026 (Thu)",
-        title: "Kathmandu Contingency Buffer Day, Masjid Prayer & Thamel Shopping",
+        title: "Kathmandu Contingency Buffer Day, Jame Masjid Prayer & Thamel Shopping",
         elevation: "1,400 m",
         distance: "City Walk",
         duration: "Free & Easy",
@@ -1774,25 +1884,26 @@
           { name: "Kashmiri Takia Jame Masjid", lat: 27.7078, lng: 85.3164, note: "Historic Kathmandu Mosque & Halal Food" },
           { name: "Swayambhunath / Durbar Square", lat: 27.7149, lng: 85.2904, note: "Optional Kathmandu Valley Viewpoint" }
         ],
+        prayer: "Perform Subuh at 04:15 AM in your Thamel guesthouse. Walk to Kashmiri Takia Jame Masjid (Ghantaghar) for Zohor & Asar prayers.",
         meals: {
-          breakfast: "<strong>08:30 AM in Thamel:</strong> Fresh coffee, eggs, and pancakes at a Thamel garden café (NPR 400–600).",
-          lunch: "<strong>01:00 PM near Jame Masjid / Thamel:</strong> Halal Tandoori Chicken, Rogan Josh, or Biryani at <em>Al-Madina</em> or <em>Bismillah Halal Restaurant</em> (NPR 600–900).",
-          dinner: "<strong>07:30 PM in Thamel:</strong> Halal Turkish Shawarma / Mixed Grill Platter or Vegetarian Newari Thali (NPR 700–1,000)."
+          breakfast: "<strong>08:30 AM in Thamel:</strong> Fresh coffee, eggs, and pancakes at a garden café (NPR 400–600).",
+          lunch: "<strong>01:00 PM near Jame Masjid / Thamel:</strong> Halal Tandoori Chicken, Rogan Josh, or Biryani at <em>Al-Madina</em> or <em>Bismillah Halal</em> (NPR 600–900).",
+          dinner: "<strong>07:30 PM in Thamel:</strong> Halal Turkish Shawarma or Vegetarian Newari Thali (NPR 700–1,000)."
         },
         water: {
-          source: "<strong>Sealed Bottled Water (NPR 30–40/L)</strong> or filtered water dispenser at your Thamel guesthouse.",
+          source: "<strong>Sealed Bottled Water (NPR 30–40/L)</strong> or filtered dispenser at guesthouse.",
           target: "2.0 – 2.5 liters."
         },
         sleep: {
           lodge: "<strong>Thamel Budget Guesthouse / Hostel</strong> (Night 2 in Kathmandu).",
           cost: "NPR 800 – 1,000 (RM 27 – RM 34).",
-          facilities: "Hot shower, Wi-Fi, luggage packing space."
+          facilities: "Hot shower, Wi-Fi, packing space."
         },
-        proTips: "When shopping in Thamel, polite bargaining is expected: start around 50–60% of the first quoted price and settle around 65–75%. If you have leftover Nepali Rupees (NPR) after shopping, exchange them back to USD or MYR at a Thamel money changer tonight—Nepali Rupees cannot be exchanged outside Nepal!",
+        proTips: "Bargain politely in Thamel (settle around 65–75% of first quoted price). Exchange leftover NPR back to USD or MYR tonight—NPR cannot be exchanged outside Nepal!",
         stops: [
-          { time: "Morning", title: "Contingency Buffer & Rest", desc: "This built-in buffer day protects your international flight home against any mountain road delays." },
-          { time: "Midday", title: "Zohor Prayer at Kashmiri Masjid & Halal Lunch", desc: "Walk 15 minutes from Thamel to the historic Kashmiri Takia Mosque / Nepali Jame Masjid at Ghantaghar and enjoy authentic Halal food." },
-          { time: "Afternoon", title: "Thamel Souvenir Shopping (Allocated Budget: RM 370–400 / NPR 11,000–12,000)", desc: "Buy authentic yak wool shawls/blankets (NPR 1,200–1,800), custom-embroidered EBC hoodies/t-shirts (NPR 1,200–1,500), Tibetan singing bowls (NPR 500–1,500), and organic Ilam tea / Himalayan Shilajit (NPR 800–1,500)." }
+          { time: "04:15 AM", title: "Subuh Prayer in Thamel & Rest", desc: "Enjoy a relaxed morning after completing the expedition." },
+          { time: "Midday", title: "Zohor Prayer at Kashmiri Jame Masjid & Halal Lunch", desc: "Walk 15 mins to historic Jame Mosque for prayer and authentic Halal food." },
+          { time: "Afternoon", title: "Thamel Souvenir Shopping (Budget: RM 370–400 / NPR 11,000–12,000)", desc: "Buy authentic yak wool shawls, custom-embroidered EBC hoodies, singing bowls, and organic tea." }
         ]
       },
       {
@@ -1808,25 +1919,26 @@
           { name: "Thamel Guesthouse", lat: 27.7154, lng: 85.3123, note: "Final Packing & Checkout" },
           { name: "Tribhuvan International Airport (KTM)", lat: 27.6966, lng: 85.3591, note: "Flight Back to Kuala Lumpur (KLIA)" }
         ],
+        prayer: "Perform Subuh in Thamel. Perform Zohor/Asar (Jamak/Qasar) at KTM Airport prayer room or upon landing at KLIA.",
         meals: {
           breakfast: "<strong>08:00 AM in Thamel:</strong> Final Nepali breakfast of masala chai, eggs, and toast (NPR 400–500).",
-          lunch: "<strong>12:30 PM Pre-Airport Meal:</strong> Eat a hearty Halal lunch in Thamel before heading to the airport (Tribhuvan Airport departure terminal food is overpriced and priced in USD).",
+          lunch: "<strong>12:30 PM Pre-Airport Meal:</strong> Hearty Halal lunch in Thamel before heading to the airport (KTM departure terminal food is overpriced and charged in USD).",
           dinner: "In-flight meal or arrival meal at KLIA!"
         },
         water: {
-          source: "Empty your 1L Nalgene bottle before passing airport security, then refill it for <strong>FREE</strong> at the water dispenser inside the KTM international departure gate.",
-          target: "Stay hydrated on the flight."
+          source: "Empty Nalgene before security; refill for <strong>FREE</strong> at water dispenser inside departure gate.",
+          target: "Stay hydrated during flight."
         },
         sleep: {
-          lodge: "<strong>Home Bound!</strong> (If flying late on 30 May, ask your Thamel guesthouse for a NPR 400 late check-out or free luggage storage).",
+          lodge: "<strong>Home Bound!</strong>",
           cost: "Included in buffer.",
-          facilities: "Airport departure lounge."
+          facilities: "Aircraft cabin & home sweet home."
         },
-        proTips: "Keep your trekking poles locked inside your checked backpack (security at KTM Airport strictly confiscates trekking poles and Leukotape scissors if packed in carry-on hand luggage!). Keep your Official EBC Certificate flat inside a folder.",
+        proTips: "Pack trekking poles and pocket scissors inside checked luggage (KTM security strictly confiscates poles in hand luggage). Keep your EBC Certificate flat in a folder.",
         stops: [
-          { time: "Morning", title: "Final Packing & Spend Remaining Small NPR Notes", desc: "Pack trekking poles in checked luggage. Convert any large leftover NPR bills to USD in Thamel." },
-          { time: "3 Hours Before Flight", title: "inDrive Ride to Tribhuvan International Airport (RM 12–15 / NPR 350–450)", desc: "Book inDrive from Thamel to KTM International Terminal." },
-          { time: "30 May Departure", title: "Board Direct Flight Kathmandu (KTM) ➔ Kuala Lumpur (KLIA)", desc: "Fly home safely having conquered Everest Base Camp (5,364 m) and Kala Patthar (5,545 m) 100% DIY overland!" }
+          { time: "Morning", title: "Final Packing & Spend Remaining NPR Coins", desc: "Pack trekking poles in checked bag. Convert leftover NPR bills to USD in Thamel." },
+          { time: "3h Before Flight", title: "inDrive Ride to Tribhuvan International Airport (RM 12–15 / NPR 350–450)", desc: "Book inDrive from Thamel to KTM International Terminal." },
+          { time: "30 May Departure", title: "Board Direct Flight Kathmandu (KTM) ➔ Kuala Lumpur (KLIA)", desc: "Fly home having conquered Everest Base Camp (5,364 m) and Kala Patthar (5,545 m) 100% DIY overland!" }
         ]
       }
     ];
@@ -1915,17 +2027,17 @@
         overview: "The ultimate twin objectives of the expedition: standing on the shifting ice and rock of Everest Base Camp (5,364 m) and climbing Kala Patthar (5,545 m) at dawn for a close-up view of Mount Everest's summit.",
         history: "Everest Base Camp on the South Col side was first used by the 1953 British Expedition where Tenzing Norgay and Edmund Hillary launched their historic first ascent.",
         mustSee: "Official Everest Base Camp Boulder (5,364 m), Khumbu Icefall seracs, and the 360-degree sunrise panorama from Kala Patthar (5,545 m).",
-        tips: "Check into Gorakshep by 9:15 AM and eat hot lunch before pushing to EBC. Keep your Nalgene filled with boiling water inside your sleeping bag at night."
+        tips: "Check into Gorakshep by 9:15 AM and eat hot lunch before pushing to EBC. Climb Kala Patthar in safe daylight at 05:30 AM after Subuh prayer."
       }
     ];
 
-    // ==================== PHARMACY & GEAR CHECKLIST DATA ====================
+    // ==================== CHECKLIST & CUSTOM POSES DATA ====================
     const pharmacyItems = [
       { id: "med-1", title: "Acetazolamide (Diamox 250mg) — 2 Strips (20 Tablets)", sub: "Dose: 125mg (half tablet) twice daily starting Day 3 evening in Phakding through Day 9 morning." },
       { id: "med-2", title: "Ibuprofen (400mg) — 1 Strip (10 Tablets)", sub: "For high-altitude tension headaches." },
       { id: "med-3", title: "Paracetamol (500mg) — 1 Strip (10 Tablets)", sub: "For general body aches or fever." },
       { id: "med-4", title: "Loperamide (2mg / Imodium) — 1 Strip (8–10 Capsules)", sub: "Emergency control for acute diarrhea while trekking." },
-      { id: "med-5", title: "Oral Rehydration Salts (ORS) & 10–12 Isotonic Electrolyte Sachets", sub: "5–6 ORS sachets + Nuun/Pocari/100PLUS sachets to counter Diamox diuretic dehydration." },
+      { id: "med-5", title: "WHO Oral Rehydration Salts (ORS) & Non-Caffeinated Isotonic Sachets", sub: "5–6 ORS sachets (Jeevan Jal) + Pocari Sweat / 100PLUS Active sachets. (Note: ORS is not plain Himalayan salt; avoid Extra Joss/caffeine on Diamox!)." },
       { id: "med-6", title: "Throat Lozenges (Strepsils) — 2 Strips (16–24 Lozenges)", sub: "Essential defense against the dry high-altitude 'Khumbu cough'." },
       { id: "med-7", title: "Aquatabs (Water Purification) — 1 Box (50 Tablets)", sub: "1 tablet purifies 1 liter of free tap/spring water in 30 minutes (used Days 2–6 and 10–12)." },
       { id: "med-8", title: "Leukotape / Compeed Blister Patches + SPF 30/50 Lip Balm + Vaseline", sub: "SPF lip balm for fierce UV; plain Vaseline for coating nostrils at night against nosebleeds." }
@@ -1935,7 +2047,7 @@
       { id: "gear-1", title: "Upper Layer 1 (Base): 1x Under Armour ColdGear Compression + 1x ELGINI Quick-Dry Long Sleeve", sub: "Next-to-skin moisture management." },
       { id: "gear-2", title: "Upper Layer 2 (Insulation): 1x Decathlon Fleece Jacket (200 g/m²)", sub: "Core mid-layer warmth." },
       { id: "gear-3", title: "Upper Layer 3 (Windbreak): 1x Uniqlo Windproof Stand Blouson Jacket", sub: "Active wind shell for Namche & alpine ridges." },
-      { id: "gear-4", title: "Upper Layer 4 (Extreme Cold): 1x Packable Down Puffer Jacket", sub: "Worn at rest, Tengboche ridge, EBC, and Kala Patthar sunrise." },
+      { id: "gear-4", title: "Upper Layer 4 (Extreme Cold): Rented 800-FP Down Jacket (~NPR 120/day) or Shopee Puffer for Lower Valleys", sub: "Use RM50 Shopee synthetic puffer for KTM/transit; rent heavy 800-FP down jacket in Thamel for Dingboche, Lobuche, EBC, and Kala Patthar." },
       { id: "gear-5", title: "Lower Body: 1–2x Quick-Dry Trekking Pants + 1x Uniqlo HeatTech Leggings + 1x Decathlon Rain-Cut Overtrousers", sub: "Wear HeatTech above 4,000m; 3–4 quick-dry synthetic boxers." },
       { id: "gear-6", title: "Footwear: Salomon XT-6 Gore-Tex + 3x Merino Wool Trekking Socks + 1x Anti-Slip Cotton Socks", sub: "Waterproof Contagrip traction + warm teahouse lounging socks." },
       { id: "gear-7", title: "Extremities: Windproof Touchscreen Gloves + Heavy Ski Gloves + Beanie + Sun Hat + 2x Buffs + UV400 Cat 3/4 Sunglasses", sub: "Mandatory snow-blindness and glacial dust protection." },
@@ -1943,15 +2055,20 @@
       { id: "gear-9", title: "Electronics & Spiritual: 20,000mAh Power Bank + Anker Dual Charger + DJI Osmo 360 + Kain Pelikat + Pocket Sejadah", sub: "Keep power bank & camera batteries inside sleeping bag/inner pockets at night." }
     ];
 
-    // ==================== STATE MANAGEMENT (LOCALSTORAGE) ====================
-    let currentDayIndex = 0;
-    let currentDestFilter = "All";
-    let visitedDays = JSON.parse(localStorage.getItem("ebc_visited_days") || "[]");
-    let savedDests = JSON.parse(localStorage.getItem("ebc_saved_dests") || "[]");
-    let checkedItems = JSON.parse(localStorage.getItem("ebc_checked_items") || "[]");
-    let userNotes = JSON.parse(localStorage.getItem("ebc_notes") || '[{"id":1,"text":"Keep $50 USD crisp bill in wallet before leaving KLIA for KTM 30-Day Visa on Arrival (15 May)."},{"id":2,"text":"Ask Thamel money changer for NPR 10,000–15,000 in small NPR 100 and NPR 500 notes."},{"id":3,"text":"Always eat Dinner & Breakfast at the same teahouse where you sleep to get the NPR 500 room rate."}]');
+    const photoSpotItems = [
+      { id: "photo-1", title: "Crossing the Hillary Suspension Bridge (Day 4 / 11)", sub: "Classic trail angle shooting from high behind looking down the gorge." },
+      { id: "photo-2", title: "Overlooking the Namche Bazaar Horseshoe Bowl (Day 4 / 10)", sub: "Shot from the upper helipad trails during golden hour." },
+      { id: "photo-3", title: "Ama Dablam Backdrop on the Balcony Trail (Day 5)", sub: "Standing on the scenic ridge before Kyangjuma with the peak behind." },
+      { id: "photo-4", title: "Tengboche Monastery Courtyard Gateway (Day 5 / 10)", sub: "Framing Mt. Everest through the decorative Buddhist gate arches." },
+      { id: "photo-5", title: "Draping Prayer Flags at Thukla Pass Memorial (Day 7)", sub: "A respectful wide shot showcasing the stone chortens and mountain range." },
+      { id: "photo-6", title: "Holding the Malaysian Flag at the Everest Base Camp Boulder (Day 8)", sub: "The ultimate expedition landmark photo. Coordinate with other hikers for a group shot." },
+      { id: "photo-7", title: "Kala Patthar Summit 360-Degree Panorama (Day 9)", sub: "Captured in bright morning light with Everest, Nuptse, and the Khumbu Glacier curling below." },
+      { id: "photo-8", title: "Sipping Hot Tea in a Frosty Gorakshep Window (Day 8 / 9)", sub: "Warm tea condensation shot against the cold windows of the highest inn." }
+    ];
 
-    // Leaflet Map Instances & GPS Watcher
+    let customPoses = JSON.parse(localStorage.getItem("ebc_custom_poses") || "[]");
+
+    // ==================== STATE MANAGEMENT (LOCALSTORAGE) ====================
     let masterMap = null;
     let dayMap = null;
     let dayLayerGroup = null;
@@ -1966,6 +2083,7 @@
       localStorage.setItem("ebc_saved_dests", JSON.stringify(savedDests));
       localStorage.setItem("ebc_checked_items", JSON.stringify(checkedItems));
       localStorage.setItem("ebc_notes", JSON.stringify(userNotes));
+      localStorage.setItem("ebc_custom_poses", JSON.stringify(customPoses));
       updateProgressUI();
     }
 
@@ -1980,7 +2098,6 @@
         attribution: "&copy; OpenStreetMap"
       }).addTo(masterMap);
 
-      // Overland Jeep coords (KTM -> Salleri -> Surke)
       const jeepCoords = [
         [27.6966, 85.3591],
         [27.7172, 85.3465],
@@ -1990,7 +2107,7 @@
         [27.5811, 86.6433],
         [27.6744, 86.7214]
       ];
-      // Alpine Trek coords (Surke -> EBC / Kala Patthar)
+
       const trekCoords = [
         [27.6744, 86.7214],
         [27.7403, 86.7128],
@@ -2058,7 +2175,6 @@
       const d = itineraryDays[currentDayIndex];
       document.getElementById("day-map-title").textContent = `📍 Day ${d.day} (${d.date}) Route Map`;
 
-      // Build Multi-Stop Google Maps Directions URL
       const wps = d.waypoints || [];
       if (wps.length >= 2) {
         const origin = `${wps[0].lat},${wps[0].lng}`;
@@ -2068,7 +2184,6 @@
         document.getElementById("day-gmaps-btn").href = gmapsUrl;
       }
 
-      // Render Waypoint Pills below map
       const pillsEl = document.getElementById("day-waypoint-pills");
       pillsEl.innerHTML = wps.map((w, i) => `
         <a class="wp-pill" href="https://www.google.com/maps/search/?api=1&query=${w.lat},${w.lng}" target="_blank" rel="noopener" onclick="focusDayWaypoint(${w.lat}, ${w.lng});">
@@ -2189,7 +2304,147 @@
       document.getElementById("header-gps-btn").style.background = "rgba(255,255,255,0.1)";
     }
 
-    // ==================== UI RENDERING FUNCTIONS ====================
+    // ==================== GOOGLE APPS SCRIPT SYNC FUNCTIONS ====================
+    function cloudSave() {
+      const url = document.getElementById("gas-url-input").value.trim();
+      if (!url) {
+        alert("Please paste your Google Apps Script Web App URL first!");
+        return;
+      }
+
+      const payload = {
+        visitedDays,
+        savedDests,
+        checkedItems,
+        userNotes,
+        customPoses
+      };
+
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors", // Required for redirection handling in Apps Script doPost
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        alert("Cloud Sync request dispatched to Google Sheets! (Note: Since we are using cross-origin POST, check your spreadsheet to confirm data append).");
+      })
+      .catch(err => {
+        alert("Sync error: " + err.message);
+      });
+    }
+
+    function cloudRestore() {
+      const url = document.getElementById("gas-url-input").value.trim();
+      if (!url) {
+        alert("Please paste your Google Apps Script Web App URL first!");
+        return;
+      }
+
+      fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === "empty" || !data.visitedDays) {
+          alert("No backup data found on your cloud sheet yet.");
+          return;
+        }
+        visitedDays = data.visitedDays || [];
+        savedDests = data.savedDests || [];
+        checkedItems = data.checkedItems || [];
+        userNotes = data.userNotes || [];
+        customPoses = data.customPoses || [];
+
+        saveState();
+        renderRouteStrip();
+        renderDaySelector();
+        renderActiveDay();
+        renderChecklists();
+        renderNotes();
+        renderCustomPoses();
+        alert("Cloud Restore completed successfully! Checklists, Custom Notes & Poses are synchronized.");
+      })
+      .catch(err => {
+        alert("Restore error: Make sure you deployed the Google Script with 'Anyone' access and permitted CORS GET. Detailed error: " + err.message);
+      });
+    }
+
+    // ==================== POSES & PHOTOGRAPHY organizer ====================
+    function renderCustomPoses() {
+      const grid = document.getElementById("custom-poses-list");
+      if (!customPoses.length) {
+        grid.innerHTML = `<p style="font-size:0.8rem; color:var(--slate); grid-column:span 2;">No custom pose links added yet. Add yours above!</p>`;
+        return;
+      }
+      grid.innerHTML = customPoses.map(p => `
+        <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <span class="badge badge-purple" style="margin-bottom:6px;">Custom Idea</span>
+            <div style="display:flex; gap:4px;">
+              <a href="${p.url}" target="_blank" rel="noopener" class="btn btn-purple" style="padding:4px 8px; font-size:0.7rem;">Link ↗</a>
+              <button class="btn btn-outline" style="padding:4px 8px; font-size:0.7rem;" onclick="deleteCustomPose(${p.id})">Delete</button>
+            </div>
+          </div>
+          <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">${p.title}</h4>
+          <p style="font-size:0.78rem; color:var(--slate); word-break:break-all;">URL: ${p.url}</p>
+        </div>
+      `).join("");
+    }
+
+    function addCustomPose() {
+      const titleInput = document.getElementById("pose-title-input");
+      const urlInput = document.getElementById("pose-url-input");
+      const title = titleInput.value.trim();
+      const url = urlInput.value.trim();
+
+      if (!title || !url) {
+        alert("Please provide both a descriptive title and a TikTok / YouTube link!");
+        return;
+      }
+
+      customPoses.unshift({ id: Date.now(), title, url });
+      titleInput.value = "";
+      urlInput.value = "";
+      saveState();
+      renderCustomPoses();
+    }
+
+    function deleteCustomPose(id) {
+      customPoses = customPoses.filter(p => p.id !== id);
+      saveState();
+      renderCustomPoses();
+    }
+
+    // ==================== CHECKLISTS RENDERING ====================
+    function toggleCheckItem(id) {
+      if (checkedItems.includes(id)) {
+        checkedItems = checkedItems.filter(i => i !== id);
+      } else {
+        checkedItems.push(id);
+      }
+      saveState();
+      renderChecklists();
+    }
+
+    function renderChecklists() {
+      const renderList = (items) => items.map(item => {
+        const isChecked = checkedItems.includes(item.id);
+        return `
+          <label class="checklist-item ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" />
+            <div>
+              <div class="item-title">${item.title}</div>
+              <div class="item-sub">${item.sub}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      document.getElementById("pharmacy-checklist").innerHTML = renderList(pharmacyItems);
+      document.getElementById("gear-checklist").innerHTML = renderList(gearItems);
+      document.getElementById("photo-spot-checklist").innerHTML = renderList(photoSpotItems);
+    }
+
+    // ==================== GENERAL TAB & CONVERSION ====================
     function switchTab(tabId, btnEl) {
       document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
       document.getElementById("tab-" + tabId).classList.add("active");
@@ -2290,21 +2545,24 @@
             </button>
           </div>
 
-          <!-- Key Elevation & Distance Strip -->
           <div class="grid-2" style="margin-bottom:12px;">
             <div style="background:var(--cream); padding:10px 12px; border-radius:10px; border:1px solid var(--border);">
               <div style="font-size:0.7rem; color:var(--slate); font-weight:800;">ELEVATION & DISTANCE</div>
               <div style="font-weight:700; font-size:0.88rem;">⛰️ ${d.elevation} • 🥾 ${d.distance} (${d.duration})</div>
             </div>
-            <div style="background:var(--amber-bg); color:#92400e; padding:10px 12px; border-radius:10px;">
-              <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase;">👕 Daily Clothing & Layering</div>
-              <div style="font-size:0.83rem; font-weight:600;">${d.clothing}</div>
+            <div style="background:var(--emerald-bg); color:#065f46; padding:10px 12px; border-radius:10px;">
+              <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase;">🕌 Subuh Prayer & Dawn Protocol</div>
+              <div style="font-size:0.83rem; font-weight:600;">${d.prayer}</div>
             </div>
           </div>
 
-          <!-- EXPANDED PRACTICAL LOGISTICS: MEALS, WATER, SLEEP & PRO TIPS -->
+          <div style="background:var(--amber-bg); color:#92400e; padding:10px 12px; border-radius:10px; margin-bottom:14px;">
+            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase;">👕 Daily Clothing & Layering</div>
+            <div style="font-size:0.83rem; font-weight:600;">${d.clothing}</div>
+          </div>
+
+          <!-- PRACTICAL LOGISTICS -->
           <div class="logistics-grid">
-            <!-- Meals Box -->
             <div class="logistics-box" style="border-top: 3px solid var(--torii);">
               <h4 style="color:var(--torii);">🍽️ When & Where to Eat (100% Veg / Halal)</h4>
               <ul class="logistics-list">
@@ -2314,7 +2572,6 @@
               </ul>
             </div>
 
-            <!-- Water Box -->
             <div class="logistics-box" style="border-top: 3px solid var(--blue);">
               <h4 style="color:var(--blue);">💧 Water Refills (Free Aquatabs vs Boiled)</h4>
               <ul class="logistics-list">
@@ -2323,7 +2580,6 @@
               </ul>
             </div>
 
-            <!-- Sleep & Teahouse Box -->
             <div class="logistics-box" style="border-top: 3px solid var(--emerald);">
               <h4 style="color:var(--emerald);">🛏️ Where to Sleep & Teahouse Facilities</h4>
               <ul class="logistics-list">
@@ -2333,7 +2589,6 @@
               </ul>
             </div>
 
-            <!-- Pro Trail Tips Box -->
             <div class="logistics-box" style="border-top: 3px solid var(--purple);">
               <h4 style="color:var(--purple);">⚡ Pro Trail Suggestion & Field Tip</h4>
               <p style="font-size:0.82rem; color:var(--slate);">${d.proTips}</p>
@@ -2433,35 +2688,6 @@
       }).join("");
     }
 
-    // ==================== CHECKLISTS & NOTES ====================
-    function toggleCheckItem(id) {
-      if (checkedItems.includes(id)) {
-        checkedItems = checkedItems.filter(i => i !== id);
-      } else {
-        checkedItems.push(id);
-      }
-      saveState();
-      renderChecklists();
-    }
-
-    function renderChecklists() {
-      const renderList = (items) => items.map(item => {
-        const isChecked = checkedItems.includes(item.id);
-        return `
-          <label class="checklist-item ${isChecked ? 'checked' : ''}">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" />
-            <div>
-              <div class="item-title">${item.title}</div>
-              <div class="item-sub">${item.sub}</div>
-            </div>
-          </label>
-        `;
-      }).join("");
-
-      document.getElementById("pharmacy-checklist").innerHTML = renderList(pharmacyItems);
-      document.getElementById("gear-checklist").innerHTML = renderList(gearItems);
-    }
-
     function renderNotes() {
       const list = document.getElementById("notes-list");
       if (!userNotes.length) {
@@ -2492,7 +2718,7 @@
       renderNotes();
     }
 
-    // ==================== CURRENCY CONVERTER ====================
+    // ==================== CONVERSION & EXPORTS ====================
     function convertCurrency(source) {
       const nprEl = document.getElementById("conv-npr");
       const myrEl = document.getElementById("conv-myr");
@@ -2506,7 +2732,6 @@
       }
     }
 
-    // ==================== THEME & EXPORT / PRINT ====================
     function toggleTheme() {
       const current = document.documentElement.getAttribute("data-theme");
       const next = current === "dark" ? "light" : "dark";
@@ -2520,7 +2745,8 @@
         visitedDays,
         savedDests,
         checkedItems,
-        userNotes
+        userNotes,
+        customPoses
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -2546,6 +2772,7 @@
       renderDestinations();
       renderChecklists();
       renderNotes();
+      renderCustomPoses();
       initMaps();
     });
   </script>
