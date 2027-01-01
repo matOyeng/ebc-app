@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -854,45 +855,60 @@
         <div class="route-scroll" id="route-map-strip"></div>
       </div>
 
-      <!-- CLOUD BACKUP & RESTORE HUD (GOOGLE APPS SCRIPT) -->
+      <!-- CLOUD BACKUP & RESTORE HUD (GOOGLE APPS SCRIPT via GOOGLE DRIVE) -->
       <div class="card" style="border-left: 5px solid var(--purple);">
         <div class="card-header">
-          <div class="card-title">☁️ Google Apps Script Cloud Sync (Save & Restore)</div>
-          <span class="badge badge-purple">Multi-Device Sync</span>
+          <div class="card-title">☁️ Google Drive & Apps Script Cloud Sync (Direct JSON File)</div>
+          <span class="badge badge-purple">Unlimited Character Storage</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:12px;">
-          Back up your visited checklist days, packed gear, custom notes, and pose ideas to a Google Sheet so you can restore them on your iPhone offline-first on the trail!
+          Back up your visited checklist days, packed gear, custom notes, and base64 screenshots to your <strong>Google Drive</strong> as an <code>ebc_backup.json</code> file. This completely avoids Google Sheets text cell limit issues!
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <input type="text" id="gas-url-input" class="search-input" style="margin-bottom:0; flex:1; min-width:250px;" placeholder="Paste your published Google Apps Script Web App URL here..." />
-          <button class="btn btn-purple" onclick="cloudSave()">⬆ Backup (Save)</button>
-          <button class="btn btn-success" onclick="cloudRestore()">⬇ Restore (Load)</button>
+          <input type="text" id="gas-url-input" class="search-input" style="margin-bottom:0; flex:1; min-width:250px;" placeholder="Paste your deployed Apps Script Web App URL here..." />
+          <button class="btn btn-purple" onclick="cloudSave()">⬆ Backup (Save to Drive)</button>
+          <button class="btn btn-success" onclick="cloudRestore()">⬇ Restore (Load from Drive)</button>
         </div>
         <div style="background:var(--cream); padding:12px; border-radius:10px; font-size:0.78rem; border:1px solid var(--border);">
           <details>
-            <summary style="font-weight:700; cursor:pointer; color:var(--purple);">🛠️ Click here for 2-Minute Google Apps Script Setup Guide</summary>
+            <summary style="font-weight:700; cursor:pointer; color:var(--purple);">🛠️ Click here for 2-Minute Google Drive Sync Setup Guide</summary>
             <ol style="margin:8px 0 0 16px; line-height:1.5; color:var(--slate);">
               <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700;">script.google.com</a> and click <strong>New Project</strong>.</li>
-              <li>Paste the following code block, replacing everything in the script editor:
+              <li>Paste this code (which handles JSON files directly in Google Drive):
                 <pre style="background:var(--navy); color:#fff; padding:8px; border-radius:6px; font-size:0.72rem; margin:6px 0; overflow-x:auto;">
 function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  sheet.clear();
-  sheet.appendRow(["EBC_Backup_Payload", e.postData.contents, new Date()]);
-  return ContentService.createTextOutput(JSON.stringify({status:"success"})).setMimeType(ContentService.MimeType.JSON);
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var files = DriveApp.getFilesByName("ebc_backup.json");
+    var file;
+    if (files.hasNext()) {
+      file = files.next();
+      file.setContent(JSON.stringify(data));
+    } else {
+      file = DriveApp.createFile("ebc_backup.json", JSON.stringify(data), MimeType.PLAIN_TEXT);
+    }
+    return ContentService.createTextOutput(JSON.stringify({status:"success"})).setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({status:"error", message: err.toString()})).setMimeType(ContentService.MimeType.JSON);
+  }
 }
 function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var rows = sheet.getDataRange().getValues();
-  if (rows.length > 0) {
-    return ContentService.createTextOutput(rows[0][1]).setMimeType(ContentService.MimeType.JSON);
+  try {
+    var files = DriveApp.getFilesByName("ebc_backup.json");
+    if (files.hasNext()) {
+      var file = files.next();
+      var content = file.getAs("text/plain").getDataAsString();
+      return ContentService.createTextOutput(content).setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService.createTextOutput(JSON.stringify({status:"empty"})).setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({status:"error", message: err.toString()})).setMimeType(ContentService.MimeType.JSON);
   }
-  return ContentService.createTextOutput(JSON.stringify({status:"empty"})).setMimeType(ContentService.MimeType.JSON);
 }</pre>
               </li>
-              <li>Click the <strong>Deploy</strong> button (top right) ➔ <strong>New Deployment</strong>.</li>
+              <li>Click <strong>Deploy</strong> (top right) ➔ <strong>New Deployment</strong>.</li>
               <li>Select <strong>Web App</strong>. Set "Execute as" to <strong>Me</strong> and "Who has access" to <strong>Anyone</strong>. Click Deploy.</li>
-              <li>Copy the generated <strong>Web App URL</strong> and paste it into the input box above. Done!</li>
+              <li>Copy the generated <strong>Web App URL</strong> and paste it into the input box above. Your screenshots are now fully backing up to Google Drive!</li>
             </ol>
           </details>
         </div>
@@ -1163,28 +1179,52 @@ function doGet(e) {
 
     <!-- ==================== TAB 5: POSES & PHOTOGRAPHY ==================== -->
     <section id="tab-poses" class="tab-view">
-      <!-- IPHONE AUTOMATION USER MANUAL -->
-      <div class="card" style="border-left: 5px solid var(--blue); background: var(--blue-bg); color: #1e3a8a;">
+      <!-- 1-TAP COPIED-FROM-SCREENSHOT AUTOMATION SECTION -->
+      <div class="card" style="border-left: 5px solid var(--purple); background: var(--purple-bg); color: #2e1065;">
         <div class="card-header">
-          <div class="card-title" style="color: #1e3a8a;">📲 1-Tap iOS Shortcut & AssistiveTouch Automation Guide</div>
-          <span class="badge badge-blue">Offline Hack</span>
+          <div class="card-title" style="color: #2e1065;">⚡ AssistiveTouch ➔ 1-Tap Offline Clipboard Catalog Hack</div>
+          <span class="badge badge-purple">100% Offline</span>
         </div>
         <p style="font-size:0.83rem; margin-bottom:10px;">
-          Set up this quick iPhone automation so that when you see a pose you like on TikTok or Threads, you can immediately capture, crop, and put it in your companion catalog completely offline:
+          Set up this seamless automation so you can screenshot a pose on TikTok or social media, crop out the borders, and inject it directly into this app <strong>without ever saving it to your iPhone camera roll</strong> or needing active internet:
         </p>
-        <ol style="margin-left:18px; font-size:0.8rem; display:flex; flex-direction:column; gap:6px;">
-          <li><strong>Step 1 (Create iOS Shortcut):</strong> Open the <strong>Shortcuts app</strong> on your iPhone ➔ Tap the <strong>+</strong> button (top-right) ➔ Rename it to <code>Crop Pose Screenshot</code>.</li>
-          <li><strong>Step 2 (Add Actions):</strong> Search and add these actions:
+        <ol style="margin-left:18px; font-size:0.8rem; display:flex; flex-direction:column; gap:6px; color: #442a7a;">
+          <li><strong>1. Create iOS Shortcut:</strong> Open <strong>Shortcuts app</strong> ➔ Tap <strong>+</strong> (top-right) ➔ Name it <code>Base64 Pose</code>.</li>
+          <li><strong>2. Add Actions:</strong> Search and add these 4 items:
             <ul style="margin:4px 0 4px 14px; list-style-type:circle;">
               <li><strong>Take Screenshot</strong></li>
-              <li><strong>Crop Image</strong> (Set crop setting to <em>Manual</em> or <em>Ask Each Time</em>)</li>
-              <li><strong>Save to Photo Album</strong> (Choose your Recents album)</li>
+              <li><strong>Crop Image</strong> (Set crop position to <em>Ask Each Time</em>)</li>
+              <li><strong>Encode</strong> [Cropped Image] with <strong>Base64</strong> (Line Breaks: None)</li>
+              <li><strong>Copy</strong> [Base64 Encoded Text] to <strong>Clipboard</strong></li>
             </ul>
           </li>
-          <li><strong>Step 3 (Bind to AssistiveTouch):</strong> Open iPhone <strong>Settings</strong> ➔ <strong>Accessibility</strong> ➔ <strong>Touch</strong> ➔ <strong>AssistiveTouch</strong> (Turn it ON).</li>
-          <li><strong>Step 4 (Select Trigger):</strong> Under <em>Custom Actions</em>, select <strong>Double-Tap</strong> or <strong>Long-Press</strong> ➔ Scroll all the way down to the <em>Shortcuts</em> list and choose your <code>Crop Pose Screenshot</code> shortcut.</li>
-          <li><strong>Step 5 (Use It!):</strong> Open TikTok or Instagram. When you see an EBC pose you like, simply <strong>double-tap your floating AssistiveTouch button</strong>. It will freeze your screen, let you instantly crop out the UI borders, and save the clean pose image to your photos. You can then upload it right here!</li>
+          <li><strong>3. Assign to AssistiveTouch:</strong> Go to iPhone <strong>Settings</strong> ➔ <strong>Accessibility</strong> ➔ <strong>Touch</strong> ➔ <strong>AssistiveTouch</strong> (Turn ON) ➔ Under <em>Custom Actions</em> choose <strong>Double-Tap</strong> ➔ Scroll to Shortcuts list and select <code>Base64 Pose</code>.</li>
+          <li><strong>4. Run It Offline:</strong> When viewing any pose online, <strong>double-tap your AssistiveTouch button</strong>, crop the image, and hit Done. Switch back here and tap <strong>"📋 Paste Pose from iOS Clipboard"</strong> below!</li>
         </ol>
+      </div>
+
+      <!-- ONE-CLICK PASTING ENGINE FOR CLIPBOARD BASE64 IMAGES -->
+      <div class="card" style="border: 2px dashed var(--purple);">
+        <div class="card-header">
+          <div class="card-title">📋 Direct Clipboard Paste Engine</div>
+          <span class="badge badge-green">No Camera Roll Needed</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--slate); margin-bottom:10px;">
+          Double-tap your AssistiveTouch button to capture a pose, then click below to instantly add it to your offline catalog.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-purple" onclick="pastePoseFromClipboard()" style="padding:12px 18px; font-size:0.9rem; flex:1;">
+            📋 Paste Pose from iOS Clipboard
+          </button>
+          <button class="btn btn-outline" onclick="toggleManualPaste()" id="manual-paste-btn">
+            Keyboard Paste Tool
+          </button>
+        </div>
+        <!-- Fallback text field if browser blocks navigator.clipboard API -->
+        <div id="manual-paste-wrapper" style="display:none; margin-top:12px;">
+          <label style="font-size:0.75rem; font-weight:700; color:var(--slate); display:block; margin-bottom:4px;">Paste Base64 Code Directly Here (if clipboard access pop-up is blocked):</label>
+          <textarea id="manual-base64-input" class="search-input" style="height:100px; font-family:monospace; font-size:0.72rem;" placeholder="Paste the Base64 code string here..." oninput="handleManualBase64Input(event)"></textarea>
+        </div>
       </div>
 
       <!-- PHOTO CATALOG CONTAINER -->
@@ -1194,32 +1234,25 @@ function doGet(e) {
           <span class="badge badge-purple" id="poses-counter">0 Saved Poses</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
-          These cropped screenshot guides are compressed and saved directly in your browser's offline database so they load instantly even with zero mountain reception:
+          Your imported reference guides. All image assets are stored locally and will backup to Google Drive with your JSON payload.
         </p>
 
         <div id="custom-poses-list" class="grid-2"></div>
       </div>
 
-      <!-- UPLOAD NEW REFERENCE CARD -->
+      <!-- MANUAL SELECTION INPUT -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📸 Upload Cropped Screenshot or Pose Photo</div>
+          <div class="card-title">📁 Backup File Selector (Standard Photo Upload)</div>
         </div>
-        
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="pose-title-input" class="search-input" style="margin-bottom:0; flex:1;" placeholder="Pose title (e.g. Ama Dablam Ridge Stand)..." />
-            
-            <!-- Hidden input file -->
+            <input type="text" id="pose-title-input" class="search-input" style="margin-bottom:0; flex:1;" placeholder="Pose title (e.g. suspension bridge wide angle)..." />
             <input type="file" id="pose-image-input" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
-            <button class="btn btn-purple" onclick="document.getElementById('pose-image-input').click()">📁 Select Screenshot</button>
+            <button class="btn btn-outline" onclick="document.getElementById('pose-image-input').click()">📁 Select From Album</button>
           </div>
-          
-          <input type="text" id="pose-note-input" class="search-input" style="margin-bottom:0;" placeholder="Add details (e.g. use wide angle, crouch camera)..." />
-          
-          <!-- Image compression preview area -->
+          <input type="text" id="pose-note-input" class="search-input" style="margin-bottom:0;" placeholder="Add details (e.g. hold camera near ground level)..." />
           <div id="pose-image-preview" style="display:none; max-width:180px; border-radius:10px; overflow:hidden; border:2px dashed var(--slate-light); padding:4px; margin-top:4px; position:relative;"></div>
-          
           <button class="btn btn-primary" style="margin-top:6px;" onclick="addCustomPose()">💾 Save to Catalog</button>
         </div>
       </div>
@@ -1646,7 +1679,7 @@ function doGet(e) {
       document.getElementById("header-gps-btn").style.background = "rgba(255,255,255,0.1)";
     }
 
-    // ==================== GOOGLE APPS SCRIPT SYNC FUNCTIONS ====================
+    // ==================== GOOGLE DRIVE SYNC FUNCTIONS ====================
     function cloudSave() {
       const url = document.getElementById("gas-url-input").value.trim();
       if (!url) {
@@ -1669,10 +1702,10 @@ function doGet(e) {
         body: JSON.stringify(payload)
       })
       .then(() => {
-        alert("Cloud Sync request dispatched to Google Sheets! (Note: Since we are using cross-origin POST, check your spreadsheet to confirm data append).");
+        alert("Backup dispatched directly to Google Drive (ebc_backup.json)! Check your Drive directory to verify file update.");
       })
       .catch(err => {
-        alert("Sync error: " + err.message);
+        alert("Drive Save Sync error: " + err.message);
       });
     }
 
@@ -1687,7 +1720,7 @@ function doGet(e) {
       .then(res => res.json())
       .then(data => {
         if (data.status === "empty" || !data.visitedDays) {
-          alert("No backup data found on your cloud sheet yet.");
+          alert("No backup file found in Google Drive yet.");
           return;
         }
         visitedDays = data.visitedDays || [];
@@ -1703,16 +1736,128 @@ function doGet(e) {
         renderChecklists();
         renderNotes();
         renderCustomPoses();
-        alert("Cloud Restore completed successfully! Checklists, Custom Notes & Poses are synchronized.");
+        alert("Cloud Restore completed! Checklists, Custom Notes, and Screenshot Catalogs have been successfully pulled from Google Drive.");
       })
       .catch(err => {
-        alert("Restore error: Make sure you deployed the Google Script with 'Anyone' access and permitted CORS GET. Detailed error: " + err.message);
+        alert("Drive Restore error: Make sure you deployed the Google Script with 'Anyone' access and permitted CORS GET. Detailed error: " + err.message);
       });
     }
 
     // ==================== POSES & PHOTOGRAPHY ORGANIZER ====================
-    
-    // Read & Downscale Image to stay safely within localstorage limits (~35KB JPEGs)
+
+    // Toggle Fallback Textarea
+    function toggleManualPaste() {
+      const el = document.getElementById("manual-paste-wrapper");
+      const btn = document.getElementById("manual-paste-btn");
+      if (el.style.display === "none") {
+        el.style.display = "block";
+        btn.textContent = "Hide Keyboard Tool";
+      } else {
+        el.style.display = "none";
+        btn.textContent = "Keyboard Paste Tool";
+      }
+    }
+
+    // Read clipboard directly via modern JS API (ideal for offline workflow)
+    function pastePoseFromClipboard() {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        alert("Direct clipboard access not fully supported by your browser configuration. Please use the 'Keyboard Paste Tool' button next to this to paste your code!");
+        return;
+      }
+
+      navigator.clipboard.readText().then(text => {
+        text = text.trim();
+        if (!text) {
+          alert("Your clipboard is currently empty!");
+          return;
+        }
+        processBase64Screenshot(text);
+      }).catch(err => {
+        alert("Clipboard permission denied or blocked. Please toggle the 'Keyboard Paste Tool' below to paste manually!");
+      });
+    }
+
+    // Handle manual pasting inside textarea
+    function handleManualBase64Input(event) {
+      const val = event.target.value.trim();
+      if (val.length > 500) {
+        processBase64Screenshot(val);
+        document.getElementById("manual-base64-input").value = "";
+        toggleManualPaste();
+      }
+    }
+
+    // Universal Base64 text processor & compressor
+    function processBase64Screenshot(base64Text) {
+      let cleanString = base64Text;
+      
+      // Prepend prefix if missing
+      if (!cleanString.startsWith("data:image/")) {
+        // Assume JPEG format if missing headers
+        cleanString = "data:image/jpeg;base64," + cleanString;
+      }
+
+      // Render compressed downscaled image container
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        const MAX_WIDTH = 400;
+        const MAX_HEIGHT = 400;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width *= MAX_HEIGHT / height;
+            height = MAX_HEIGHT;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Standard compression of screenshot down to ~25KB
+        selectedBase64Image = canvas.toDataURL("image/jpeg", 0.65);
+
+        const title = prompt("Pose Screenshot Detected! Enter a Title for this Photo:", "Pose Idea " + (customPoses.length + 1));
+        if (title === null) {
+          selectedBase64Image = "";
+          return; // Cancelled
+        }
+
+        const note = prompt("Add any custom notes or instructions for this shot:", "Double tap AssistiveTouch screenshot");
+        
+        const newPose = {
+          id: 'pose_' + Date.now(),
+          title: title || "New Clipboard Pose",
+          note: note || "",
+          url: "",
+          image: selectedBase64Image
+        };
+
+        customPoses.unshift(newPose);
+        saveState();
+        renderCustomPoses();
+        alert("Success! Pose screenshot processed and cataloged directly inside the HTML app. Zero Photo Library clutter!");
+        selectedBase64Image = "";
+      };
+      
+      img.onerror = function() {
+        alert("Invalid image base64 data. Please check your Shortcut encoding parameters.");
+      };
+      
+      img.src = cleanString;
+    }
+
+    // Standard Image file uploads
     function handleImageSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1745,7 +1890,6 @@ function doGet(e) {
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, width, height);
 
-          // Compress to JPEG with 0.6 quality value
           selectedBase64Image = canvas.toDataURL("image/jpeg", 0.6);
 
           const previewEl = document.getElementById("pose-image-preview");
@@ -1885,7 +2029,7 @@ function doGet(e) {
       };
 
       customPoses.unshift(newPose);
-      
+
       // Reset Fields
       titleInput.value = "";
       noteInput.value = "";
@@ -3006,3 +3150,4 @@ function doGet(e) {
   </script>
 </body>
 </html>
+```
