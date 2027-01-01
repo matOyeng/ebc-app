@@ -862,7 +862,7 @@
           <span class="badge badge-purple">Unlimited Character Storage</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:12px;">
-          Back up your visited checklist days, packed gear, custom notes, and base64 screenshots to your <strong>Google Drive</strong> as an <code>ebc_backup.json</code> file. This completely avoids Google Sheets text cell limit issues!
+          Back up your visited checklist days, packed gear, custom notes, pose references, and pasted photo proofs directly to your <strong>Google Drive</strong> as an <code>ebc_backup.json</code> file. This completely avoids cell length limits and supports full image recovery!
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
           <input type="text" id="gas-url-input" class="search-input" style="margin-bottom:0; flex:1; min-width:250px;" placeholder="Paste your deployed Apps Script Web App URL here..." />
@@ -908,7 +908,7 @@ function doGet(e) {
               </li>
               <li>Click <strong>Deploy</strong> (top right) ➔ <strong>New Deployment</strong>.</li>
               <li>Select <strong>Web App</strong>. Set "Execute as" to <strong>Me</strong> and "Who has access" to <strong>Anyone</strong>. Click Deploy.</li>
-              <li>Copy the generated <strong>Web App URL</strong> and paste it into the input box above. Your screenshots are now fully backing up to Google Drive!</li>
+              <li>Copy the generated <strong>Web App URL</strong> and paste it into the input box above. Your screenshots are now backing up to Google Drive!</li>
             </ol>
           </details>
         </div>
@@ -1179,90 +1179,53 @@ function doGet(e) {
 
     <!-- ==================== TAB 5: POSES & PHOTOGRAPHY ==================== -->
     <section id="tab-poses" class="tab-view">
-      <!-- 1-TAP COPIED-FROM-SCREENSHOT AUTOMATION SECTION -->
-      <div class="card" style="border-left: 5px solid var(--purple); background: var(--purple-bg); color: #2e1065;">
+      
+      <!-- DIRECT CLIPBOARD INTERACTIVE PASTE ENGINE -->
+      <div class="card" style="border: 2px dashed var(--purple); background: var(--purple-bg); color: #2e1065;">
         <div class="card-header">
-          <div class="card-title" style="color: #2e1065;">⚡ AssistiveTouch ➔ 1-Tap Offline Clipboard Catalog Hack</div>
-          <span class="badge badge-purple">100% Offline</span>
+          <div class="card-title" style="color: #2e1065;">📋 Direct Clipboard Pose Engine</div>
+          <span class="badge badge-green">100% Offline & Private</span>
         </div>
-        <p style="font-size:0.83rem; margin-bottom:10px;">
-          Set up this seamless automation so you can screenshot a pose on TikTok or social media, crop out the borders, and inject it directly into this app <strong>without ever saving it to your iPhone camera roll</strong> or needing active internet:
-        </p>
-        <ol style="margin-left:18px; font-size:0.8rem; display:flex; flex-direction:column; gap:6px; color: #442a7a;">
-          <li><strong>1. Create iOS Shortcut:</strong> Open <strong>Shortcuts app</strong> ➔ Tap <strong>+</strong> (top-right) ➔ Name it <code>Base64 Pose</code>.</li>
-          <li><strong>2. Add Actions:</strong> Search and add these 4 items:
-            <ul style="margin:4px 0 4px 14px; list-style-type:circle;">
-              <li><strong>Take Screenshot</strong></li>
-              <li><strong>Crop Image</strong> (Set crop position to <em>Ask Each Time</em>)</li>
-              <li><strong>Encode</strong> [Cropped Image] with <strong>Base64</strong> (Line Breaks: None)</li>
-              <li><strong>Copy</strong> [Base64 Encoded Text] to <strong>Clipboard</strong></li>
-            </ul>
-          </li>
-          <li><strong>3. Assign to AssistiveTouch:</strong> Go to iPhone <strong>Settings</strong> ➔ <strong>Accessibility</strong> ➔ <strong>Touch</strong> ➔ <strong>AssistiveTouch</strong> (Turn ON) ➔ Under <em>Custom Actions</em> choose <strong>Double-Tap</strong> ➔ Scroll to Shortcuts list and select <code>Base64 Pose</code>.</li>
-          <li><strong>4. Run It Offline:</strong> When viewing any pose online, <strong>double-tap your AssistiveTouch button</strong>, crop the image, and hit Done. Switch back here and tap <strong>"📋 Paste Pose from iOS Clipboard"</strong> below!</li>
-        </ol>
-      </div>
-
-      <!-- ONE-CLICK PASTING ENGINE FOR CLIPBOARD BASE64 IMAGES -->
-      <div class="card" style="border: 2px dashed var(--purple);">
-        <div class="card-header">
-          <div class="card-title">📋 Direct Clipboard Paste Engine</div>
-          <span class="badge badge-green">No Camera Roll Needed</span>
-        </div>
-        <p style="font-size:0.8rem; color:var(--slate); margin-bottom:10px;">
-          Double-tap your AssistiveTouch button to capture a pose, then click below to instantly add it to your offline catalog.
+        <p style="font-size:0.83rem; margin-bottom:12px;">
+          Screenshot any mountain pose or video composition ideas from TikTok, Instagram, or Threads. <strong>Crop out the borders and click "Copy"</strong> on your phone. Then, tap below to instantly catalog it directly inside the app's HTML database—<strong>without cluttering your camera roll or photo streams!</strong>
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-purple" onclick="pastePoseFromClipboard()" style="padding:12px 18px; font-size:0.9rem; flex:1;">
-            📋 Paste Pose from iOS Clipboard
+          <button class="btn btn-purple" onclick="setPasteTarget('pose', null, 'Custom Pose Reference')" style="padding:12px 18px; font-size:0.9rem; flex:1;">
+            📋 Paste New Reference from Clipboard
           </button>
-          <button class="btn btn-outline" onclick="toggleManualPaste()" id="manual-paste-btn">
+          <button class="btn btn-outline" onclick="showManualPasteTool('Custom Pose Reference')" id="manual-paste-btn">
             Keyboard Paste Tool
           </button>
         </div>
+        
         <!-- Fallback text field if browser blocks navigator.clipboard API -->
         <div id="manual-paste-wrapper" style="display:none; margin-top:12px;">
-          <label style="font-size:0.75rem; font-weight:700; color:var(--slate); display:block; margin-bottom:4px;">Paste Base64 Code Directly Here (if clipboard access pop-up is blocked):</label>
-          <textarea id="manual-base64-input" class="search-input" style="height:100px; font-family:monospace; font-size:0.72rem;" placeholder="Paste the Base64 code string here..." oninput="handleManualBase64Input(event)"></textarea>
+          <label id="manual-paste-label" style="font-size:0.75rem; font-weight:700; color:var(--slate); display:block; margin-bottom:4px;">Paste Base64 Code Directly Here:</label>
+          <textarea id="manual-base64-input" class="search-input" style="height:100px; font-family:monospace; font-size:0.72rem; background: var(--card-bg); color: var(--navy);" placeholder="Paste the Base64 text string here..." oninput="handleManualBase64Input(event)"></textarea>
         </div>
       </div>
 
-      <!-- PHOTO CATALOG CONTAINER -->
+      <!-- PHOTO REFERENCE CATALOG -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🖼️ Offline Reference & Screenshot Catalog</div>
           <span class="badge badge-purple" id="poses-counter">0 Saved Poses</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
-          Your imported reference guides. All image assets are stored locally and will backup to Google Drive with your JSON payload.
+          Your saved visual references. Clicking "Edit" allows you to add custom tips, locations, and descriptions. These screenshots back up to Google Drive alongside your checklists.
         </p>
-
         <div id="custom-poses-list" class="grid-2"></div>
       </div>
 
-      <!-- MANUAL SELECTION INPUT -->
+      <!-- MUST-HAVE TRAIL SHOT CHECKLIST & SCRAPBOOK PROOF -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📁 Backup File Selector (Standard Photo Upload)</div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="pose-title-input" class="search-input" style="margin-bottom:0; flex:1;" placeholder="Pose title (e.g. suspension bridge wide angle)..." />
-            <input type="file" id="pose-image-input" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
-            <button class="btn btn-outline" onclick="document.getElementById('pose-image-input').click()">📁 Select From Album</button>
-          </div>
-          <input type="text" id="pose-note-input" class="search-input" style="margin-bottom:0;" placeholder="Add details (e.g. hold camera near ground level)..." />
-          <div id="pose-image-preview" style="display:none; max-width:180px; border-radius:10px; overflow:hidden; border:2px dashed var(--slate-light); padding:4px; margin-top:4px; position:relative;"></div>
-          <button class="btn btn-primary" style="margin-top:6px;" onclick="addCustomPose()">💾 Save to Catalog</button>
-        </div>
-      </div>
-
-      <!-- MUST-HAVE TRAIL SHOT CHECKLIST -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📸 Must-Have Trail Photography & Video List</div>
+          <div class="card-title">📸 Must-Have Trail Photography & Video Scrapbook</div>
           <span class="badge badge-green">Trek Achievements</span>
         </div>
+        <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
+          Pledge to capture these iconic moments! Take your shot along the trail, copy the photo from your device's album, and click <strong>"📋 Paste Proof"</strong> to store your actual achievement photo directly in this offline book.
+        </p>
         <div id="photo-spot-checklist"></div>
       </div>
     </section>
@@ -1420,7 +1383,7 @@ function doGet(e) {
       { id: "ph6", title: "Kala Patthar Daylight Everest Panorama", sub: "Stunning, well-lit portrait of Mount Everest from 5,545m (07:30 AM)." }
     ];
 
-    // Default seeded visual reference ideas
+    // Default seeded video references (convertible to images or links)
     const defaultPoses = [
       { id: "def1", title: "🎬 Master EBC Post Idea", url: "https://vt.tiktok.com/ZSsXhJHAv/", note: "Cinematic landscape panning / transition style. Best captured on your DJI Osmo Action around Namche Balcony or Kala Patthar.", image: "" },
       { id: "def2", title: "🏔️ Landscape Mountain Portrait", url: "https://vt.tiktok.com/ZSsXhkCKa/", note: "Dramatic wide-angle pose featuring you standing on a prominent boulder under Ama Dablam.", image: "" },
@@ -1435,6 +1398,10 @@ function doGet(e) {
     let savedDests = JSON.parse(localStorage.getItem("ebc_saved_dests") || "[]");
     let checkedItems = JSON.parse(localStorage.getItem("ebc_checked_items") || "[]");
     let userNotes = JSON.parse(localStorage.getItem("ebc_notes") || '[{"id":1,"text":"Keep $50 USD crisp bill in wallet before leaving KLIA for KTM Visa on Arrival."},{"id":2,"text":"Ask Thamel money changer for NPR 10,000–15,000 in small NPR 100 and NPR 500 notes."}]');
+    let scrapbookPhotos = JSON.parse(localStorage.getItem("ebc_scrapbook_photos") || "{}");
+    
+    // Paste Target Engine State
+    let currentPasteTarget = { type: "pose", id: null };
 
     // Seed default poses if localStorage is empty
     let customPoses = JSON.parse(localStorage.getItem("ebc_custom_poses") || "null");
@@ -1443,7 +1410,6 @@ function doGet(e) {
     }
 
     let editingPoseId = null;
-    let selectedBase64Image = "";
 
     let masterMap = null;
     let dayMap = null;
@@ -1460,6 +1426,7 @@ function doGet(e) {
       localStorage.setItem("ebc_checked_items", JSON.stringify(checkedItems));
       localStorage.setItem("ebc_notes", JSON.stringify(userNotes));
       localStorage.setItem("ebc_custom_poses", JSON.stringify(customPoses));
+      localStorage.setItem("ebc_scrapbook_photos", JSON.stringify(scrapbookPhotos));
       updateProgressUI();
     }
 
@@ -1692,7 +1659,8 @@ function doGet(e) {
         savedDests,
         checkedItems,
         userNotes,
-        customPoses
+        customPoses,
+        scrapbookPhotos
       };
 
       fetch(url, {
@@ -1728,6 +1696,7 @@ function doGet(e) {
         checkedItems = data.checkedItems || [];
         userNotes = data.userNotes || [];
         customPoses = data.customPoses || [];
+        scrapbookPhotos = data.scrapbookPhotos || {};
 
         saveState();
         renderRouteStrip();
@@ -1743,61 +1712,68 @@ function doGet(e) {
       });
     }
 
-    // ==================== POSES & PHOTOGRAPHY ORGANIZER ====================
+    // ==================== POSES & PHOTOGRAPHY SCRAPBOOK ENGINE ====================
 
-    // Toggle Fallback Textarea
-    function toggleManualPaste() {
-      const el = document.getElementById("manual-paste-wrapper");
-      const btn = document.getElementById("manual-paste-btn");
-      if (el.style.display === "none") {
-        el.style.display = "block";
-        btn.textContent = "Hide Keyboard Tool";
+    // Set Paste Target (Can route to Custom Pose reference list or specific Scrapbook Item ID)
+    function setPasteTarget(type, id = null, label = "Custom Reference") {
+      currentPasteTarget = { type, id };
+      
+      // If clipboard read API is blocked, show manual paste tool automatically
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        showManualPasteTool(label);
       } else {
-        el.style.display = "none";
-        btn.textContent = "Keyboard Paste Tool";
+        pasteFromClipboardDirectly(label);
       }
     }
 
-    // Read clipboard directly via modern JS API (ideal for offline workflow)
-    function pastePoseFromClipboard() {
-      if (!navigator.clipboard || !navigator.clipboard.readText) {
-        alert("Direct clipboard access not fully supported by your browser configuration. Please use the 'Keyboard Paste Tool' button next to this to paste your code!");
-        return;
-      }
-
+    // Direct system copy-paste handler
+    function pasteFromClipboardDirectly(label) {
       navigator.clipboard.readText().then(text => {
         text = text.trim();
         if (!text) {
-          alert("Your clipboard is currently empty!");
+          alert("Your device clipboard appears to be empty! Please select an image, tap 'Copy', and try again.");
           return;
         }
         processBase64Screenshot(text);
       }).catch(err => {
-        alert("Clipboard permission denied or blocked. Please toggle the 'Keyboard Paste Tool' below to paste manually!");
+        // Direct read denied -> fallback to text area tool
+        showManualPasteTool(label);
       });
     }
 
-    // Handle manual pasting inside textarea
+    // Toggle Manual Text Box Tool
+    function showManualPasteTool(label) {
+      const el = document.getElementById("manual-paste-wrapper");
+      el.style.display = "block";
+      document.getElementById("manual-paste-label").textContent = `Paste Base64 Code for: "${label}"`;
+      document.getElementById("manual-base64-input").focus();
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function toggleManualPaste() {
+      const el = document.getElementById("manual-paste-wrapper");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    // Process pasted keyboard string
     function handleManualBase64Input(event) {
       const val = event.target.value.trim();
       if (val.length > 500) {
         processBase64Screenshot(val);
         document.getElementById("manual-base64-input").value = "";
-        toggleManualPaste();
+        document.getElementById("manual-paste-wrapper").style.display = "none";
       }
     }
 
-    // Universal Base64 text processor & compressor
+    // Core Canvas Image Compression engine
     function processBase64Screenshot(base64Text) {
       let cleanString = base64Text;
-      
-      // Prepend prefix if missing
+
+      // Wrap correct metadata if missing
       if (!cleanString.startsWith("data:image/")) {
-        // Assume JPEG format if missing headers
         cleanString = "data:image/jpeg;base64," + cleanString;
       }
 
-      // Render compressed downscaled image container
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement("canvas");
@@ -1824,94 +1800,49 @@ function doGet(e) {
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
 
-        // Standard compression of screenshot down to ~25KB
-        selectedBase64Image = canvas.toDataURL("image/jpeg", 0.65);
+        // Standard compression down to ~25KB (perfect for localstorage & drive backup size)
+        const compressedData = canvas.toDataURL("image/jpeg", 0.65);
 
-        const title = prompt("Pose Screenshot Detected! Enter a Title for this Photo:", "Pose Idea " + (customPoses.length + 1));
-        if (title === null) {
-          selectedBase64Image = "";
-          return; // Cancelled
+        if (currentPasteTarget.type === "pose") {
+          const title = prompt("Pose Screenshot Detected! Enter a Title for this reference card:", "Pose Idea " + (customPoses.length + 1));
+          if (title === null) return; // Cancelled
+          const note = prompt("Add any custom tips or notes for this composition:", "");
+          
+          const newPose = {
+            id: 'pose_' + Date.now(),
+            title: title || "New Clipboard Pose",
+            note: note || "",
+            url: "",
+            image: compressedData
+          };
+
+          customPoses.unshift(newPose);
+          saveState();
+          renderCustomPoses();
+          alert("Success! Pose reference successfully added to your offline catalog.");
+
+        } else if (currentPasteTarget.type === "scrapbook") {
+          scrapbookPhotos[currentPasteTarget.id] = compressedData;
+          
+          // Auto check the achievement checkbox upon image upload
+          if (!checkedItems.includes(currentPasteTarget.id)) {
+            checkedItems.push(currentPasteTarget.id);
+          }
+          
+          saveState();
+          renderChecklists();
+          alert(`Success! Photo proof successfully added to your "${currentPasteTarget.id}" achievement card.`);
         }
-
-        const note = prompt("Add any custom notes or instructions for this shot:", "Double tap AssistiveTouch screenshot");
-        
-        const newPose = {
-          id: 'pose_' + Date.now(),
-          title: title || "New Clipboard Pose",
-          note: note || "",
-          url: "",
-          image: selectedBase64Image
-        };
-
-        customPoses.unshift(newPose);
-        saveState();
-        renderCustomPoses();
-        alert("Success! Pose screenshot processed and cataloged directly inside the HTML app. Zero Photo Library clutter!");
-        selectedBase64Image = "";
       };
-      
+
       img.onerror = function() {
-        alert("Invalid image base64 data. Please check your Shortcut encoding parameters.");
+        alert("Invalid Base64 text string. Please ensure you have correctly copied the image/base64 code onto your clipboard.");
       };
-      
+
       img.src = cleanString;
     }
 
-    // Standard Image file uploads
-    function handleImageSelect(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const MAX_WIDTH = 400;
-          const MAX_HEIGHT = 400;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > height) {
-            if (width > MAX_WIDTH) {
-              height *= MAX_WIDTH / width;
-              width = MAX_WIDTH;
-            }
-          } else {
-            if (height > MAX_HEIGHT) {
-              width *= MAX_HEIGHT / height;
-              height = MAX_HEIGHT;
-            }
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-
-          selectedBase64Image = canvas.toDataURL("image/jpeg", 0.6);
-
-          const previewEl = document.getElementById("pose-image-preview");
-          previewEl.innerHTML = `
-            <img src="${selectedBase64Image}" style="width:100%; display:block; border-radius:6px;" />
-            <button onclick="clearImageSelect()" class="btn" style="position:absolute; top:2px; right:2px; background:rgba(239,68,68,0.9); color:white; border-radius:50%; width:24px; height:24px; padding:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold; border:none;">X</button>
-          `;
-          previewEl.style.display = "block";
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearImageSelect() {
-      selectedBase64Image = "";
-      document.getElementById("pose-image-input").value = "";
-      const previewEl = document.getElementById("pose-image-preview");
-      previewEl.style.display = "none";
-      previewEl.innerHTML = "";
-    }
-
+    // Render offline pose catalog
     function renderCustomPoses() {
       const grid = document.getElementById("custom-poses-list");
       document.getElementById("poses-counter").textContent = `${customPoses.length} Saved Poses`;
@@ -2009,41 +1940,19 @@ function doGet(e) {
       renderCustomPoses();
     }
 
-    function addCustomPose() {
-      const titleInput = document.getElementById("pose-title-input");
-      const noteInput = document.getElementById("pose-note-input");
-      const title = titleInput.value.trim();
-      const note = noteInput.value.trim();
-
-      if (!title) {
-        alert("Please provide a descriptive title for your pose screenshot!");
-        return;
-      }
-
-      const newPose = {
-        id: 'pose_' + Date.now(),
-        title: title,
-        note: note,
-        url: "",
-        image: selectedBase64Image // Captured small string or empty
-      };
-
-      customPoses.unshift(newPose);
-
-      // Reset Fields
-      titleInput.value = "";
-      noteInput.value = "";
-      clearImageSelect();
-
-      saveState();
-      renderCustomPoses();
-    }
-
     function deleteCustomPose(id) {
       if (confirm("Are you sure you want to delete this pose idea?")) {
         customPoses = customPoses.filter(p => p.id !== id);
         saveState();
         renderCustomPoses();
+      }
+    }
+
+    function deleteScrapbookPhoto(itemId) {
+      if (confirm("Are you sure you want to remove your photographic proof for this spot?")) {
+        delete scrapbookPhotos[itemId];
+        saveState();
+        renderChecklists();
       }
     }
 
@@ -2072,9 +1981,37 @@ function doGet(e) {
         `;
       }).join("");
 
+      // Custom visual scrapbook renderer for photo achievements
+      const renderScrapbookList = (items) => items.map(item => {
+        const isChecked = checkedItems.includes(item.id);
+        const photoData = scrapbookPhotos[item.id];
+        return `
+          <div class="card" style="margin-bottom:12px; border:1px solid var(--border);">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <label class="checklist-item ${isChecked ? 'checked' : ''}" style="border-bottom:none; padding:0; cursor:pointer;">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" />
+                <div>
+                  <div class="item-title" style="font-size:0.92rem; font-weight:800;">${item.title}</div>
+                  <div class="item-sub" style="font-size:0.78rem;">${item.sub}</div>
+                </div>
+              </label>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button class="btn btn-purple" style="padding:5px 8px; font-size:0.7rem;" onclick="setPasteTarget('scrapbook', '${item.id}', '${item.title}')">📋 Paste Proof</button>
+                ${photoData ? `<button class="btn btn-outline" style="padding:5px 8px; font-size:0.7rem; color:var(--torii); border-color:var(--torii);" onclick="deleteScrapbookPhoto('${item.id}')">Delete Proof</button>` : ''}
+              </div>
+            </div>
+            ${photoData ? `
+              <div style="width:100%; max-height:240px; overflow:hidden; border-radius:8px; border:1px solid var(--border); margin-top:10px; background:#f1f5f9; display:flex; align-items:center; justify-content:center;">
+                <img src="${photoData}" style="width:100%; max-height:240px; object-fit:contain; display:block;" alt="${escapeHtml(item.title)} Proof" />
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
       document.getElementById("pharmacy-checklist").innerHTML = renderList(pharmacyItems);
       document.getElementById("gear-checklist").innerHTML = renderList(gearItems);
-      document.getElementById("photo-spot-checklist").innerHTML = renderList(photoSpotItems);
+      document.getElementById("photo-spot-checklist").innerHTML = renderScrapbookList(photoSpotItems);
     }
 
     // ==================== GENERAL TAB & CONVERSION ====================
@@ -2379,7 +2316,8 @@ function doGet(e) {
         savedDests,
         checkedItems,
         userNotes,
-        customPoses
+        customPoses,
+        scrapbookPhotos
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
