@@ -1,6 +1,3 @@
-*Note: the links and images in this document may point to external sources. Please review them before opening.*
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1166,31 +1163,64 @@ function doGet(e) {
 
     <!-- ==================== TAB 5: POSES & PHOTOGRAPHY ==================== -->
     <section id="tab-poses" class="tab-view">
-      <!-- DYNAMIC POSES & TIKTOK IDEAS CONTAINER -->
+      <!-- IPHONE AUTOMATION USER MANUAL -->
+      <div class="card" style="border-left: 5px solid var(--blue); background: var(--blue-bg); color: #1e3a8a;">
+        <div class="card-header">
+          <div class="card-title" style="color: #1e3a8a;">📲 1-Tap iOS Shortcut & AssistiveTouch Automation Guide</div>
+          <span class="badge badge-blue">Offline Hack</span>
+        </div>
+        <p style="font-size:0.83rem; margin-bottom:10px;">
+          Set up this quick iPhone automation so that when you see a pose you like on TikTok or Threads, you can immediately capture, crop, and put it in your companion catalog completely offline:
+        </p>
+        <ol style="margin-left:18px; font-size:0.8rem; display:flex; flex-direction:column; gap:6px;">
+          <li><strong>Step 1 (Create iOS Shortcut):</strong> Open the <strong>Shortcuts app</strong> on your iPhone ➔ Tap the <strong>+</strong> button (top-right) ➔ Rename it to <code>Crop Pose Screenshot</code>.</li>
+          <li><strong>Step 2 (Add Actions):</strong> Search and add these actions:
+            <ul style="margin:4px 0 4px 14px; list-style-type:circle;">
+              <li><strong>Take Screenshot</strong></li>
+              <li><strong>Crop Image</strong> (Set crop setting to <em>Manual</em> or <em>Ask Each Time</em>)</li>
+              <li><strong>Save to Photo Album</strong> (Choose your Recents album)</li>
+            </ul>
+          </li>
+          <li><strong>Step 3 (Bind to AssistiveTouch):</strong> Open iPhone <strong>Settings</strong> ➔ <strong>Accessibility</strong> ➔ <strong>Touch</strong> ➔ <strong>AssistiveTouch</strong> (Turn it ON).</li>
+          <li><strong>Step 4 (Select Trigger):</strong> Under <em>Custom Actions</em>, select <strong>Double-Tap</strong> or <strong>Long-Press</strong> ➔ Scroll all the way down to the <em>Shortcuts</em> list and choose your <code>Crop Pose Screenshot</code> shortcut.</li>
+          <li><strong>Step 5 (Use It!):</strong> Open TikTok or Instagram. When you see an EBC pose you like, simply <strong>double-tap your floating AssistiveTouch button</strong>. It will freeze your screen, let you instantly crop out the UI borders, and save the clean pose image to your photos. You can then upload it right here!</li>
+        </ol>
+      </div>
+
+      <!-- PHOTO CATALOG CONTAINER -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📸 Saved TikTok Post & Pose Ideas</div>
-          <span class="badge badge-purple">Trail Media Kit</span>
+          <div class="card-title">🖼️ Offline Reference & Screenshot Catalog</div>
+          <span class="badge badge-purple" id="poses-counter">0 Saved Poses</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
-          Quick-access links to saved trending video cuts, angles, and pose setups. You can add your own ideas, or edit and delete any existing items below:
+          These cropped screenshot guides are compressed and saved directly in your browser's offline database so they load instantly even with zero mountain reception:
         </p>
 
         <div id="custom-poses-list" class="grid-2"></div>
       </div>
 
-      <!-- ADD/EDIT POSE SECTION -->
+      <!-- UPLOAD NEW REFERENCE CARD -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">➕ Add My Custom Pose / Video References</div>
+          <div class="card-title">📸 Upload Cropped Screenshot or Pose Photo</div>
         </div>
+        
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="pose-title-input" class="search-input" style="margin-bottom:0; flex:1;" placeholder="Pose title (e.g. Flag Shot at EBC)..." />
-            <input type="text" id="pose-url-input" class="search-input" style="margin-bottom:0; flex:1.5;" placeholder="Paste TikTok / YouTube URL..." />
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="pose-title-input" class="search-input" style="margin-bottom:0; flex:1;" placeholder="Pose title (e.g. Ama Dablam Ridge Stand)..." />
+            
+            <!-- Hidden input file -->
+            <input type="file" id="pose-image-input" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
+            <button class="btn btn-purple" onclick="document.getElementById('pose-image-input').click()">📁 Select Screenshot</button>
           </div>
-          <input type="text" id="pose-note-input" class="search-input" style="margin-bottom:0;" placeholder="Add a short description or shot tip..." />
-          <button class="btn btn-primary" onclick="addCustomPose()">Save Pose</button>
+          
+          <input type="text" id="pose-note-input" class="search-input" style="margin-bottom:0;" placeholder="Add details (e.g. use wide angle, crouch camera)..." />
+          
+          <!-- Image compression preview area -->
+          <div id="pose-image-preview" style="display:none; max-width:180px; border-radius:10px; overflow:hidden; border:2px dashed var(--slate-light); padding:4px; margin-top:4px; position:relative;"></div>
+          
+          <button class="btn btn-primary" style="margin-top:6px;" onclick="addCustomPose()">💾 Save to Catalog</button>
         </div>
       </div>
 
@@ -1357,12 +1387,12 @@ function doGet(e) {
       { id: "ph6", title: "Kala Patthar Daylight Everest Panorama", sub: "Stunning, well-lit portrait of Mount Everest from 5,545m (07:30 AM)." }
     ];
 
-    // Default seeded TikTok and Instagram ideas
+    // Default seeded visual reference ideas
     const defaultPoses = [
-      { id: "def1", title: "🎬 Master EBC Post Idea", url: "https://vt.tiktok.com/ZSsXhJHAv/", note: "Cinematic landscape panning / transition style. Best captured on your DJI Osmo Action around Namche Balcony or Kala Patthar." },
-      { id: "def2", title: "🏔️ Landscape Mountain Portrait", url: "https://vt.tiktok.com/ZSsXhkCKa/", note: "Dramatic wide-angle pose featuring you standing on a prominent boulder under Ama Dablam." },
-      { id: "def3", title: "🚶 Active Hiking Tracking Shot", url: "https://vt.tiktok.com/ZSsXhYB59/", note: "Natural, unposed walking shot looking slightly away from the camera, crossing a suspension bridge." },
-      { id: "def4", title: "☕ Teahouse Window Cozy Cut", url: "https://vt.tiktok.com/ZSss4Syra/", note: "Holding a steaming cup of ginger-lemon tea in front of a frost-rimmed dining room window in Lobuche/Gorakshep." }
+      { id: "def1", title: "🎬 Master EBC Post Idea", url: "https://vt.tiktok.com/ZSsXhJHAv/", note: "Cinematic landscape panning / transition style. Best captured on your DJI Osmo Action around Namche Balcony or Kala Patthar.", image: "" },
+      { id: "def2", title: "🏔️ Landscape Mountain Portrait", url: "https://vt.tiktok.com/ZSsXhkCKa/", note: "Dramatic wide-angle pose featuring you standing on a prominent boulder under Ama Dablam.", image: "" },
+      { id: "def3", title: "🚶 Active Hiking Tracking Shot", url: "https://vt.tiktok.com/ZSsXhYB59/", note: "Natural, unposed walking shot looking slightly away from the camera, crossing a suspension bridge.", image: "" },
+      { id: "def4", title: "☕ Teahouse Window Cozy Cut", url: "https://vt.tiktok.com/ZSss4Syra/", note: "Holding a steaming cup of ginger-lemon tea in front of a frost-rimmed dining room window in Lobuche/Gorakshep.", image: "" }
     ];
 
     // ==================== GLOBAL STATE VARIABLES ====================
@@ -1372,7 +1402,7 @@ function doGet(e) {
     let savedDests = JSON.parse(localStorage.getItem("ebc_saved_dests") || "[]");
     let checkedItems = JSON.parse(localStorage.getItem("ebc_checked_items") || "[]");
     let userNotes = JSON.parse(localStorage.getItem("ebc_notes") || '[{"id":1,"text":"Keep $50 USD crisp bill in wallet before leaving KLIA for KTM Visa on Arrival."},{"id":2,"text":"Ask Thamel money changer for NPR 10,000–15,000 in small NPR 100 and NPR 500 notes."}]');
-    
+
     // Seed default poses if localStorage is empty
     let customPoses = JSON.parse(localStorage.getItem("ebc_custom_poses") || "null");
     if (!customPoses || customPoses.length === 0) {
@@ -1380,6 +1410,7 @@ function doGet(e) {
     }
 
     let editingPoseId = null;
+    let selectedBase64Image = "";
 
     let masterMap = null;
     let dayMap = null;
@@ -1680,13 +1711,72 @@ function doGet(e) {
     }
 
     // ==================== POSES & PHOTOGRAPHY ORGANIZER ====================
+    
+    // Read & Downscale Image to stay safely within localstorage limits (~35KB JPEGs)
+    function handleImageSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 400;
+          const MAX_HEIGHT = 400;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > MAX_WIDTH) {
+              height *= MAX_WIDTH / width;
+              width = MAX_WIDTH;
+            }
+          } else {
+            if (height > MAX_HEIGHT) {
+              width *= MAX_HEIGHT / height;
+              height = MAX_HEIGHT;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          // Compress to JPEG with 0.6 quality value
+          selectedBase64Image = canvas.toDataURL("image/jpeg", 0.6);
+
+          const previewEl = document.getElementById("pose-image-preview");
+          previewEl.innerHTML = `
+            <img src="${selectedBase64Image}" style="width:100%; display:block; border-radius:6px;" />
+            <button onclick="clearImageSelect()" class="btn" style="position:absolute; top:2px; right:2px; background:rgba(239,68,68,0.9); color:white; border-radius:50%; width:24px; height:24px; padding:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold; border:none;">X</button>
+          `;
+          previewEl.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImageSelect() {
+      selectedBase64Image = "";
+      document.getElementById("pose-image-input").value = "";
+      const previewEl = document.getElementById("pose-image-preview");
+      previewEl.style.display = "none";
+      previewEl.innerHTML = "";
+    }
+
     function renderCustomPoses() {
       const grid = document.getElementById("custom-poses-list");
+      document.getElementById("poses-counter").textContent = `${customPoses.length} Saved Poses`;
+
       if (!customPoses.length) {
-        grid.innerHTML = `<p style="font-size:0.8rem; color:var(--slate); grid-column:span 2;">No pose links added yet. Add yours below!</p>`;
+        grid.innerHTML = `<p style="font-size:0.8rem; color:var(--slate); grid-column:span 2;">No pose links or screenshot assets cataloged yet. Capture ideas below!</p>`;
         return;
       }
-      
+
       grid.innerHTML = customPoses.map(p => {
         const isEditing = editingPoseId === p.id;
         if (isEditing) {
@@ -1696,10 +1786,7 @@ function doGet(e) {
               <div>
                 <label style="font-size:0.7rem; font-weight:700; color:var(--slate); display:block; margin-bottom:2px;">Pose Title</label>
                 <input type="text" id="edit-pose-title-${p.id}" class="search-input" style="margin-bottom:8px; padding:8px;" value="${escapeHtml(p.title)}" />
-                
-                <label style="font-size:0.7rem; font-weight:700; color:var(--slate); display:block; margin-bottom:2px;">TikTok / Social Link</label>
-                <input type="text" id="edit-pose-url-${p.id}" class="search-input" style="margin-bottom:8px; padding:8px;" value="${escapeHtml(p.url)}" />
-                
+
                 <label style="font-size:0.7rem; font-weight:700; color:var(--slate); display:block; margin-bottom:2px;">Notes & tips</label>
                 <input type="text" id="edit-pose-note-${p.id}" class="search-input" style="margin-bottom:8px; padding:8px;" value="${escapeHtml(p.note || '')}" placeholder="Add shot instructions or spot details..." />
               </div>
@@ -1710,19 +1797,27 @@ function doGet(e) {
             </div>
           `;
         } else {
+          const hasImage = p.image && p.image.startsWith("data:image");
           return `
-            <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px;">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                <span class="badge badge-purple" style="margin-bottom:6px;">Pose Setup</span>
-                <div style="display:flex; gap:4px;">
-                  <a href="${p.url}" target="_blank" rel="noopener" class="btn btn-purple" style="padding:4px 8px; font-size:0.7rem;">Link ↗</a>
-                  <button class="btn btn-outline" style="padding:4px 8px; font-size:0.7rem;" onclick="enablePoseEdit('${p.id}')">Edit</button>
-                  <button class="btn btn-outline" style="padding:4px 8px; font-size:0.7rem; border-color:var(--torii); color:var(--torii);" onclick="deleteCustomPose('${p.id}')">Delete</button>
+            <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                  <span class="badge ${hasImage ? 'badge-green' : 'badge-purple'}">${hasImage ? '📷 Screen Catalog' : '🎬 Social Idea'}</span>
+                  <div style="display:flex; gap:4px;">
+                    ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" class="btn btn-purple" style="padding:4px 8px; font-size:0.7rem;">Link ↗</a>` : ''}
+                    <button class="btn btn-outline" style="padding:4px 8px; font-size:0.7rem;" onclick="enablePoseEdit('${p.id}')">Edit</button>
+                    <button class="btn btn-outline" style="padding:4px 8px; font-size:0.7rem; border-color:var(--torii); color:var(--torii);" onclick="deleteCustomPose('${p.id}')">Delete</button>
+                  </div>
                 </div>
+                ${hasImage ? `
+                  <div style="width:100%; max-height:220px; overflow:hidden; border-radius:8px; border:1px solid var(--border); margin-bottom:10px; background:#f1f5f9; display:flex; align-items:center; justify-content:center;">
+                    <img src="${p.image}" style="width:100%; max-height:220px; object-fit:contain; display:block;" alt="${escapeHtml(p.title)}" />
+                  </div>
+                ` : ''}
+                <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">${p.title}</h4>
+                ${p.note ? `<p style="font-size:0.78rem; color:var(--slate); margin-bottom:6px;">${p.note}</p>` : ''}
+                ${p.url ? `<p style="font-size:0.72rem; color:var(--slate-light); word-break:break-all;">URL: ${p.url}</p>` : ''}
               </div>
-              <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">${p.title}</h4>
-              ${p.note ? `<p style="font-size:0.78rem; color:var(--slate); margin-bottom:6px;">${p.note}</p>` : ''}
-              <p style="font-size:0.72rem; color:var(--slate-light); word-break:break-all;">URL: ${p.url}</p>
             </div>
           `;
         }
@@ -1751,17 +1846,16 @@ function doGet(e) {
 
     function savePoseEdit(id) {
       const title = document.getElementById(`edit-pose-title-${id}`).value.trim();
-      const url = document.getElementById(`edit-pose-url-${id}`).value.trim();
       const note = document.getElementById(`edit-pose-note-${id}`).value.trim();
-      
-      if (!title || !url) {
-        alert("Please provide both a title and a valid social media URL!");
+
+      if (!title) {
+        alert("Please provide a title!");
         return;
       }
 
       customPoses = customPoses.map(p => {
         if (p.id === id) {
-          return { ...p, title, url, note };
+          return { ...p, title, note };
         }
         return p;
       });
@@ -1773,21 +1867,30 @@ function doGet(e) {
 
     function addCustomPose() {
       const titleInput = document.getElementById("pose-title-input");
-      const urlInput = document.getElementById("pose-url-input");
       const noteInput = document.getElementById("pose-note-input");
       const title = titleInput.value.trim();
-      const url = urlInput.value.trim();
       const note = noteInput.value.trim();
 
-      if (!title || !url) {
-        alert("Please provide both a descriptive title and a TikTok / YouTube link!");
+      if (!title) {
+        alert("Please provide a descriptive title for your pose screenshot!");
         return;
       }
 
-      customPoses.unshift({ id: 'custom_' + Date.now(), title, url, note });
+      const newPose = {
+        id: 'pose_' + Date.now(),
+        title: title,
+        note: note,
+        url: "",
+        image: selectedBase64Image // Captured small string or empty
+      };
+
+      customPoses.unshift(newPose);
+      
+      // Reset Fields
       titleInput.value = "";
-      urlInput.value = "";
       noteInput.value = "";
+      clearImageSelect();
+
       saveState();
       renderCustomPoses();
     }
@@ -2181,7 +2284,7 @@ function doGet(e) {
           { time: "07:15 AM", title: "Board Flight", desc: "Fly towards Kathmandu, Nepal (approx. 4.5 hours flight time)." },
           { time: "10:30 AM", title: "KTM Airport", desc: "Land at Tribhuvan International Airport (local Nepal time). Head to the Visa on Arrival queue." },
           { time: "11:15 AM", title: "Immigration & Luggage", desc: "Pay $50 USD cash at the counter, get visa stamp, and collect bags." },
-          { time: "12:00 PM", title: "Taxi / inDrive to Chabahil", desc: "Book an inDrive ride to Chabahil Chowk (NPR 400). Check into your budget guesthouse." },
+          { time: "12:00 PM", title: "Taxi / inDrive to Chabahil", desc: "Book an inDrive ride to Chabahil Chowk (NPR 400). Check into your guesthouse." },
           { time: "02:00 PM", title: "Jeep Booking & Cash Exchange", desc: "Go to Chabahil Counter, buy your Day 2 Sumo jeep ticket to Salleri (NPR 2,500). Exchange your $600 USD cash into Nepali Rupees at a local money changer." },
           { time: "06:30 PM", title: "Dinner & Early Sleep", desc: "Eat a hearty dinner, pack your daypack, and sleep early for tomorrow's early morning jeep." }
         ],
@@ -2903,4 +3006,3 @@ function doGet(e) {
   </script>
 </body>
 </html>
-```
