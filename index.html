@@ -736,6 +736,89 @@
       background: rgba(200, 62, 43, 0.08);
     }
 
+    /* Image Preview Modal */
+    .preview-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000; /* Higher than top nav and bottom bar */
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: modalFadeIn 0.22s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .preview-modal.active {
+      display: flex;
+    }
+
+    .preview-modal-content {
+      max-width: 92%;
+      max-height: 80%;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      object-fit: contain;
+      transform: scale(0.95);
+      transition: transform 0.2s ease-out;
+    }
+
+    .preview-modal.active .preview-modal-content {
+      transform: scale(1);
+    }
+
+    .preview-modal-caption {
+      margin-top: 14px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 600px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: calc(16px + env(safe-area-inset-top));
+      right: 20px;
+      color: #f1f5f9;
+      font-size: 34px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.15s;
+    }
+
+    .close-modal:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--torii);
+    }
+
+    .clickable-img {
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .clickable-img:hover {
+      opacity: 0.92;
+      transform: scale(1.01);
+    }
+
     /* Print / Save as PDF Mode */
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
@@ -746,7 +829,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .app-header, .bottom-nav, .no-print {
+      .app-header, .bottom-nav, .no-print, .preview-modal {
         display: none !important;
       }
       .tab-view {
@@ -1211,7 +1294,7 @@ function doGet(e) {
           <span class="badge badge-purple" id="poses-counter">0 Saved Poses</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
-          Your saved visual references. Clicking "Edit" allows you to add custom tips, locations, and descriptions. These screenshots back up to Google Drive alongside your checklists.
+          Your saved visual references. <strong>Tap any image thumbnail to open it in full-screen.</strong> Clicking "Edit" allows you to add custom tips, locations, and descriptions.
         </p>
         <div id="custom-poses-list" class="grid-2"></div>
       </div>
@@ -1223,7 +1306,7 @@ function doGet(e) {
           <span class="badge badge-green">Trek Achievements</span>
         </div>
         <p style="font-size:0.82rem; color:var(--slate); margin-bottom:14px;">
-          Pledge to capture these iconic moments! Take your shot along the trail, copy the photo from your device's album, and click <strong>"📋 Paste Proof"</strong> to store your actual achievement photo directly in this offline book.
+          Pledge to capture these iconic moments! Take your shot along the trail, copy the photo from your device's album, and click <strong>"📋 Paste Proof"</strong> to store your actual achievement photo directly in this offline book. <strong>Tap your proof to preview it in full-screen!</strong>
         </p>
         <div id="photo-spot-checklist"></div>
       </div>
@@ -1319,6 +1402,13 @@ function doGet(e) {
     <section id="all-days-print-container"></section>
 
   </main>
+
+  <!-- FULL SCREEN IMAGE PREVIEW MODAL -->
+  <div id="image-preview-modal" class="preview-modal no-print" onclick="closeImagePreview()">
+    <span class="close-modal" onclick="closeImagePreview()">&times;</span>
+    <img class="preview-modal-content" id="modal-img" src="" alt="Preview Image" />
+    <div id="modal-caption" class="preview-modal-caption"></div>
+  </div>
 
   <!-- BOTTOM NAVIGATION - Responsive 6 items -->
   <nav class="bottom-nav no-print">
@@ -1711,6 +1801,23 @@ function doGet(e) {
       });
     }
 
+    // ==================== IMAGE PREVIEW LIGHTBOX MODAL ====================
+    function openImagePreview(src, title) {
+      if (!src) return;
+      const modal = document.getElementById("image-preview-modal");
+      const modalImg = document.getElementById("modal-img");
+      const caption = document.getElementById("modal-caption");
+
+      modalImg.src = src;
+      caption.innerHTML = title ? escapeHtml(title) : "Image Preview";
+      modal.classList.add("active");
+    }
+
+    function closeImagePreview() {
+      const modal = document.getElementById("image-preview-modal");
+      modal.classList.remove("active");
+    }
+
     // ==================== POSES & PHOTOGRAPHY SCRAPBOOK ENGINE ====================
 
     // Set Paste Target (Can route to Custom Pose reference list or specific Scrapbook Item ID)
@@ -1903,7 +2010,7 @@ function doGet(e) {
                 </div>
                 ${hasImage ? `
                   <div style="width:100%; max-height:220px; overflow:hidden; border-radius:8px; border:1px solid var(--border); margin-bottom:10px; background:#f1f5f9; display:flex; align-items:center; justify-content:center;">
-                    <img src="${p.image}" style="width:100%; max-height:220px; object-fit:contain; display:block;" alt="${escapeHtml(p.title)}" />
+                    <img src="${p.image}" class="clickable-img" style="width:100%; max-height:220px; object-fit:contain; display:block;" alt="${escapeHtml(p.title)}" onclick="openImagePreview('${p.image}', '${escapeHtml(p.title)} - ${escapeHtml(p.note || '')}')" />
                   </div>
                 ` : ''}
                 <h4 style="font-size:0.92rem; font-weight:800; margin:6px 0 4px;">${p.title}</h4>
@@ -2019,7 +2126,7 @@ function doGet(e) {
             </div>
             ${photoData ? `
               <div style="width:100%; max-height:240px; overflow:hidden; border-radius:8px; border:1px solid var(--border); margin-top:10px; background:#f1f5f9; display:flex; align-items:center; justify-content:center;">
-                <img src="${photoData}" style="width:100%; max-height:240px; object-fit:contain; display:block;" alt="${escapeHtml(item.title)} Proof" />
+                <img src="${photoData}" class="clickable-img" style="width:100%; max-height:240px; object-fit:contain; display:block;" alt="${escapeHtml(item.title)} Proof" onclick="openImagePreview('${photoData}', '${escapeHtml(item.title)} - Photographic Proof')" />
               </div>
             ` : ''}
           </div>
@@ -2346,7 +2453,7 @@ function doGet(e) {
 
     function printFullBooklet() {
       const container = document.getElementById("all-days-print-container");
-      container.innerHTML = `<h2 style="margin-bottom:14px;">📅 Complete 15-Day Expedition Itinerary (15–30 May 2026)</h2>` +
+      container.innerHTML = `<h2>📅 Complete 15-Day Expedition Itinerary (15–30 May 2026)</h2>` +
         itineraryDays.map(d => renderDayCardHTML(d)).join("");
       window.print();
     }
